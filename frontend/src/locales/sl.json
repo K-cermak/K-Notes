@@ -432,7 +432,7 @@
     "device": {
       "title": "Ta naprava",
       "intro": "Te nastavitve veljajo samo za ta brskalnik.",
-      "onDemandHint": "Slike ostanejo na strežniku, dokler jih ne tapnete. Tako v telefonu prihranite prenos podatkov in prostor.",
+      "onDemandHint": "Slike ostanejo na strežniku, dokler jih ne tapnete. Tako v napravi prihranite prenos podatkov in prostor.",
       "usage": "{size} v tej napravi: aplikacija sama ter zapiski in slike, preneseni vanjo"
     },
     "password": {

@@ -432,7 +432,7 @@
     "device": {
       "title": "Acest dispozitiv",
       "intro": "Aceste setări se aplică doar acestui browser.",
-      "onDemandHint": "Imaginile rămân pe server până când le atingeți. Economisește date și spațiu pe telefoane.",
+      "onDemandHint": "Imaginile rămân pe server până când le atingeți. Economisește date și spațiu pe dispozitiv.",
       "usage": "{size} pe acest dispozitiv: aplicația propriu-zisă și notele și imaginile descărcate pe el"
     },
     "password": {

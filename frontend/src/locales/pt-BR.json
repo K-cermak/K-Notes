@@ -432,7 +432,7 @@
     "device": {
       "title": "Este dispositivo",
       "intro": "Estas configurações valem apenas para este navegador.",
-      "onDemandHint": "As imagens ficam no servidor até você tocar nelas. Economiza dados e espaço no celular.",
+      "onDemandHint": "As imagens ficam no servidor até você tocar nelas. Economiza dados e espaço no dispositivo.",
       "usage": "{size} neste dispositivo: o próprio app e as notas e imagens baixadas nele"
     },
     "password": {

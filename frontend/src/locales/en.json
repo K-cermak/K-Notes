@@ -432,7 +432,7 @@
     "device": {
       "title": "This device",
       "intro": "These settings apply to this browser only.",
-      "onDemandHint": "Images stay on the server until you tap them. Saves data and space on phones.",
+      "onDemandHint": "Images stay on the server until you tap them. Saves data and space on the device.",
       "usage": "{size} on this device: the app itself and the notes and images downloaded to it"
     },
     "password": {

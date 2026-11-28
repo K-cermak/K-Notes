@@ -432,7 +432,7 @@
     "device": {
       "title": "Šī ierīce",
       "intro": "Šie iestatījumi attiecas tikai uz šo pārlūkprogrammu.",
-      "onDemandHint": "Attēli paliek serverī, līdz tiem pieskaraties. Taupa datus un vietu tālrunī.",
+      "onDemandHint": "Attēli paliek serverī, līdz tiem pieskaraties. Taupa datus un vietu ierīcē.",
       "usage": "{size} šajā ierīcē: pati lietotne un tajā lejupielādētās piezīmes un attēli"
     },
     "password": {

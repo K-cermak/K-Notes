@@ -432,7 +432,7 @@
     "device": {
       "title": "Thiết bị này",
       "intro": "Các cài đặt này chỉ áp dụng cho trình duyệt này.",
-      "onDemandHint": "Hình ảnh nằm trên máy chủ cho đến khi bạn nhấn vào. Giúp tiết kiệm dữ liệu di động và dung lượng trên điện thoại.",
+      "onDemandHint": "Hình ảnh nằm trên máy chủ cho đến khi bạn nhấn vào. Giúp tiết kiệm dữ liệu và dung lượng trên thiết bị.",
       "usage": "{size} trên thiết bị này: gồm bản thân ứng dụng cùng các ghi chú và hình ảnh đã tải xuống"
     },
     "password": {

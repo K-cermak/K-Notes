@@ -432,7 +432,7 @@
     "device": {
       "title": "See seade",
       "intro": "Need seaded kehtivad ainult selles brauseris.",
-      "onDemandHint": "Pildid jäävad serverisse, kuni neid puudutad. Säästab telefonis andmesidet ja ruumi.",
+      "onDemandHint": "Pildid jäävad serverisse, kuni neid puudutad. Säästab seadmes andmesidet ja ruumi.",
       "usage": "Selles seadmes {size}: rakendus ise ning sellesse alla laaditud märkmed ja pildid"
     },
     "password": {

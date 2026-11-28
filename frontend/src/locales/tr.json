@@ -432,7 +432,7 @@
     "device": {
       "title": "Bu cihaz",
       "intro": "Bu ayarlar yalnızca bu tarayıcı için geçerlidir.",
-      "onDemandHint": "Görseller siz dokunana kadar sunucuda kalır. Telefonlarda veri ve alan tasarrufu sağlar.",
+      "onDemandHint": "Görseller siz dokunana kadar sunucuda kalır. Cihazda veri ve alan tasarrufu sağlar.",
       "usage": "Bu cihazda {size}: uygulamanın kendisi ile cihaza indirilen notlar ve görseller"
     },
     "password": {

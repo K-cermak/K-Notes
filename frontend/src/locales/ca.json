@@ -432,7 +432,7 @@
     "device": {
       "title": "Aquest dispositiu",
       "intro": "Aquesta configuració només s’aplica a aquest navegador.",
-      "onDemandHint": "Les imatges es queden al servidor fins que les toques. Estalvia dades i espai als telèfons.",
+      "onDemandHint": "Les imatges es queden al servidor fins que les toques. Estalvia dades i espai al dispositiu.",
       "usage": "{size} en aquest dispositiu: l’aplicació i les notes i imatges que s’hi han baixat"
     },
     "password": {

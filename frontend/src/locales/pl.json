@@ -432,7 +432,7 @@
     "device": {
       "title": "To urządzenie",
       "intro": "Te ustawienia dotyczą tylko tej przeglądarki.",
-      "onDemandHint": "Obrazy zostają na serwerze, dopóki ich nie stukniesz. Oszczędza to transfer danych i miejsce na telefonie.",
+      "onDemandHint": "Obrazy zostają na serwerze, dopóki ich nie stukniesz. Oszczędza to transfer danych i miejsce na urządzeniu.",
       "usage": "{size} na tym urządzeniu: sama aplikacja oraz pobrane na nie notatki i obrazy"
     },
     "password": {

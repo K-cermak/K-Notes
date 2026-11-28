@@ -432,7 +432,7 @@
     "device": {
       "title": "Denne enhed",
       "intro": "Disse indstillinger gælder kun for denne browser.",
-      "onDemandHint": "Billeder bliver på serveren, indtil du trykker på dem. Sparer data og plads på telefoner.",
+      "onDemandHint": "Billeder bliver på serveren, indtil du trykker på dem. Sparer data og plads på enheden.",
       "usage": "{size} på denne enhed: selve appen og de noter og billeder, der er downloadet til den"
     },
     "password": {

@@ -432,7 +432,7 @@
     "device": {
       "title": "Este dispositivo",
       "intro": "Estas definições aplicam-se apenas a este navegador.",
-      "onDemandHint": "As imagens ficam no servidor até lhes tocar. Poupa dados e espaço nos telemóveis.",
+      "onDemandHint": "As imagens ficam no servidor até lhes tocar. Poupa dados e espaço no dispositivo.",
       "usage": "{size} neste dispositivo: a própria aplicação e as notas e imagens transferidas para ele"
     },
     "password": {

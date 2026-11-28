@@ -432,7 +432,7 @@
     "device": {
       "title": "Šis įrenginys",
       "intro": "Šie nustatymai taikomi tik šiai naršyklei.",
-      "onDemandHint": "Vaizdai lieka serveryje, kol jų nepaliesite. Taupomi telefono duomenys ir vieta.",
+      "onDemandHint": "Vaizdai lieka serveryje, kol jų nepaliesite. Taupomi įrenginio duomenys ir vieta.",
       "usage": "Šiame įrenginyje užimta {size}: pati programa ir į jį atsisiųsti užrašai bei vaizdai"
     },
     "password": {

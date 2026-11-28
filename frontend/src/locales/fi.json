@@ -432,7 +432,7 @@
     "device": {
       "title": "Tämä laite",
       "intro": "Nämä asetukset koskevat vain tätä selainta.",
-      "onDemandHint": "Kuvat pysyvät palvelimella, kunnes napautat niitä. Säästää dataa ja tilaa puhelimessa.",
+      "onDemandHint": "Kuvat pysyvät palvelimella, kunnes napautat niitä. Säästää dataa ja tilaa laitteella.",
       "usage": "{size} tällä laitteella: itse sovellus sekä siihen ladatut muistiinpanot ja kuvat"
     },
     "password": {

@@ -432,7 +432,7 @@
     "device": {
       "title": "Dit apparaat",
       "intro": "Deze instellingen gelden alleen voor deze browser.",
-      "onDemandHint": "Afbeeldingen blijven op de server tot je erop tikt. Bespaart data en ruimte op telefoons.",
+      "onDemandHint": "Afbeeldingen blijven op de server tot je erop tikt. Bespaart data en ruimte op het apparaat.",
       "usage": "{size} op dit apparaat: de app zelf en de notities en afbeeldingen die erop zijn gedownload"
     },
     "password": {

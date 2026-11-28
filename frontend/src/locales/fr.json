@@ -432,7 +432,7 @@
     "device": {
       "title": "Cet appareil",
       "intro": "Ces paramètres s’appliquent uniquement à ce navigateur.",
-      "onDemandHint": "Les images restent sur le serveur jusqu’à ce que vous les touchiez. Économise des données et de l’espace sur les téléphones.",
+      "onDemandHint": "Les images restent sur le serveur jusqu’à ce que vous les touchiez. Économise des données et de l’espace sur l’appareil.",
       "usage": "{size} sur cet appareil : l’application elle-même ainsi que les notes et images qui y sont téléchargées"
     },
     "password": {

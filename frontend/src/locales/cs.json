@@ -432,7 +432,7 @@
     "device": {
       "title": "Toto zařízení",
       "intro": "Tato nastavení platí jen pro tento prohlížeč.",
-      "onDemandHint": "Obrázky zůstanou na serveru, dokud na ně neklepnete. Šetří to data i místo v telefonu.",
+      "onDemandHint": "Obrázky zůstanou na serveru, dokud na ně neklepnete. Šetří to data i místo v zařízení.",
       "usage": "{size} v tomto zařízení: samotná aplikace a poznámky a obrázky, které jsou do něj stažené"
     },
     "password": {

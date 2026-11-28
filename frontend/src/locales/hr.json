@@ -432,7 +432,7 @@
     "device": {
       "title": "Ovaj uređaj",
       "intro": "Ove postavke vrijede samo za ovaj preglednik.",
-      "onDemandHint": "Slike ostaju na poslužitelju dok ih ne dodirnete. Štedi podatkovni promet i prostor na telefonu.",
+      "onDemandHint": "Slike ostaju na poslužitelju dok ih ne dodirnete. Štedi podatkovni promet i prostor na uređaju.",
       "usage": "{size} na ovom uređaju: sama aplikacija te bilješke i slike preuzete na njega"
     },
     "password": {

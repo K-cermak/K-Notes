@@ -432,7 +432,7 @@
     "device": {
       "title": "Dieses Gerät",
       "intro": "Diese Einstellungen gelten nur für diesen Browser.",
-      "onDemandHint": "Bilder bleiben auf dem Server, bis du darauf tippst. Spart Daten und Speicherplatz auf Smartphones.",
+      "onDemandHint": "Bilder bleiben auf dem Server, bis du darauf tippst. Spart Daten und Speicherplatz auf dem Gerät.",
       "usage": "{size} auf diesem Gerät: die App selbst sowie die heruntergeladenen Notizen und Bilder"
     },
     "password": {

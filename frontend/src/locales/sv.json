@@ -432,7 +432,7 @@
     "device": {
       "title": "Den här enheten",
       "intro": "De här inställningarna gäller bara i den här webbläsaren.",
-      "onDemandHint": "Bilderna stannar på servern tills du trycker på dem. Sparar data och utrymme på telefonen.",
+      "onDemandHint": "Bilderna stannar på servern tills du trycker på dem. Sparar data och utrymme på enheten.",
       "usage": "{size} på den här enheten: själva appen och de anteckningar och bilder som har laddats ned hit"
     },
     "password": {

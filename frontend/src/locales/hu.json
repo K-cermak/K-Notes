@@ -432,7 +432,7 @@
     "device": {
       "title": "Ez az eszköz",
       "intro": "Ezek a beállítások csak erre a böngészőre vonatkoznak.",
-      "onDemandHint": "A képek a szerveren maradnak, amíg rájuk nem koppintasz. Telefonon adatforgalmat és tárhelyet takarít meg.",
+      "onDemandHint": "A képek a szerveren maradnak, amíg rájuk nem koppintasz. Adatforgalmat és tárhelyet takarít meg az eszközön.",
       "usage": "Ezen az eszközön foglalt hely: {size} – maga az alkalmazás és a rá letöltött jegyzetek és képek"
     },
     "password": {
