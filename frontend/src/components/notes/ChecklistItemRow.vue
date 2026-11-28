@@ -105,7 +105,7 @@ defineExpose({
     >
       <GripVertical :size="16" />
     </span>
-    <span class="grid h-8 shrink-0 place-items-center px-1" :class="readonly && 'ml-1'">
+    <span class="grid h-8 shrink-0 place-items-center px-1" :class="readonly && 'ms-1'">
       <UiCheckbox
         :model-value="item.checked"
         :disabled="readonly"

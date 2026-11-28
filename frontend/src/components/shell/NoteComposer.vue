@@ -54,11 +54,11 @@ defineExpose({ start })
   <div ref="root" class="mx-auto w-full max-w-[600px]">
     <div
       v-if="!open"
-      class="flex h-12 w-full items-center border border-line bg-bg pr-1.5 transition-colors duration-150 hover:border-line-hover"
+      class="flex h-12 w-full items-center border border-line bg-bg pe-1.5 transition-colors duration-150 hover:border-line-hover"
     >
       <button
         type="button"
-        class="h-full flex-1 cursor-text px-4 text-left font-medium text-muted"
+        class="h-full flex-1 cursor-text px-4 text-start font-medium text-muted"
         data-testid="composer"
         @click="start('text')"
       >

@@ -147,7 +147,7 @@ function select(event: MouseEvent): void {
       </p>
       <h3
         v-if="note.title"
-        class="pr-7 text-[15px] leading-snug font-semibold tracking-[-0.01em] break-words"
+        class="pe-7 text-[15px] leading-snug font-semibold tracking-[-0.01em] break-words"
         data-testid="card-title"
       >
         {{ note.title }}

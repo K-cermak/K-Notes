@@ -157,7 +157,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
   <main
     ref="main"
     class="flex flex-col gap-8 px-3 pt-6 pb-28 transition-[margin] duration-200 ease-out motion-reduce:transition-none sm:px-6"
-    :class="!compact && (drawerOpen ? 'ml-[280px]' : 'ml-[72px]')"
+    :class="!compact && (drawerOpen ? 'ms-[280px]' : 'ms-[72px]')"
   >
     <UiNotice v-if="session.expired" tone="warning" class="mx-auto w-full max-w-[600px]">
       {{ $t('sync.signInAgain') }}

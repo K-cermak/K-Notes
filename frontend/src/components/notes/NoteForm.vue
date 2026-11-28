@@ -358,7 +358,7 @@ defineExpose({ finish, color, loaded })
           :color="color"
           class="col-span-2 pt-1 pb-2"
         />
-        <p v-if="edited" class="ui-meta col-span-2 pt-1 text-right sm:hidden">
+        <p v-if="edited" class="ui-meta col-span-2 pt-1 text-end sm:hidden">
           {{ edited }}
         </p>
         <button
@@ -366,7 +366,7 @@ defineExpose({ finish, color, loaded })
           type="button"
           :class="[
             iconButton,
-            'col-start-2 -mr-2',
+            'col-start-2 -me-2',
             note?.conflict_of ? 'row-start-2' : 'row-start-1',
             pinned && 'text-ink',
           ]"
@@ -436,8 +436,8 @@ defineExpose({ finish, color, loaded })
         @purge="note && actions.purge(note.id).then((done) => done && emit('close'))"
       />
       <!-- Phones have no room for it next to the buttons; it sits under the content there. -->
-      <span class="ui-meta ml-auto hidden px-2 sm:inline" data-testid="edited">{{ edited }}</span>
-      <span class="ml-auto sm:hidden" />
+      <span class="ui-meta ms-auto hidden px-2 sm:inline" data-testid="edited">{{ edited }}</span>
+      <span class="ms-auto sm:hidden" />
       <button
         type="button"
         class="ui-button ui-button--ghost h-9 text-ink"

@@ -21,7 +21,7 @@ const session = useSessionStore()
 
 <template>
   <header
-    class="sticky top-0 z-20 flex h-16 items-center gap-1 border-b border-line bg-bg pt-[env(safe-area-inset-top)] pr-3 pl-2 sm:pl-3"
+    class="sticky top-0 z-20 flex h-16 items-center gap-1 border-b border-line bg-bg ps-2 pe-3 pt-[env(safe-area-inset-top)] sm:ps-3"
   >
     <button
       type="button"
@@ -36,7 +36,7 @@ const session = useSessionStore()
     <RouterLink
       v-if="!compact"
       to="/"
-      class="ml-1 flex w-[200px] shrink-0 items-center gap-2.5 pr-4"
+      class="ms-1 flex w-[200px] shrink-0 items-center gap-2.5 pe-4"
     >
       <AppLogo />
       <span class="text-[17px] font-semibold tracking-[-0.02em]">{{ branding.name }}</span>
@@ -64,6 +64,6 @@ const session = useSessionStore()
       </button>
       <SettingsMenu />
     </template>
-    <div class="ml-1.5"><AccountMenu :compact="compact" /></div>
+    <div class="ms-1.5"><AccountMenu :compact="compact" /></div>
   </header>
 </template>

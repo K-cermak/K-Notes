@@ -235,7 +235,7 @@ defineExpose({
 </script>
 
 <template>
-  <div ref="root" class="-ml-2 flex flex-col pb-2" data-testid="checklist">
+  <div ref="root" class="-ms-2 flex flex-col pb-2" data-testid="checklist">
     <VueDraggable
       v-model="unchecked"
       handle=".drag-handle"
@@ -283,7 +283,7 @@ defineExpose({
     <template v-if="checked.length > 0">
       <button
         type="button"
-        class="ui-disclosure mt-2 ml-2 block h-8 border-t border-[color-mix(in_srgb,var(--ink)_10%,transparent)] pt-1 text-left leading-[27px]"
+        class="ui-disclosure ms-2 mt-2 block h-8 border-t border-[color-mix(in_srgb,var(--ink)_10%,transparent)] pt-1 text-start leading-[27px]"
         :aria-expanded="showChecked"
         data-testid="checked-toggle"
         @click="toggleChecked"

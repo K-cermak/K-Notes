@@ -109,7 +109,7 @@ async function create(): Promise<void> {
         <button
           v-if="canCreate"
           type="button"
-          class="flex h-10 cursor-pointer items-center gap-3 border-t border-line px-3 text-left hover:bg-[color-mix(in_srgb,var(--ink)_5%,var(--bg))]"
+          class="flex h-10 cursor-pointer items-center gap-3 border-t border-line px-3 text-start hover:bg-[color-mix(in_srgb,var(--ink)_5%,var(--bg))]"
           data-testid="create-label"
           @click="create"
         >

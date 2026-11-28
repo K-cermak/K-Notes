@@ -67,17 +67,17 @@ function navigated(): void {
   <!-- Tailwind 4 moves elements with the translate property, not transform. -->
   <nav
     :aria-label="$t('nav.label')"
-    class="fixed bottom-0 left-0 z-30 flex flex-col overflow-x-hidden overflow-y-auto bg-bg py-2 transition-[width,translate] duration-200 ease-out motion-reduce:transition-none"
+    class="fixed start-0 bottom-0 z-30 flex flex-col overflow-x-hidden overflow-y-auto bg-bg py-2 transition-[width,translate] duration-200 ease-out motion-reduce:transition-none"
     :class="
       compact
         ? [
-            'top-0 w-[280px] border-r border-line pt-[max(8px,env(safe-area-inset-top))]',
-            open ? 'translate-x-0 shadow-float' : '-translate-x-full',
+            'top-0 w-[280px] border-e border-line pt-[max(8px,env(safe-area-inset-top))]',
+            open ? 'translate-x-0 shadow-float' : '-translate-x-full rtl:translate-x-full',
           ]
         : [
             'top-16',
             open || hovered ? 'w-[280px]' : 'w-[72px]',
-            hovered && !open && 'border-r border-line shadow-float',
+            hovered && !open && 'border-e border-line shadow-float',
           ]
     "
     data-testid="drawer"
@@ -112,7 +112,7 @@ function navigated(): void {
         </RouterLink>
         <button
           type="button"
-          :class="[entry, 'w-full cursor-pointer text-left text-muted']"
+          :class="[entry, 'w-full cursor-pointer text-start text-muted']"
           data-testid="edit-labels-button"
           @click="(navigated(), emit('editLabels'))"
         >
