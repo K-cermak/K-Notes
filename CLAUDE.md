@@ -43,7 +43,7 @@ frontend/
     stores/          Pinia stores
     components/
     views/
-    locales/         en.json
+    locales/         en.json (source), one JSON file per language, index.ts (the list)
     styles/          tokens.css, base.css, ui.css (plain, reusable CSS); main.css (Tailwind, app-only)
   captcha.html       the page the captcha widget runs in, framed by the sign-in forms
   e2e/               Playwright tests
@@ -54,8 +54,8 @@ private/             the owner's local notes; ignored by git, never commit or pu
 
 ## Conventions
 
-- Everything in the repository is in English: code, comments, commit messages, docs, UI strings.
-- Every user-visible string goes through vue-i18n. Only `en.json` is shipped.
+- Everything in the repository is in English: code, comments, commit messages, docs, and the source UI strings in `en.json`. The other locale files are the only exception.
+- Every user-visible string goes through vue-i18n. `en.json` is the source; every language listed in `src/locales/index.ts` ships, and a new or changed string must be translated into all of them in the same change.
 - The app name appears only in `branding.json`. The backend, the frontend and the web manifest read it from there.
 - Comments explain why, a workaround or a gotcha. Do not write comments that restate what the code or a name already says. Prefer fewer comments.
 - All note data changes on the server go through `services/merge.py`. The sync endpoint and the REST API for tokens both call it; neither writes note tables directly.

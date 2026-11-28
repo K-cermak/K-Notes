@@ -20,7 +20,7 @@ Thanks for helping. This file covers how the project is put together and what a 
 
 ## Interface
 
-- Every string a user sees goes through vue-i18n and lives in `frontend/src/locales/en.json`.
+- Every string a user sees goes through vue-i18n and lives in `frontend/src/locales/en.json`. A new or changed string needs the same change in every other language file; the locale tests fail until each has the key.
 - The app name lives only in `branding.json`. Do not write it anywhere in the code.
 - The look follows SPEC section 9, "Visual design": colours only from the tokens and the note palette, square corners, hairlines instead of shadows, tabular figures for numbers that read as data.
 - The design lives in three plain CSS files in `frontend/src/styles/`, which need neither Vue nor Tailwind and can be copied into another project together with the Geist fonts:

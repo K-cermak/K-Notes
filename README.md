@@ -37,6 +37,7 @@ Self-hosted notes with the layout and habits of Google Keep: quick notes, checkl
 - An optional captcha on sign-in, registration or both: Google reCAPTCHA v2, Cloudflare Turnstile, hCaptcha, or ALTCHA, which runs on your own server.
 - Personal API tokens and a small REST API for scripts.
 - Light and dark theme.
+- 40 languages. The app follows the device's language until you pick one. The translations other than English were machine-made; corrections from native speakers are welcome.
 
 Not included on purpose: sharing notes between users, reminders, drawings, e-mail of any kind, import and export.
 
@@ -223,8 +224,9 @@ The full reference is at `/api/v1/docs` on your instance.
 
 ## Adding a translation
 
-1. Copy `frontend/src/locales/en.json` to `frontend/src/locales/<code>.json`, for example `de.json`, and translate the values. Keep the keys.
-2. Add the language to `LOCALES` in `frontend/src/i18n.ts`, under the same code, with its name in that language: `{ en: 'English', de: 'Deutsch' }`.
+1. Copy `frontend/src/locales/en.json` to `frontend/src/locales/<code>.json`, for example `eu.json`, and translate the values. Keep the keys and the `{placeholders}`, and write `@` as `{'@'}`.
+2. Add the language to `locales` in `frontend/src/locales/index.ts`, under the same code, with its English and native names and the plural categories it uses for whole numbers ([CLDR plural rules](https://www.unicode.org/cldr/charts/latest/supplemental/language_plural_rules.html)). A message with a plural (` | ` in English) then has one form per category, in that order.
+3. `just check` runs a test that every language has the same keys, placeholders and number of plural forms as English.
 
 People can then pick it under Settings → Profile.
 
