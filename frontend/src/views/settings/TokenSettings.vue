@@ -65,8 +65,8 @@ async function revoke(token: Token): Promise<void> {
   })
 }
 
-function date(ms: number | null): string {
-  return ms === null ? i18n.t('settings.tokens.never') : i18n.d(new Date(ms), 'date')
+function date(ms: number): string {
+  return i18n.d(new Date(ms), 'date')
 }
 
 onMounted(load)
@@ -142,11 +142,16 @@ onMounted(load)
         <div class="flex min-w-0 flex-1 flex-col">
           <span class="truncate">
             {{ token.name }}
-            <span class="ui-badge ml-1">{{ $t(`settings.tokens.${token.scope}`) }}</span>
+            <span class="ui-badge ms-1">{{ $t(`settings.tokens.${token.scope}`) }}</span>
           </span>
           <span class="ui-meta">
             {{ token.prefix }}… ·
-            {{ $t('settings.tokens.expires', { date: date(token.expires_at) }) }} ·
+            {{
+              token.expires_at === null
+                ? $t('settings.tokens.noExpiry')
+                : $t('settings.tokens.expires', { date: date(token.expires_at) })
+            }}
+            ·
             {{
               token.last_used_at
                 ? $t('settings.tokens.used', { date: date(token.last_used_at) })

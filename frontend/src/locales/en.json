@@ -496,6 +496,7 @@
       "create": "Create token",
       "once": "Copy the token now. It is not shown again.",
       "expires": "expires {date}",
+      "noExpiry": "never expires",
       "used": "used {date}",
       "unused": "never used",
       "revoke": "Revoke",
