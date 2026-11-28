@@ -417,6 +417,7 @@
     "profile": {
       "title": "Profile",
       "language": "Language",
+      "languageSystem": "Same as the device",
       "view": "Notes layout",
       "grid": "Grid",
       "list": "List",

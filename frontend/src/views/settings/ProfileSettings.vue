@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { LOCALES } from '@/i18n'
+import { applyLocale } from '@/i18n'
+import { localeLabel, locales } from '@/locales'
 import type { components } from '@/api/schema'
 import { useSessionStore } from '@/stores/session'
 import { useSnackbarStore } from '@/stores/snackbar'
@@ -23,6 +24,10 @@ const views = computed(() => [
   { value: 'list' as const, label: t('settings.profile.list') },
 ])
 
+const languages = [...locales]
+  .sort((a, b) => a.english.localeCompare(b.english, 'en'))
+  .map((locale) => ({ value: locale.code, label: localeLabel(locale) }))
+
 const timeFormats = computed(() => [
   { value: '24h' as const, label: t('settings.profile.hours24') },
   { value: '12h' as const, label: t('settings.profile.hours12') },
@@ -31,6 +36,8 @@ const timeFormats = computed(() => [
 // Applied at once and kept on this device until the server has it, so it counts as saved offline too.
 async function update(patch: ProfileUpdate): Promise<void> {
   await session.updateProfile(patch)
+  // Otherwise the confirmation comes in the old language while the new one is still loading.
+  if (patch.locale) await applyLocale(patch.locale)
   snackbar.show(t('common.saved'))
 }
 
@@ -63,10 +70,13 @@ async function saveName(): Promise<void> {
       <select
         id="profile-language"
         class="ui-select"
-        :value="session.user?.locale"
+        :value="session.user?.locale ?? 'system'"
         @change="update({ locale: ($event.target as HTMLSelectElement).value })"
       >
-        <option v-for="(label, code) in LOCALES" :key="code" :value="code">{{ label }}</option>
+        <option value="system">{{ $t('settings.profile.languageSystem') }}</option>
+        <option v-for="{ value, label } in languages" :key="value" :value="value">
+          {{ label }}
+        </option>
       </select>
     </UiField>
     <div class="flex flex-col gap-2">
