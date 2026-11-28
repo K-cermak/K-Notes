@@ -44,7 +44,8 @@ class Me(BaseModel):
 
 class ProfileUpdate(BaseModel):
     display_name: str | None = Field(default=None, max_length=100)
-    locale: str | None = Field(default=None, pattern=r"^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$")
+    # "system" follows the device's languages; otherwise a BCP 47 tag such as "pt-BR".
+    locale: str | None = Field(default=None, pattern=r"^(system|[a-z]{2,3}(-[A-Za-z0-9]{2,8})*)$")
     theme: Theme | None = None
     default_view: View | None = None
     time_format: TimeFormat | None = None

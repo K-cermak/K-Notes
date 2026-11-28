@@ -31,6 +31,13 @@ def test_time_format_defaults_to_24_hours(admin: TestClient) -> None:
     assert admin.get("/api/v1/me").json()["time_format"] == "24h"
 
 
+def test_locale_follows_the_device_by_default(admin: TestClient) -> None:
+    assert admin.get("/api/v1/me").json()["locale"] == "system"
+    assert admin.patch("/api/v1/me", json={"locale": "pt-BR"}).status_code == 200
+    assert admin.patch("/api/v1/me", json={"locale": "system"}).status_code == 200
+    assert admin.get("/api/v1/me").json()["locale"] == "system"
+
+
 def test_profile_rejects_unknown_values(admin: TestClient) -> None:
     assert admin.patch("/api/v1/me", json={"theme": "sepia"}).status_code == 422
     assert admin.patch("/api/v1/me", json={"time_format": "36h"}).status_code == 422

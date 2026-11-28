@@ -19,7 +19,7 @@ class User(Base):
     totp_last_step: Mapped[int | None]
     oidc_issuer: Mapped[str | None]
     oidc_subject: Mapped[str | None]
-    locale: Mapped[str] = mapped_column(String(16), default="en")
+    locale: Mapped[str] = mapped_column(String(16), default="system")
     theme: Mapped[str] = mapped_column(String(8), default="system")
     default_view: Mapped[str] = mapped_column(String(8), default="grid")
     time_format: Mapped[str] = mapped_column(String(4), default="24h")
