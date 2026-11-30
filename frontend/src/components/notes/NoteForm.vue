@@ -338,14 +338,14 @@ defineExpose({ finish, color, loaded })
           <span class="flex-1">{{ $t('note.conflictCopy') }}</span>
           <button
             type="button"
-            class="cursor-pointer font-medium text-accent"
+            class="ui-hit cursor-pointer font-medium text-accent"
             @click="router.push(`/note/${note.conflict_of}`)"
           >
             {{ $t('note.openOriginal') }}
           </button>
           <button
             type="button"
-            class="cursor-pointer font-medium text-accent"
+            class="ui-hit cursor-pointer font-medium text-accent"
             @click="updateNote(note.id, { conflict_of: null })"
           >
             {{ $t('note.dismissConflict') }}
@@ -353,7 +353,7 @@ defineExpose({ finish, color, loaded })
         </div>
         <input
           v-model="title"
-          class="min-w-0 bg-transparent py-1.5 text-base font-semibold tracking-[-0.01em] outline-none placeholder:text-faint pointer-coarse:text-lg"
+          class="min-w-0 bg-transparent py-1.5 text-base font-semibold tracking-[-0.01em] outline-none placeholder:text-faint pointer-coarse:py-2 pointer-coarse:text-lg"
           :placeholder="$t('note.title')"
           :aria-label="$t('note.title')"
           :readonly="trashed || !loaded"
@@ -463,7 +463,7 @@ defineExpose({ finish, color, loaded })
       <span class="ms-auto sm:hidden" />
       <button
         type="button"
-        class="ui-button ui-button--ghost h-9 text-ink"
+        class="ui-button ui-button--ghost h-9 text-ink pointer-coarse:h-11"
         data-testid="close-note"
         @click="emit('close')"
       >

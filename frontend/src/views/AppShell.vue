@@ -172,7 +172,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
       <p>{{ $t('pwa.installHint') }}</p>
       <button
         type="button"
-        class="mt-1 cursor-pointer font-medium text-accent"
+        class="ui-hit mt-1 cursor-pointer font-medium text-accent"
         @click="closeInstallHint"
       >
         {{ $t('pwa.dismiss') }}

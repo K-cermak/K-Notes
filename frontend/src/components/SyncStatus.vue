@@ -47,7 +47,7 @@ const canSync = computed(() => sync.state !== 'syncing' && sync.state !== 'unaut
   <div class="flex shrink-0" data-testid="sync-status" :data-state="sync.state">
     <PopoverRoot>
       <PopoverTrigger
-        class="flex h-9 cursor-pointer items-center gap-1.5 px-1.5 text-muted transition-colors duration-150 hover:text-ink data-[state=open]:text-ink"
+        class="flex h-9 cursor-pointer items-center justify-center gap-1.5 px-1.5 text-muted transition-colors duration-150 hover:text-ink data-[state=open]:text-ink pointer-coarse:h-11 pointer-coarse:min-w-11"
         :aria-label="label"
         :title="$t(`sync.${sync.state}`)"
       >

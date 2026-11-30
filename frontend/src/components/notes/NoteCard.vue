@@ -153,14 +153,21 @@ function select(event: MouseEvent): void {
       </h3>
       <div
         ref="body"
-        class="max-h-[22rem] overflow-hidden text-sm break-words"
+        class="max-h-[22rem] overflow-x-visible overflow-y-clip text-sm break-words"
         :class="[note.title && 'mt-1.5', clipped && 'mask-b-from-[calc(100%-48px)]']"
         data-testid="card-body"
       >
         <ul v-if="checklist" class="flex flex-col" data-testid="card-items">
-          <li v-for="item in openItems" :key="item.id" class="flex items-start gap-2 py-0.5">
+          <!-- On touch screens a checkbox takes taps across its row's height and out to the card's
+               edge, but not on its text, which opens the note. -->
+          <li
+            v-for="item in openItems"
+            :key="item.id"
+            class="relative flex items-start gap-2 py-0.5"
+          >
             <span class="grid h-5 shrink-0 place-items-center" @click.stop>
               <UiCheckbox
+                class="pointer-coarse:after:absolute pointer-coarse:after:inset-y-0 pointer-coarse:after:-start-4 pointer-coarse:after:w-11 pointer-coarse:after:content-['']"
                 :model-value="false"
                 :disabled="trashed"
                 :aria-label="item.text"
@@ -169,10 +176,11 @@ function select(event: MouseEvent): void {
             </span>
             <span class="min-w-0 break-words">{{ item.text }}</span>
           </li>
-          <li v-if="checkedItems.length > 0" class="pt-1">
+          <!-- On touch screens a 44 px row that takes taps across the card's width. -->
+          <li v-if="checkedItems.length > 0" class="relative pt-1 pointer-coarse:pt-0">
             <button
               type="button"
-              class="ui-disclosure py-0.5"
+              class="ui-disclosure py-0.5 pointer-coarse:py-3.5 pointer-coarse:after:absolute pointer-coarse:after:-inset-x-4 pointer-coarse:after:inset-y-0 pointer-coarse:after:content-['']"
               :aria-expanded="showChecked"
               data-testid="card-checked"
               @click.stop="expanded.toggle(note.id)"
@@ -182,9 +190,14 @@ function select(event: MouseEvent): void {
             </button>
           </li>
           <template v-if="showChecked">
-            <li v-for="item in checkedItems" :key="item.id" class="flex items-start gap-2 py-0.5">
+            <li
+              v-for="item in checkedItems"
+              :key="item.id"
+              class="relative flex items-start gap-2 py-0.5"
+            >
               <span class="grid h-5 shrink-0 place-items-center" @click.stop>
                 <UiCheckbox
+                  class="pointer-coarse:after:absolute pointer-coarse:after:inset-y-0 pointer-coarse:after:-start-4 pointer-coarse:after:w-11 pointer-coarse:after:content-['']"
                   :model-value="true"
                   :disabled="trashed"
                   :aria-label="item.text"

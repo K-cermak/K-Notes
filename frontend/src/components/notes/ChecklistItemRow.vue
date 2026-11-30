@@ -100,13 +100,17 @@ defineExpose({
   >
     <span
       v-if="!readonly"
-      class="drag-handle grid h-8 w-5 shrink-0 cursor-grab touch-none place-items-center text-muted opacity-0 group-focus-within/item:opacity-100 group-hover/item:opacity-100 pointer-coarse:opacity-100"
+      class="drag-handle grid h-8 w-5 shrink-0 cursor-grab touch-none place-items-center text-muted opacity-0 group-focus-within/item:opacity-100 group-hover/item:opacity-100 pointer-coarse:h-11 pointer-coarse:opacity-100"
       :aria-hidden="true"
     >
       <GripVertical :size="16" />
     </span>
-    <span class="grid h-8 shrink-0 place-items-center px-1" :class="readonly && 'ms-1'">
+    <span
+      class="grid h-8 shrink-0 place-items-center px-1 pointer-coarse:h-11"
+      :class="readonly && 'ms-1'"
+    >
       <UiCheckbox
+        class="ui-hit"
         :model-value="item.checked"
         :disabled="readonly"
         :aria-label="text"
@@ -118,7 +122,7 @@ defineExpose({
       ref="field"
       v-model="text"
       rows="1"
-      class="min-w-0 flex-1 resize-none overflow-hidden bg-transparent py-1.5 leading-5 outline-none placeholder:text-faint pointer-coarse:text-base"
+      class="min-w-0 flex-1 resize-none overflow-hidden bg-transparent py-1.5 leading-5 outline-none placeholder:text-faint pointer-coarse:py-3 pointer-coarse:text-base"
       :class="item.checked && 'text-muted line-through'"
       :readonly="readonly"
       :maxlength="MAX_ITEM_LENGTH"
@@ -130,13 +134,17 @@ defineExpose({
       @focus="focused = true"
       @blur="focused = false"
     />
+    <!-- On touch screens only on the item being edited: always there, it was easy to hit by
+         mistake, and nothing brings a removed item back. Pressing it leaves the focus in the item,
+         so it is still there when the tap lands. -->
     <button
       v-if="!readonly"
       type="button"
-      class="grid size-8 shrink-0 cursor-pointer place-items-center text-muted opacity-0 transition-colors duration-150 group-focus-within/item:opacity-100 group-hover/item:opacity-100 hover:bg-[color-mix(in_srgb,var(--ink)_6%,transparent)] hover:text-ink pointer-coarse:opacity-100"
+      class="ui-hit grid size-8 shrink-0 cursor-pointer place-items-center text-muted opacity-0 transition-colors duration-150 group-focus-within/item:opacity-100 group-hover/item:opacity-100 hover:bg-[color-mix(in_srgb,var(--ink)_6%,transparent)] hover:text-ink pointer-coarse:invisible pointer-coarse:size-11 pointer-coarse:group-focus-within/item:visible"
       :aria-label="$t('checklist.remove')"
       :title="$t('checklist.remove')"
       data-testid="item-remove"
+      @mousedown.prevent
       @click="emit('remove')"
     >
       <X :size="16" />

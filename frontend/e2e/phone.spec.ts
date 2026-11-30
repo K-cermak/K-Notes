@@ -118,7 +118,8 @@ test.describe('on a phone', () => {
     const { page } = await signedIn(browser, await newUser(browser))
     await addOnPhone(page, 'Short', 'Hello')
     await card(page, 'Short').click()
-    await expect(page.getByTestId('editor-title')).not.toHaveAttribute('readonly')
+    // The note has finished growing out of its card.
+    await expect(page.getByTestId('editor-underlay')).toBeAttached()
     const toolbar = await box(page.getByTestId('close-note'))
     await page.touchscreen.tap(195, toolbar.y - 120)
     await expect(page.getByTestId('editor-body')).toBeFocused()
@@ -128,6 +129,7 @@ test.describe('on a phone', () => {
 
     // A checklist gets the new item field.
     await page.getByTestId('fab-list').click()
+    await expect(page.getByTestId('add-item')).toBeFocused()
     await page.keyboard.type('Milk')
     await page.getByTestId('editor-title').fill('Shop')
     await page.touchscreen.tap(195, toolbar.y - 120)
@@ -166,6 +168,95 @@ test.describe('on a phone', () => {
     const colour = (locator: Locator) =>
       locator.evaluate((el) => getComputedStyle(el).backgroundColor)
     expect(await colour(underlay)).toBe(await colour(page.getByTestId('note-form')))
+
+    // Also for a note that grew out of its card.
+    await page.getByTestId('editor-title').fill('Coloured')
+    await page.getByTestId('editor-back').click()
+    await expect(page.getByTestId('editor')).toHaveCount(0)
+    await card(page, 'Coloured').click()
+    await expect(page.getByTestId('editor')).toHaveAttribute('data-morph', /waiting|growing/)
+    await expect(underlay).toBeAttached()
+    expect(await colour(underlay)).toBe(await colour(page.getByTestId('note-form')))
+  })
+
+  test('controls on the notes and in the editor take taps over 44 px', async ({ browser }) => {
+    const { page } = await signedIn(browser, await newUser(browser))
+    await page.getByTestId('fab-list').click()
+    await expect(page.getByTestId('add-item')).toBeFocused()
+    await page.keyboard.type('Milk')
+    await expect(page.getByTestId('item-text')).toHaveValue('Milk')
+    await page.keyboard.press('Enter')
+    await page.keyboard.type('Eggs')
+    await expect(page.getByTestId('item-text')).toHaveCount(2)
+    await page.getByTestId('editor-title').fill('Shop')
+    await page.getByTestId('item-checkbox').nth(1).click()
+    await page.getByTestId('checked-toggle').click()
+    await labelOpenNote(page, 'Food')
+    const form = page.getByTestId('note-form')
+    const atLeast44 = async (locator: Locator) => {
+      const { width, height } = await box(locator)
+      expect(
+        Math.min(width, height),
+        await locator.evaluate((el) => el.outerHTML.slice(0, 80)),
+      ).toBeGreaterThanOrEqual(44)
+    }
+
+    await atLeast44(page.getByTestId('editor-title'))
+    // The new item field's label, which focuses it, takes the row's hairline borders too.
+    await atLeast44(page.getByTestId('add-item').locator('xpath=ancestor::label[1]'))
+    await atLeast44(page.getByTestId('close-note'))
+    for (const control of [
+      form.getByTestId('item-checkbox').first(),
+      form.getByTestId('checked-toggle'),
+      form.getByTestId('label-remove'),
+    ]) {
+      expect(await hits44(control), (await control.getAttribute('data-testid')) ?? '').toBe(true)
+    }
+    // Remove buttons show only on the item being edited.
+    await expect(form.getByTestId('item-remove').first()).toBeHidden()
+    await form.getByTestId('item-text').first().focus()
+    await expect(form.getByTestId('item-remove').first()).toBeVisible()
+    expect(await hits44(form.getByTestId('item-remove').first())).toBe(true)
+    await form.getByTestId('item-remove').first().click()
+    await expect(form.getByTestId('item-text')).toHaveCount(1)
+    await page.getByTestId('editor-back').click()
+    await expect(page.getByTestId('editor')).toHaveCount(0)
+
+    const shop = card(page, 'Shop')
+    await expect(shop.getByTestId('card-checked')).toBeVisible()
+    // "N checked items" is a 44 px row across the card.
+    const checked = shop.getByTestId('card-checked')
+    expect((await box(checked)).height).toBeGreaterThanOrEqual(44)
+    const edges = await box(shop)
+    const middle = (await box(checked)).y + 22
+    expect(
+      await page.evaluate(
+        ({ xs, y }) => xs.map((x) => document.elementFromPoint(x, y)?.getAttribute('data-testid')),
+        { xs: [edges.x + 3, edges.x + edges.width - 3], y: middle },
+      ),
+    ).toEqual(['card-checked', 'card-checked'])
+    expect(await hits44(shop.getByTestId('label-chip'))).toBe(true)
+    await atLeast44(page.getByTestId('sync-status').getByRole('button'))
+    await atLeast44(page.getByTestId('account-menu'))
+    await atLeast44(page.getByTestId('fab-list'))
+    // A card checkbox takes its row's height, from the card's edge to its text.
+    const checkbox = shop.getByRole('checkbox')
+    const row = await box(checkbox.locator('xpath=ancestor::li[1]'))
+    const tick = await box(checkbox)
+    const reaches = await page.evaluate(
+      ({ points }) => points.map(([x, y]) => document.elementFromPoint(x, y)?.role),
+      {
+        points: [
+          [tick.x - 14, row.y + 1],
+          [tick.x - 14, row.y + row.height - 1],
+          [tick.x + tick.width + 6, row.y + row.height / 2],
+        ],
+      },
+    )
+    expect(reaches).toEqual(['checkbox', 'checkbox', 'checkbox'])
+
+    await page.goto('/settings/profile')
+    for (const option of await page.locator('.ui-segmented__option').all()) await atLeast44(option)
   })
 })
 

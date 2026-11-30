@@ -352,6 +352,16 @@
     padding: 0;
   }
 
+  @media (pointer: coarse) {
+    .ui-segmented__option {
+      height: 44px;
+    }
+
+    .ui-segmented__option--icon {
+      width: 44px;
+    }
+  }
+
   /* Banner: .ui-notice.ui-notice--success > svg.ui-notice__icon + content. */
   .ui-notice {
     --tone: var(--muted);
@@ -458,6 +468,10 @@
       cursor: not-allowed;
       color: var(--faint);
     }
+
+    @media (pointer: coarse) {
+      height: 44px;
+    }
   }
 
   .ui-menu-label {
@@ -539,6 +553,10 @@
     font-weight: 500;
     cursor: pointer;
     transition: background-color var(--motion-fast);
+
+    @media (pointer: coarse) {
+      height: 44px;
+    }
   }
 
   /* Usage bar: .ui-meter[role=meter] > .ui-meter__bar with an inline width. */
