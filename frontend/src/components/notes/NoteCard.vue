@@ -8,7 +8,6 @@ import {
   ChevronDown,
   ImagePlus,
   Pin,
-  PinOff,
   Trash2,
   Undo2,
 } from '@lucide/vue'
@@ -215,8 +214,7 @@ function select(event: MouseEvent): void {
       :title="$t(note.pinned ? 'note.unpin' : 'note.pin')"
       @click.stop="actions.pin(note.id, !note.pinned)"
     >
-      <PinOff v-if="note.pinned" :size="18" />
-      <Pin v-else :size="18" />
+      <Pin :size="18" :fill="note.pinned ? 'currentColor' : 'none'" />
     </button>
 
     <div

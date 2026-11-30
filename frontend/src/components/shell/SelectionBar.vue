@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { Archive, ArchiveRestore, Pin, PinOff, Tag, Trash2, Undo2, X } from '@lucide/vue'
+import { Archive, ArchiveRestore, Pin, Tag, Trash2, Undo2, X } from '@lucide/vue'
 import { db } from '@/db/schema'
 import type { NotesView } from '@/notes'
 import { useLiveQuery } from '@/composables/useLiveQuery'
@@ -85,8 +85,7 @@ async function finish(action: (ids: string[]) => Promise<unknown>): Promise<void
         :title="$t(allPinned ? 'note.unpin' : 'note.pin')"
         @click="finish((ids) => actions.updateMany(ids, { pinned: !allPinned }))"
       >
-        <PinOff v-if="allPinned" :size="18" />
-        <Pin v-else :size="18" />
+        <Pin :size="18" :fill="allPinned ? 'currentColor' : 'none'" />
       </button>
       <ColorPicker
         :model-value="color"

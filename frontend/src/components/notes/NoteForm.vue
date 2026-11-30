@@ -4,7 +4,7 @@ import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 import type { JSONContent } from '@tiptap/core'
 import { Editor, EditorContent } from '@tiptap/vue-3'
-import { Archive, ArchiveRestore, ArrowLeft, ImagePlus, Pin, PinOff, Undo2 } from '@lucide/vue'
+import { Archive, ArchiveRestore, ArrowLeft, ImagePlus, Pin, Undo2 } from '@lucide/vue'
 import { noteAttachments, removeAttachment } from '@/db/attachments'
 import { convertNote } from '@/db/checklist'
 import { byName, setNoteLabel } from '@/db/labels'
@@ -376,8 +376,7 @@ defineExpose({ finish, color, loaded })
           :title="$t(pinned ? 'note.unpin' : 'note.pin')"
           @click="togglePin"
         >
-          <PinOff v-if="pinned" :size="18" />
-          <Pin v-else :size="18" />
+          <Pin :size="18" :fill="pinned ? 'currentColor' : 'none'" />
         </button>
       </div>
     </div>
