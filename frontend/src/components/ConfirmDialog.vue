@@ -7,10 +7,15 @@ import {
   AlertDialogRoot,
   AlertDialogTitle,
 } from 'reka-ui'
+import { useBackDismiss } from '@/composables/useBackDismiss'
 import { useConfirmStore } from '@/stores/confirm'
 import UiButton from '@/components/ui/UiButton.vue'
 
 const confirm = useConfirmStore()
+useBackDismiss(
+  () => confirm.request !== null,
+  () => confirm.answer(false),
+)
 </script>
 
 <template>

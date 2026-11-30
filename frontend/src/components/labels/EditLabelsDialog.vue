@@ -19,11 +19,16 @@ import {
   setNoteLabel,
 } from '@/db/labels'
 import { db } from '@/db/schema'
+import { useBackDismiss } from '@/composables/useBackDismiss'
 import { useLiveQuery } from '@/composables/useLiveQuery'
 import { useSnackbarStore } from '@/stores/snackbar'
 import { iconButton } from '@/components/ui/menu'
 
 const open = defineModel<boolean>('open', { required: true })
+useBackDismiss(
+  () => open.value,
+  () => (open.value = false),
+)
 
 const { t } = useI18n()
 const snackbar = useSnackbarStore()

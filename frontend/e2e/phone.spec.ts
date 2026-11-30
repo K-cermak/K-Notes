@@ -51,8 +51,98 @@ function intersects(
   return a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height
 }
 
+const PNG = Buffer.from(
+  'iVBORw0KGgoAAAANSUhEUgAAAAgAAAAGCAIAAABxZ0isAAAAFElEQVR4nGM8YaPBgA0wYRWlkwQAsioBOPy3KEAAAAAASUVORK5CYII=',
+  'base64',
+)
+
+/** Waits until the history has an entry for each open layer, so Back has one to take. */
+async function layers(page: Page, count: number): Promise<void> {
+  await expect
+    .poll(() => page.evaluate(() => (history.state as { layer?: number } | null)?.layer ?? 0))
+    .toBe(count)
+}
+
+async function longPress(page: Page, locator: Locator): Promise<void> {
+  const { x, y, width } = await box(locator)
+  const cdp = await page.context().newCDPSession(page)
+  const touchPoints = [{ x: x + width / 2, y: y + 20 }]
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints })
+  await page.waitForTimeout(700)
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
+}
+
 test.describe('on a phone', () => {
   test.use(phone)
+
+  test('Back closes the drawer before it navigates, and leaves no entry behind', async ({
+    browser,
+  }) => {
+    const { page } = await signedIn(browser, await newUser(browser))
+    const menu = page.getByRole('button', { name: 'Main menu' })
+    // Closed with a tap on the scrim, the drawer takes its entry with it.
+    await menu.click()
+    await layers(page, 1)
+    await page.mouse.click(370, 400)
+    await expect(menu).toHaveAttribute('aria-expanded', 'false')
+    await layers(page, 0)
+
+    await menu.click()
+    await page.getByTestId('drawer').getByRole('link', { name: 'Archive' }).click()
+    await expect(page).toHaveURL(/\/archive$/)
+    await expect(menu).toHaveAttribute('aria-expanded', 'false')
+    await menu.click()
+    await layers(page, 1)
+    await page.goBack()
+    await expect(menu).toHaveAttribute('aria-expanded', 'false')
+    await expect(page).toHaveURL(/\/archive$/)
+    // One Back reaches the notes, past the entry the drawer had there when Archive was chosen.
+    await page.goBack()
+    await expect(page).toHaveURL(/\/$/)
+    await expect(page.getByTestId('note-card').or(page.getByTestId('empty-state'))).toBeVisible()
+    await page.goBack()
+    await expect(page).toHaveURL('about:blank')
+  })
+
+  test('Back clears a selection, then navigates as usual', async ({ browser }) => {
+    const { page } = await signedIn(browser, await newUser(browser))
+    await addOnPhone(page, 'Chosen')
+    await longPress(page, card(page, 'Chosen'))
+    await expect(page.getByTestId('selection-count')).toHaveText('1 selected')
+    await layers(page, 1)
+    await page.goBack()
+    await expect(page.getByTestId('selection-bar')).toHaveCount(0)
+    await expect(page).toHaveURL(/\/$/)
+    await page.goBack()
+    await expect(page).toHaveURL('about:blank')
+  })
+
+  test('Back closes the image viewer and keeps the note open', async ({ browser }) => {
+    const { page } = await signedIn(browser, await newUser(browser))
+    await addOnPhone(page, 'Photo')
+    await card(page, 'Photo').click()
+    const chooser = page.waitForEvent('filechooser')
+    await page.getByTestId('editor-add-image').click()
+    await (await chooser).setFiles({ name: 'map.png', mimeType: 'image/png', buffer: PNG })
+    await page.getByTestId('note-form').getByTestId('note-image').click()
+    const viewer = page.getByTestId('image-viewer')
+    await expect(viewer).toBeVisible()
+    await layers(page, 1)
+    await page.goBack()
+    await expect(viewer).toHaveCount(0)
+    await expect(page.getByTestId('editor')).toBeVisible()
+    await expect(page).toHaveURL(/\/note\//)
+
+    // Closed with its own button, the viewer leaves the next Back to close the note.
+    await page.getByTestId('note-form').getByTestId('note-image').click()
+    await layers(page, 1)
+    await viewer.getByRole('button', { name: 'Close' }).click()
+    await expect(viewer).toHaveCount(0)
+    await layers(page, 0)
+    await page.goBack()
+    await expect(page.getByTestId('editor')).toHaveCount(0)
+    await expect(page).toHaveURL(/\/$/)
+  })
 
   for (const width of [320, 390, 412]) {
     test(`the snackbar leaves the floating buttons free at ${width} px`, async ({ browser }) => {
@@ -295,6 +385,18 @@ test.describe('on a phone', () => {
     await page.mouse.up()
     await expect.poll(shadow).not.toContain('inset')
   })
+})
+
+test('on a desktop Back goes through the pages, whatever is selected', async ({ browser }) => {
+  const { page } = await signedIn(browser, await newUser(browser))
+  await page.getByTestId('composer').click()
+  await page.getByTestId('editor-title').fill('Desk')
+  await page.getByTestId('close-note').click()
+  await card(page, 'Desk').hover()
+  await card(page, 'Desk').getByTestId('card-select').click()
+  await expect(page.getByTestId('selection-count')).toHaveText('1 selected')
+  await page.goBack()
+  await expect(page).toHaveURL('about:blank')
 })
 
 test('on a desktop the sign-in form focuses the e-mail field', async ({ page }) => {

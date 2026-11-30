@@ -4,6 +4,7 @@ import { useRoute, useRouter, type RouteLocationNormalizedLoaded } from 'vue-rou
 import { ListChecks, Plus } from '@lucide/vue'
 import type { LocalNote } from '@/db/schema'
 import type { NotesView as View } from '@/notes'
+import { useBackDismiss } from '@/composables/useBackDismiss'
 import { useMarqueeSelection } from '@/composables/useMarqueeSelection'
 import { useMediaQuery } from '@/composables/useMediaQuery'
 import { dismissInstallHint, wantsInstallHint } from '@/pwa'
@@ -56,6 +57,14 @@ const drawerOpen = computed({
     }
   },
 })
+useBackDismiss(
+  () => compact.value && overlayOpen.value,
+  () => (overlayOpen.value = false),
+)
+useBackDismiss(
+  () => selection.active,
+  () => selection.clear(),
+)
 const composer = ref<{ start: (type?: LocalNote['type']) => void } | null>(null)
 const main = ref<HTMLElement | null>(null)
 const editLabels = ref(false)

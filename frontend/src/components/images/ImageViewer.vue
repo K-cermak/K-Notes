@@ -4,6 +4,7 @@ import { DialogContent, DialogOverlay, DialogPortal, DialogRoot, DialogTitle } f
 import { ChevronLeft, ChevronRight, X } from '@lucide/vue'
 import type { LocalAttachment } from '@/db/schema'
 import NoteImage from './NoteImage.vue'
+import { useBackDismiss } from '@/composables/useBackDismiss'
 import { allowZoom } from '@/zoom'
 
 /** A note's images one at a time over everything else, with arrows between them. */
@@ -12,6 +13,10 @@ const index = defineModel<number | null>('index', { required: true })
 
 const current = computed(() => (index.value === null ? undefined : props.attachments[index.value]))
 const count = computed(() => props.attachments.length)
+useBackDismiss(
+  () => !!current.value,
+  () => (index.value = null),
+)
 
 // The rest of the app does not zoom, but a photo often needs a closer look.
 let releaseZoom: (() => void) | null = null

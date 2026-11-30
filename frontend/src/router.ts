@@ -1,4 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router'
+import { installLayers, layersSettled } from '@/history'
 import type { NotesView } from '@/notes'
 import { useInstanceStore } from '@/stores/instance'
 import { useSessionStore } from '@/stores/session'
@@ -110,6 +111,8 @@ export const router = createRouter({
   ],
 })
 
+installLayers(router)
+
 router.beforeEach(async (to) => {
   const instance = useInstanceStore()
   const session = useSessionStore()
@@ -140,6 +143,8 @@ export function afterSignIn(next: unknown): string {
  * history to come back to; a page opened directly goes to `fallback` instead.
  */
 export async function goBack(fallback: string): Promise<void> {
+  // A layer closing on the way out (a sheet, a confirmation) first takes its own entry back.
+  await layersSettled()
   if (window.history.state?.back) router.back()
   else await router.replace(fallback)
 }
