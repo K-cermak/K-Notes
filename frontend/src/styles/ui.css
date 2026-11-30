@@ -127,6 +127,23 @@
     }
   }
 
+  /* A card or row that shows it is pressed on touch screens, which have no hover: <a class="ui-press">.
+     The tint is an inset shadow, so it also covers a background set inline, such as a note's colour.
+     It waits a moment before it shows, so a finger that only starts a scroll does not flash it; an
+     element with its own transition utility lists box-shadow in it for the wait to work. */
+  .ui-press {
+    transition-property: box-shadow;
+    transition-duration: var(--motion-fast);
+    transition-timing-function: var(--motion-ease);
+
+    @media (pointer: coarse) {
+      &:active {
+        box-shadow: inset 0 0 0 100vmax var(--hover-tint);
+        transition-delay: 60ms;
+      }
+    }
+  }
+
   /* Text fields and selects: <input class="ui-input">, <textarea class="ui-input">. */
   .ui-input,
   .ui-select {
@@ -471,6 +488,10 @@
 
     @media (pointer: coarse) {
       height: 44px;
+
+      &:active {
+        background: color-mix(in srgb, var(--ink) 6%, var(--bg));
+      }
     }
   }
 

@@ -32,7 +32,7 @@ const sections = ['profile', 'security', 'tokens', 'storage', 'device'] as const
           :key="section"
           :to="`/settings/${section}`"
           replace
-          class="border-b-2 border-transparent px-2 py-2 whitespace-nowrap text-muted hover:text-ink aria-[current=page]:border-ink aria-[current=page]:text-ink sm:border-s-2 sm:border-b-0 sm:px-3"
+          class="ui-press border-b-2 border-transparent px-2 py-2 whitespace-nowrap text-muted hover:text-ink aria-[current=page]:border-ink aria-[current=page]:text-ink sm:border-s-2 sm:border-b-0 sm:px-3"
           :data-testid="`settings-${section}`"
         >
           {{ $t(`settings.${section}.title`) }}

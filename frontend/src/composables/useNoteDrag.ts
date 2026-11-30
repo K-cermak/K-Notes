@@ -87,6 +87,8 @@ export function useNoteDrag(options: {
     pending.armed = true
     pending.timer = null
     suppressClickUntil = Number.POSITIVE_INFINITY
+    // A short buzz says the card is picked up (Android; iOS Safari has no vibration).
+    if ('vibrate' in navigator) navigator.vibrate(10)
     options.onLongPress(pending.id)
   }
 

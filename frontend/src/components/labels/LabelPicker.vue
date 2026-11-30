@@ -96,7 +96,7 @@ async function create(): Promise<void> {
         <ul class="max-h-[260px] overflow-y-auto pb-1">
           <li v-for="label in visible" :key="label.id">
             <label
-              class="flex h-10 cursor-pointer items-center gap-3 px-3 hover:bg-[color-mix(in_srgb,var(--ink)_5%,var(--bg))] pointer-coarse:h-11"
+              class="ui-press flex h-10 cursor-pointer items-center gap-3 px-3 hover:bg-[color-mix(in_srgb,var(--ink)_5%,var(--bg))] pointer-coarse:h-11"
             >
               <UiCheckbox
                 :model-value="state(label.id)"
@@ -109,7 +109,7 @@ async function create(): Promise<void> {
         <button
           v-if="canCreate"
           type="button"
-          class="flex h-10 cursor-pointer items-center gap-3 border-t border-line px-3 text-start hover:bg-[color-mix(in_srgb,var(--ink)_5%,var(--bg))] pointer-coarse:h-11"
+          class="ui-press flex h-10 cursor-pointer items-center gap-3 border-t border-line px-3 text-start hover:bg-[color-mix(in_srgb,var(--ink)_5%,var(--bg))] pointer-coarse:h-11"
           data-testid="create-label"
           @click="create"
         >

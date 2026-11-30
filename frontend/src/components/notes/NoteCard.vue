@@ -101,7 +101,7 @@ function select(event: MouseEvent): void {
 
 <template>
   <article
-    class="group relative flex flex-col border transition-[border-color] duration-150 hover:border-(--line-hover-card) focus-visible:border-ink focus-visible:outline-none"
+    class="group ui-press relative flex flex-col border transition-[border-color,box-shadow] duration-150 hover:border-(--line-hover-card) focus-visible:border-ink focus-visible:outline-none"
     :class="selected && 'outline-2! -outline-offset-2! outline-ink!'"
     :style="{
       ...noteSurface(color),

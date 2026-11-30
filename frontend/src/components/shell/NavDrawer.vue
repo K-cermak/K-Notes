@@ -41,7 +41,7 @@ function leave(): void {
   hovered.value = false
 }
 const entry =
-  'flex h-12 shrink-0 items-center gap-6 px-6 whitespace-nowrap transition-colors duration-150 hover:bg-[color-mix(in_srgb,var(--ink)_5%,var(--bg))]'
+  'ui-press flex h-12 shrink-0 items-center gap-6 px-6 whitespace-nowrap transition-[color,background-color,box-shadow] duration-150 hover:bg-[color-mix(in_srgb,var(--ink)_5%,var(--bg))]'
 const activeEntry = 'bg-[color-mix(in_srgb,var(--ink)_8%,var(--bg))] font-medium text-ink'
 const label = computed(() => [
   'min-w-0 transition-opacity duration-150',

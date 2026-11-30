@@ -258,6 +258,43 @@ test.describe('on a phone', () => {
     await page.goto('/settings/profile')
     for (const option of await page.locator('.ui-segmented__option').all()) await atLeast44(option)
   })
+
+  test('a pressed card is tinted, and a long-press gives a short buzz', async ({ browser }) => {
+    const { page, context } = await signedIn(browser, await newUser(browser))
+    await addOnPhone(page, 'Pressed')
+    expect(
+      await page.evaluate(() =>
+        getComputedStyle(document.documentElement).getPropertyValue('-webkit-tap-highlight-color'),
+      ),
+    ).toBe('rgba(0, 0, 0, 0)')
+    await page.evaluate(() => {
+      const buzzes: unknown[] = []
+      Object.assign(window, { buzzes })
+      Object.defineProperty(navigator, 'vibrate', {
+        value: (pattern: unknown) => buzzes.push(pattern) > 0,
+      })
+    })
+    const pressed = card(page, 'Pressed')
+    const { x, y, width } = await box(pressed)
+    const cdp = await context.newCDPSession(page)
+    const point = [{ x: x + width / 2, y: y + 20 }]
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: point })
+    await expect(page.getByTestId('selection-count')).toHaveText('1 selected')
+    expect(await page.evaluate(() => (window as unknown as { buzzes: unknown[] }).buzzes)).toEqual([
+      10,
+    ])
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
+    await page.getByRole('button', { name: 'Clear selection' }).click()
+
+    // Chromium sets no :active state for touches sent through CDP, so a press of the emulated
+    // pointer stands in for the finger here.
+    const shadow = () => pressed.evaluate((el) => getComputedStyle(el).boxShadow)
+    await page.mouse.move(x + width / 2, y + 20)
+    await page.mouse.down()
+    await expect.poll(shadow).toContain('inset')
+    await page.mouse.up()
+    await expect.poll(shadow).not.toContain('inset')
+  })
 })
 
 test('on a desktop the sign-in form focuses the e-mail field', async ({ page }) => {
