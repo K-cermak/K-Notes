@@ -217,13 +217,17 @@ watch(
   { immediate: true },
 )
 
-function setColor(value: NoteColor): void {
-  if (id.value) void updateNote(id.value, { color: value })
+// Tapping a button takes the focus from the title, which saves; a draft being created by that save
+// would not take a change made to the draft meanwhile, so these wait for it.
+async function setColor(value: NoteColor): Promise<void> {
+  await queue
+  if (id.value) await updateNote(id.value, { color: value })
   else draft.value.color = value
 }
 
-function togglePin(): void {
-  if (id.value) void actions.pin(id.value, !pinned.value)
+async function togglePin(): Promise<void> {
+  await queue
+  if (id.value) await actions.pin(id.value, !pinned.value)
   else draft.value.pinned = !pinned.value
 }
 
