@@ -104,6 +104,20 @@ test.describe('on a phone', () => {
     await page.goBack()
     await expect(page).toHaveURL('about:blank')
   })
+
+  test('the sign-in form starts near the top with no field focused', async ({ page }) => {
+    await page.goto('/login')
+    const submit = page.getByRole('button', { name: 'Sign in' })
+    await expect(submit).toBeVisible()
+    const { y, height } = await box(submit)
+    expect(y + height).toBeLessThan(844 / 2)
+    expect(await page.evaluate(() => document.activeElement === document.body)).toBe(true)
+  })
+})
+
+test('on a desktop the sign-in form focuses the e-mail field', async ({ page }) => {
+  await page.goto('/login')
+  await expect(page.getByLabel('E-mail')).toBeFocused()
 })
 
 test('on a desktop the label remove button shows on hover', async ({ browser }) => {

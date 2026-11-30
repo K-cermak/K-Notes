@@ -2,6 +2,7 @@
 import { computed, onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { api, call } from '@/api/client'
+import { useMediaQuery } from '@/composables/useMediaQuery'
 import { useSubmit } from '@/composables/useSubmit'
 import { useSessionStore } from '@/stores/session'
 import AuthLayout from '@/components/AuthLayout.vue'
@@ -12,6 +13,8 @@ import UiNotice from '@/components/ui/UiNotice.vue'
 
 const route = useRoute()
 const router = useRouter()
+// A field focused at once would raise the keyboard of a phone over the form before it is read.
+const finePointer = useMediaQuery('(pointer: fine)')
 const session = useSessionStore()
 const check = useSubmit()
 const { pending, error, attempt } = useSubmit()
@@ -74,7 +77,7 @@ async function submit(): Promise<void> {
           autocomplete="new-password"
           :invalid="tooShort"
           required
-          autofocus
+          :autofocus="finePointer"
         />
       </UiField>
       <UiNotice v-if="error" tone="error">{{ error }}</UiNotice>

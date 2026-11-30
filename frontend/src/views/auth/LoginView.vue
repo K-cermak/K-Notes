@@ -4,6 +4,7 @@ import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
 import { api, call, type Me } from '@/api/client'
 import { useCaptcha } from '@/composables/useCaptcha'
+import { useMediaQuery } from '@/composables/useMediaQuery'
 import { useSubmit } from '@/composables/useSubmit'
 import { afterSignIn } from '@/router'
 import { useInstanceStore } from '@/stores/instance'
@@ -18,6 +19,8 @@ import UiNotice from '@/components/ui/UiNotice.vue'
 
 const route = useRoute()
 const router = useRouter()
+// A field focused at once would raise the keyboard of a phone over the form before it is read.
+const finePointer = useMediaQuery('(pointer: fine)')
 const i18n = useI18n()
 const instance = useInstanceStore()
 const session = useSessionStore()
@@ -123,7 +126,7 @@ async function submitCode(): Promise<void> {
             type="email"
             autocomplete="username"
             required
-            autofocus
+            :autofocus="finePointer"
           />
         </UiField>
         <UiField :label="$t('account.password')" for="login-password">
