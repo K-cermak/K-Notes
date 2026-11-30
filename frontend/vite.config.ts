@@ -40,7 +40,8 @@ export default defineConfig({
         short_name: branding.short_name,
         description: branding.description,
         theme_color: branding.theme_color,
-        background_color: branding.theme_color,
+        // The launch screen, which should match the first screen to avoid a flash before it.
+        background_color: branding.background_color,
         display: 'standalone',
         start_url: '/',
         scope: '/',

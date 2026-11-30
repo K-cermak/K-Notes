@@ -2,5 +2,6 @@
   "name": "K-Notes",
   "short_name": "K-Notes",
   "description": "Self-hosted notes with offline sync",
-  "theme_color": "#171717"
+  "theme_color": "#171717",
+  "background_color": "#ffffff"
 }

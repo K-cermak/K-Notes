@@ -89,6 +89,18 @@ test('the browser considers the app installable', async ({ browser }) => {
   expect(installabilityErrors).toEqual([])
   const manifest = await cdp.send('Page.getAppManifest')
   expect(manifest.errors).toEqual([])
+  // The launch screen has the colour of the light page, so it does not flash before it.
+  const { background_color } = JSON.parse(manifest.data ?? '{}') as {
+    background_color?: string
+  }
+  const pageBackground = await page.evaluate(() =>
+    getComputedStyle(document.body)
+      .backgroundColor.match(/\d+/g)!
+      .slice(0, 3)
+      .map((c) => Number(c).toString(16).padStart(2, '0'))
+      .join(''),
+  )
+  expect(background_color).toBe(`#${pageBackground}`)
 })
 
 test('a new version shows "Update available" and reloads only when asked', async ({ browser }) => {
