@@ -113,6 +113,42 @@ test.describe('on a phone', () => {
     expect(y + height).toBeLessThan(844 / 2)
     expect(await page.evaluate(() => document.activeElement === document.body)).toBe(true)
   })
+
+  test('tapping below a note puts the cursor at its end', async ({ browser }) => {
+    const { page } = await signedIn(browser, await newUser(browser))
+    await addOnPhone(page, 'Short', 'Hello')
+    await card(page, 'Short').click()
+    await expect(page.getByTestId('editor-title')).not.toHaveAttribute('readonly')
+    const toolbar = await box(page.getByTestId('close-note'))
+    await page.touchscreen.tap(195, toolbar.y - 120)
+    await expect(page.getByTestId('editor-body')).toBeFocused()
+    await page.keyboard.type(' there')
+    await page.getByTestId('editor-back').click()
+    await expect(card(page, 'Short').getByTestId('card-body')).toHaveText('Hello there')
+
+    // A checklist gets the new item field.
+    await page.getByTestId('fab-list').click()
+    await page.keyboard.type('Milk')
+    await page.getByTestId('editor-title').fill('Shop')
+    await page.touchscreen.tap(195, toolbar.y - 120)
+    await expect(page.getByTestId('add-item')).toBeFocused()
+    await page.getByTestId('editor-back').click()
+
+    // A note in the trash is read-only and stays so.
+    await card(page, 'Short').click()
+    await page.getByTestId('note-form').getByRole('button', { name: 'More' }).click()
+    await page.getByRole('menuitem', { name: 'Delete note' }).click()
+    await expect(page.getByTestId('editor')).toHaveCount(0)
+    await page.goto('/trash')
+    await card(page, 'Short').click()
+    await expect(page.getByTestId('editor')).toBeVisible()
+    await page.touchscreen.tap(195, toolbar.y - 120)
+    expect(
+      await page.evaluate(() =>
+        document.activeElement?.matches('input, textarea, [contenteditable="true"]'),
+      ),
+    ).toBe(false)
+  })
 })
 
 test('on a desktop the sign-in form focuses the e-mail field', async ({ page }) => {

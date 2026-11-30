@@ -121,17 +121,17 @@ function createEditor(content: JSONContent, editable: boolean): void {
 }
 
 // Not Tiptap's focus command: it focuses a frame later regardless, and typing into the title in
-// the meantime went to the body.
-function focusBodyEnd(): void {
+// the meantime went to the body. Unless forced, it leaves a field the user is already typing in.
+function focusBodyEnd(force = false): void {
   const current = editor.value
   if (!current || current.isDestroyed) return
   // EditorContent moves the editor into the page a few ticks after it renders.
   if (!current.view.dom.isConnected) {
-    requestAnimationFrame(focusBodyEnd)
+    requestAnimationFrame(() => focusBodyEnd(force))
     return
   }
   const active = document.activeElement
-  if (active?.matches('input, textarea, [contenteditable="true"]')) return
+  if (!force && active?.matches('input, textarea, [contenteditable="true"]')) return
   current.commands.setTextSelection(current.state.doc.content.size)
   current.view.focus()
 }
@@ -231,7 +231,23 @@ async function togglePin(): Promise<void> {
   else draft.value.pinned = !pinned.value
 }
 
-const checklist = ref<{ flush: () => Promise<void> } | null>(null)
+const checklist = ref<{ flush: () => Promise<void>; focusAdd: () => void } | null>(null)
+const scroller = ref<HTMLElement | null>(null)
+const content = ref<HTMLElement | null>(null)
+
+/**
+ * Tapping the empty space below the note's text puts the cursor at its end, or in a checklist's
+ * new item field, as in Keep (SPEC 9, Editor). Taps on anything in the note go to that instead.
+ */
+function onBlankClick(event: MouseEvent): void {
+  if (trashed.value || !loaded.value) return
+  if (event.target !== scroller.value && event.target !== content.value) return
+  const list = noteType.value === 'checklist'
+  const body = content.value?.querySelector(list ? '[data-testid="checklist"]' : '.ProseMirror')
+  if (body && event.clientY < body.getBoundingClientRect().bottom) return
+  if (list) checklist.value?.focusAdd()
+  else focusBodyEnd(true)
+}
 
 /** Saves what is pending and discards the note if it is empty (SPEC 9, Editor). */
 async function finish(): Promise<void> {
@@ -299,7 +315,7 @@ defineExpose({ finish, color, loaded })
         <ArrowLeft :size="20" />
       </button>
     </div>
-    <div class="min-h-0 flex-1 overflow-y-auto">
+    <div ref="scroller" class="min-h-0 flex-1 overflow-y-auto" @click="onBlankClick">
       <ImageCollage
         :attachments="attachments"
         :removable="!trashed"
@@ -310,7 +326,10 @@ defineExpose({ finish, color, loaded })
       <ImageViewer v-model:index="viewing" :attachments="attachments" />
       <!-- The pin sits beside the title but comes after the note's text in the page, so Tab goes
            from the title straight to the text. -->
-      <div class="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-2 px-4 pt-3 pb-2">
+      <div
+        ref="content"
+        class="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-2 px-4 pt-3 pb-2"
+      >
         <div
           v-if="note?.conflict_of"
           class="col-span-2 mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 border border-[color-mix(in_srgb,var(--warning)_35%,transparent)] bg-[color-mix(in_srgb,var(--warning)_8%,transparent)] px-3 py-2 text-label"

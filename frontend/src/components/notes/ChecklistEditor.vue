@@ -226,6 +226,9 @@ onMounted(() => {
 })
 
 defineExpose({
+  focusAdd(): void {
+    addField.value?.focus()
+  },
   /** Writes everything pending now; the form calls it before it closes. */
   async flush(): Promise<void> {
     flushTimer()
