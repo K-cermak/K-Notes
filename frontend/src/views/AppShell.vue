@@ -211,10 +211,12 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
     }"
     data-testid="marquee"
   />
-  <!-- Phones have no composer bar, so a new list gets its own smaller button above the main one. -->
+  <!-- Phones have no composer bar, so a new list gets its own smaller button above the main one.
+       Both move up out of the way of a snackbar (AppSnackbar sets the offset). -->
   <div
     v-if="compact && composing"
-    class="fixed right-[max(16px,env(safe-area-inset-right))] bottom-[max(16px,env(safe-area-inset-bottom))] z-20 flex flex-col items-center gap-3"
+    class="fixed right-[max(16px,env(safe-area-inset-right))] bottom-[max(16px,env(safe-area-inset-bottom))] z-20 flex translate-y-[calc(var(--snackbar-offset,0px)*-1)] flex-col items-center gap-3 transition-[translate] duration-240 ease-out motion-reduce:transition-none"
+    data-testid="fabs"
   >
     <button
       type="button"
