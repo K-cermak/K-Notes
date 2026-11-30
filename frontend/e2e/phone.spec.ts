@@ -22,6 +22,28 @@ async function box(locator: Locator) {
   return found!
 }
 
+/** True when every point of a 44 × 44 px square centred on the element reaches it. */
+async function hits44(locator: Locator): Promise<boolean> {
+  return locator.evaluate((el) => {
+    const r = el.getBoundingClientRect()
+    const x = r.left + r.width / 2
+    const y = r.top + r.height / 2
+    return [-21, 0, 21].every((dx) =>
+      [-21, 0, 21].every((dy) => el.contains(document.elementFromPoint(x + dx, y + dy))),
+    )
+  })
+}
+
+/** Gives the open note a new label through its More menu. */
+async function labelOpenNote(page: Page, name: string): Promise<void> {
+  await page.getByTestId('note-form').getByRole('button', { name: 'More' }).click()
+  await page.getByRole('menuitem', { name: 'Add label' }).click()
+  await page.getByTestId('label-picker').getByRole('textbox').fill(name)
+  await page.keyboard.press('Enter')
+  await expect(page.getByTestId('note-form').getByTestId('label-chip')).toHaveText([name])
+  await page.keyboard.press('Escape')
+}
+
 function intersects(
   a: { x: number; y: number; width: number; height: number },
   b: { x: number; y: number; width: number; height: number },
@@ -49,4 +71,33 @@ test.describe('on a phone', () => {
       await expect(page.getByTestId('editor')).toBeVisible()
     })
   }
+
+  test('cards offer no label removal, the editor a full-size one', async ({ browser }) => {
+    const { page } = await signedIn(browser, await newUser(browser))
+    await addOnPhone(page, 'Tagged')
+    await card(page, 'Tagged').click()
+    await labelOpenNote(page, 'Work')
+    const remove = page.getByTestId('note-form').getByTestId('label-remove')
+    await expect(remove).toBeVisible()
+    expect(await hits44(remove)).toBe(true)
+    await page.getByTestId('editor-back').click()
+    await expect(card(page, 'Tagged').getByTestId('label-chip')).toHaveText(['Work'])
+    await expect(card(page, 'Tagged').getByTestId('label-remove')).toBeHidden()
+  })
+})
+
+test('on a desktop the label remove button shows on hover', async ({ browser }) => {
+  const { page } = await signedIn(browser, await newUser(browser))
+  await page.getByTestId('composer').click()
+  await page.getByTestId('editor-title').fill('Hovered')
+  await labelOpenNote(page, 'Home')
+  await page.getByTestId('close-note').click()
+  const chip = card(page, 'Hovered').getByTestId('label-chip')
+  await expect(chip).toHaveText(['Home'])
+  const remove = card(page, 'Hovered').getByTestId('label-remove')
+  await expect(remove).toBeHidden()
+  await chip.hover()
+  await expect(remove).toBeVisible()
+  await remove.click()
+  await expect(chip).toHaveCount(0)
 })

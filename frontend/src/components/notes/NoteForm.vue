@@ -356,6 +356,7 @@ defineExpose({ finish, color, loaded })
           :note-id="id"
           :labels="labels"
           :color="color"
+          removable-on-touch
           class="col-span-2 pt-1 pb-2"
         />
         <p v-if="edited" class="ui-meta col-span-2 pt-1 text-end sm:hidden">

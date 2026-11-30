@@ -10,6 +10,11 @@ const props = defineProps<{
   labels: LocalLabel[]
   color: NoteColor
   limit?: number
+  /**
+   * Offers the remove button on touch screens too, where no hover reveals it. Off on cards, where
+   * it sat next to the chip that opens the label and one mis-tap removed the label.
+   */
+  removableOnTouch?: boolean
 }>()
 
 const router = useRouter()
@@ -21,20 +26,23 @@ const router = useRouter()
       v-for="label in labels.slice(0, limit ?? labels.length)"
       :key="label.id"
       class="group/chip flex h-6 max-w-full items-center border text-meta text-ink"
+      :class="removableOnTouch && 'pointer-coarse:h-8'"
       :style="{ borderColor: noteLine(color) }"
     >
       <button
         type="button"
-        class="min-w-0 cursor-pointer truncate px-1.5"
+        class="ui-hit min-w-0 cursor-pointer self-stretch px-1.5"
         data-testid="label-chip"
         @click.stop="router.push(`/label/${label.id}`)"
       >
-        {{ label.name }}
+        <span class="block truncate">{{ label.name }}</span>
       </button>
       <button
         type="button"
-        class="hidden size-5 shrink-0 cursor-pointer place-items-center text-muted group-hover/chip:grid hover:text-ink pointer-coarse:grid"
+        class="ui-hit hidden size-5 shrink-0 cursor-pointer place-items-center text-muted group-hover/chip:grid hover:text-ink"
+        :class="removableOnTouch && 'pointer-coarse:grid pointer-coarse:size-8'"
         :aria-label="$t('labels.remove', { name: label.name })"
+        data-testid="label-remove"
         @click.stop="setNoteLabel(props.noteId, label.id, false)"
       >
         <X :size="12" />

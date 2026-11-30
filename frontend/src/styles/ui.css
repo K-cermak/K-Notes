@@ -108,6 +108,25 @@
     }
   }
 
+  /* A tap target of at least 44 × 44 px around a smaller control on touch screens:
+     <button class="ui-hit">. The area is the control's ::after, so the control must not clip its
+     overflow, and a positioned control keeps its own position. */
+  .ui-hit {
+    @media (pointer: coarse) {
+      position: relative;
+
+      &::after {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: max(100%, 44px);
+        height: max(100%, 44px);
+        translate: -50% -50%;
+      }
+    }
+  }
+
   /* Text fields and selects: <input class="ui-input">, <textarea class="ui-input">. */
   .ui-input,
   .ui-select {
