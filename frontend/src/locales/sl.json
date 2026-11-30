@@ -397,7 +397,8 @@
   "pwa": {
     "updateReady": "Na voljo je posodobitev",
     "reload": "Znova naloži",
-    "installHint": "Dodajte to aplikacijo na začetni zaslon: tapnite Deli in nato „Dodaj na začetni zaslon“. Sicer lahko Safari po tednu dni neuporabe odstrani vaše zapiske iz te naprave.",
+    "installHint": "Dodajte to aplikacijo na začetni zaslon: v Safariju odprite meni Deli (na novejših iPhonih je pod ⋯) in izberite „Dodaj na začetni zaslon“ (pod „Prikaži več“, če ga ni na seznamu). Sicer lahko Safari po tednu dni neuporabe odstrani vaše zapiske iz te naprave.",
+    "installFirst": "Najprej dodajte aplikacijo na začetni zaslon, da se boste prijavili samo enkrat: v Safariju odprite meni Deli (na novejših iPhonih je pod ⋯) in izberite „Dodaj na začetni zaslon“ (pod „Prikaži več“, če ga ni na seznamu).",
     "dismiss": "Razumem"
   },
   "selection": {

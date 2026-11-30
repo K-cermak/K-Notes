@@ -397,7 +397,8 @@
   "pwa": {
     "updateReady": "Update beschikbaar",
     "reload": "Opnieuw laden",
-    "installHint": "Zet deze app op je beginscherm: tik op ‘Deel’ en dan op ‘Zet op beginscherm’. Anders kan Safari je notities van dit apparaat verwijderen als je de app een week niet gebruikt.",
+    "installHint": "Zet deze app op je beginscherm: open in Safari het menu ‘Deel’ (op nieuwere iPhones onder ⋯) en kies ‘Zet op beginscherm’ (onder ‘Toon meer’ als het er niet tussen staat). Anders kan Safari je notities van dit apparaat verwijderen als je de app een week niet gebruikt.",
+    "installFirst": "Zet de app eerst op je beginscherm, dan hoef je maar één keer in te loggen: open in Safari het menu ‘Deel’ (op nieuwere iPhones onder ⋯) en kies ‘Zet op beginscherm’ (onder ‘Toon meer’ als het er niet tussen staat).",
     "dismiss": "OK"
   },
   "selection": {

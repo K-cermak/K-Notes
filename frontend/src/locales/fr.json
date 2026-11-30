@@ -397,7 +397,8 @@
   "pwa": {
     "updateReady": "Mise à jour disponible",
     "reload": "Actualiser",
-    "installHint": "Ajoutez cette application à votre écran d’accueil : touchez Partager, puis « Sur l’écran d’accueil ». Sinon, Safari risque de supprimer vos notes de cet appareil après une semaine sans utilisation.",
+    "installHint": "Ajoutez cette application à votre écran d’accueil : ouvrez le menu Partager de Safari (sous ⋯ sur les iPhone récents), puis choisissez « Sur l’écran d’accueil » (sous « Afficher plus » s’il n’apparaît pas). Sinon, Safari risque de supprimer vos notes de cet appareil après une semaine sans utilisation.",
+    "installFirst": "Ajoutez d’abord l’application à votre écran d’accueil pour ne vous connecter qu’une seule fois : ouvrez le menu Partager de Safari (sous ⋯ sur les iPhone récents), puis choisissez « Sur l’écran d’accueil » (sous « Afficher plus » s’il n’apparaît pas).",
     "dismiss": "J’ai compris"
   },
   "selection": {

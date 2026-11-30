@@ -397,7 +397,8 @@
   "pwa": {
     "updateReady": "Pieejams atjauninājums",
     "reload": "Pārlādēt",
-    "installHint": "Pievienojiet šo lietotni sākuma ekrānam: pieskarieties pogai Kopīgot un pēc tam „Pievienot sākuma ekrānam”. Citādi Safari var izdzēst jūsu piezīmes no šīs ierīces, ja lietotne nedēļu netiek izmantota.",
+    "installHint": "Pievienojiet šo lietotni sākuma ekrānam: atveriet Safari izvēlni Kopīgot (jaunākos iPhone tā ir zem ⋯) un izvēlieties „Pievienot sākuma ekrānam” (zem „Skatīt vairāk”, ja tā nav redzama). Citādi Safari var izdzēst jūsu piezīmes no šīs ierīces, ja lietotne nedēļu netiek izmantota.",
+    "installFirst": "Vispirms pievienojiet lietotni sākuma ekrānam, lai pierakstītos tikai vienreiz: atveriet Safari izvēlni Kopīgot (jaunākos iPhone tā ir zem ⋯) un izvēlieties „Pievienot sākuma ekrānam” (zem „Skatīt vairāk”, ja tā nav redzama).",
     "dismiss": "Skaidrs"
   },
   "selection": {

@@ -397,7 +397,8 @@
   "pwa": {
     "updateReady": "Update available",
     "reload": "Reload",
-    "installHint": "Add this app to your home screen: tap Share, then “Add to Home Screen”. Safari may otherwise remove your notes from this device after a week without use.",
+    "installHint": "Add this app to your Home Screen: open Safari’s Share menu (on newer iPhones it is under ⋯), then choose “Add to Home Screen” (under “View More” if it is not listed). Safari may otherwise remove your notes from this device after a week without use.",
+    "installFirst": "Add this app to your Home Screen first, so you only sign in once: open Safari’s Share menu (on newer iPhones it is under ⋯), then choose “Add to Home Screen” (under “View More” if it is not listed).",
     "dismiss": "Got it"
   },
   "selection": {

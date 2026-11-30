@@ -397,7 +397,8 @@
   "pwa": {
     "updateReady": "Je k dispozícii aktualizácia",
     "reload": "Načítať znova",
-    "installHint": "Pridajte si túto aplikáciu na plochu: klepnite na Zdieľať a potom na „Pridať na plochu“. Inak môže Safari po týždni bez používania odstrániť vaše poznámky z tohto zariadenia.",
+    "installHint": "Pridajte si túto aplikáciu na plochu: v Safari otvorte ponuku Zdieľať (na novších iPhonoch je pod ⋯) a zvoľte „Pridať na plochu“ (ak tam nie je, je pod „Zobraziť viac“). Inak môže Safari po týždni bez používania odstrániť vaše poznámky z tohto zariadenia.",
+    "installFirst": "Najprv si aplikáciu pridajte na plochu, aby ste sa prihlasovali len raz: v Safari otvorte ponuku Zdieľať (na novších iPhonoch je pod ⋯) a zvoľte „Pridať na plochu“ (ak tam nie je, je pod „Zobraziť viac“).",
     "dismiss": "Rozumiem"
   },
   "selection": {

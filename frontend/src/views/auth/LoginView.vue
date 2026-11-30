@@ -6,6 +6,7 @@ import { api, call, type Me } from '@/api/client'
 import { useCaptcha } from '@/composables/useCaptcha'
 import { useMediaQuery } from '@/composables/useMediaQuery'
 import { useSubmit } from '@/composables/useSubmit'
+import { dismissInstallHint, wantsInstallHint } from '@/pwa'
 import { afterSignIn } from '@/router'
 import { useInstanceStore } from '@/stores/instance'
 import { useSessionStore } from '@/stores/session'
@@ -27,6 +28,14 @@ const session = useSessionStore()
 const { pending, error, failure, attempt } = useSubmit({ unauthorized: 'login.invalid' })
 const second = useSubmit({ unauthorized: 'login.invalidCode' })
 const { config: captcha, token: captchaToken, afterFailure } = useCaptcha('login')
+
+// A Home Screen app on iOS has storage of its own, so whoever adds the app after signing in here
+// has to sign in again there; the hint comes before the form (SPEC 10).
+const installHint = ref(wantsInstallHint())
+function closeInstallHint(): void {
+  dismissInstallHint()
+  installHint.value = false
+}
 
 const email = ref('')
 const password = ref('')
@@ -85,6 +94,16 @@ async function submitCode(): Promise<void> {
 
 <template>
   <AuthLayout :title="$t(pendingToken ? 'login.codeTitle' : 'login.title')">
+    <UiNotice v-if="installHint && !pendingToken" tone="info" data-testid="install-hint">
+      <p>{{ $t('pwa.installFirst') }}</p>
+      <button
+        type="button"
+        class="ui-hit mt-1 cursor-pointer font-medium text-accent"
+        @click="closeInstallHint"
+      >
+        {{ $t('pwa.dismiss') }}
+      </button>
+    </UiNotice>
     <UiNotice v-if="redirectError" tone="error">{{ redirectError }}</UiNotice>
     <form
       v-if="pendingToken"

@@ -397,7 +397,8 @@
   "pwa": {
     "updateReady": "Värskendus on saadaval",
     "reload": "Laadi uuesti",
-    "installHint": "Lisa see rakendus avakuvale: puuduta nuppu Jaga ja seejärel „Lisa avakuvale“. Muidu võib Safari sinu märkmed pärast nädalast kasutamata jätmist sellest seadmest eemaldada.",
+    "installHint": "Lisa see rakendus avakuvale: ava Safaris menüü Jaga (uuematel iPhone’idel on see ⋯ all) ja vali „Lisa avakuvale“ (kui seda pole näha, siis „Kuva rohkem“ alt). Muidu võib Safari sinu märkmed pärast nädalast kasutamata jätmist sellest seadmest eemaldada.",
+    "installFirst": "Lisa rakendus kõigepealt avakuvale, siis pead sisse logima ainult üks kord: ava Safaris menüü Jaga (uuematel iPhone’idel on see ⋯ all) ja vali „Lisa avakuvale“ (kui seda pole näha, siis „Kuva rohkem“ alt).",
     "dismiss": "Selge"
   },
   "selection": {

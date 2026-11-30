@@ -397,7 +397,8 @@
   "pwa": {
     "updateReady": "Frissítés érhető el",
     "reload": "Újratöltés",
-    "installHint": "Add hozzá az alkalmazást a kezdőképernyőhöz: koppints a Megosztás gombra, majd a „Főképernyőhöz adás” lehetőségre. Különben a Safari egy hét használaton kívüli idő után törölheti a jegyzeteidet erről az eszközről.",
+    "installHint": "Add hozzá az alkalmazást a kezdőképernyőhöz: nyisd meg a Safari Megosztás menüjét (újabb iPhone-okon a ⋯ alatt van), majd válaszd a „Főképernyőhöz adás” lehetőséget (a „Továbbiak megjelenítése” alatt, ha nem látod). Különben a Safari egy hét használaton kívüli idő után törölheti a jegyzeteidet erről az eszközről.",
+    "installFirst": "Először add hozzá az alkalmazást a kezdőképernyőhöz, így csak egyszer kell bejelentkezned: nyisd meg a Safari Megosztás menüjét (újabb iPhone-okon a ⋯ alatt van), majd válaszd a „Főképernyőhöz adás” lehetőséget (a „Továbbiak megjelenítése” alatt, ha nem látod).",
     "dismiss": "Értem"
   },
   "selection": {

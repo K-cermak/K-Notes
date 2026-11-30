@@ -397,7 +397,8 @@
   "pwa": {
     "updateReady": "Actualización disponible",
     "reload": "Recargar",
-    "installHint": "Añade esta app a tu pantalla de inicio: toca Compartir y después «Añadir a pantalla de inicio». Si no, Safari podría borrar tus notas de este dispositivo tras una semana sin usarla.",
+    "installHint": "Añade esta app a tu pantalla de inicio: abre el menú Compartir de Safari (en los iPhone más recientes está en ⋯) y elige «Añadir a pantalla de inicio» (en «Ver más» si no aparece). Si no, Safari podría borrar tus notas de este dispositivo tras una semana sin usarla.",
+    "installFirst": "Añade primero la app a tu pantalla de inicio para iniciar sesión solo una vez: abre el menú Compartir de Safari (en los iPhone más recientes está en ⋯) y elige «Añadir a pantalla de inicio» (en «Ver más» si no aparece).",
     "dismiss": "Entendido"
   },
   "selection": {

@@ -397,7 +397,8 @@
   "pwa": {
     "updateReady": "Pembaruan tersedia",
     "reload": "Muat ulang",
-    "installHint": "Tambahkan aplikasi ini ke layar utama: ketuk Bagikan, lalu “Tambah ke Layar Utama”. Jika tidak, Safari dapat menghapus catatan Anda dari perangkat ini setelah seminggu tidak digunakan.",
+    "installHint": "Tambahkan aplikasi ini ke layar utama: buka menu Bagikan di Safari (di iPhone yang lebih baru ada di bawah ⋯), lalu pilih “Tambah ke Layar Utama” (di bawah “Lihat Lainnya” jika tidak tercantum). Jika tidak, Safari dapat menghapus catatan Anda dari perangkat ini setelah seminggu tidak digunakan.",
+    "installFirst": "Tambahkan dulu aplikasi ini ke layar utama agar Anda cukup login sekali: buka menu Bagikan di Safari (di iPhone yang lebih baru ada di bawah ⋯), lalu pilih “Tambah ke Layar Utama” (di bawah “Lihat Lainnya” jika tidak tercantum).",
     "dismiss": "Oke"
   },
   "selection": {

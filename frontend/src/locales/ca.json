@@ -397,7 +397,8 @@
   "pwa": {
     "updateReady": "Hi ha una actualització disponible",
     "reload": "Torna a carregar",
-    "installHint": "Afegeix aquesta aplicació a la pantalla d’inici: toca Comparteix i després «Afegeix a la pantalla d’inici». Si no ho fas, és possible que Safari suprimeixi les notes d’aquest dispositiu després d’una setmana sense fer-la servir.",
+    "installHint": "Afegeix aquesta aplicació a la pantalla d’inici: obre el menú Comparteix del Safari (als iPhone més nous és a ⋯) i tria «Afegeix a la pantalla d’inici» (a «Mostra’n més» si no hi surt). Si no ho fas, és possible que Safari suprimeixi les notes d’aquest dispositiu després d’una setmana sense fer-la servir.",
+    "installFirst": "Afegeix primer l’aplicació a la pantalla d’inici, així només iniciaràs la sessió una vegada: obre el menú Comparteix del Safari (als iPhone més nous és a ⋯) i tria «Afegeix a la pantalla d’inici» (a «Mostra’n més» si no hi surt).",
     "dismiss": "Entesos"
   },
   "selection": {

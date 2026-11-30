@@ -397,7 +397,8 @@
   "pwa": {
     "updateReady": "Uppdatering tillgänglig",
     "reload": "Läs in igen",
-    "installHint": "Lägg till appen på hemskärmen: tryck på Dela och sedan på ”Lägg till på hemskärmen”. Annars kan Safari ta bort dina anteckningar från enheten efter en vecka utan användning.",
+    "installHint": "Lägg till appen på hemskärmen: öppna Dela-menyn i Safari (på nyare iPhone finns den under ⋯) och välj ”Lägg till på hemskärmen” (under ”Visa fler” om den inte syns). Annars kan Safari ta bort dina anteckningar från enheten efter en vecka utan användning.",
+    "installFirst": "Lägg först till appen på hemskärmen, så behöver du bara logga in en gång: öppna Dela-menyn i Safari (på nyare iPhone finns den under ⋯) och välj ”Lägg till på hemskärmen” (under ”Visa fler” om den inte syns).",
     "dismiss": "Uppfattat"
   },
   "selection": {

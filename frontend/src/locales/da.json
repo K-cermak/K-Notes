@@ -397,7 +397,8 @@
   "pwa": {
     "updateReady": "Opdatering klar",
     "reload": "Genindlæs",
-    "installHint": "Føj appen til din hjemmeskærm: Tryk på Del og derefter på »Føj til hjemmeskærm«. Ellers kan Safari fjerne dine noter fra denne enhed, hvis appen ikke bruges i en uge.",
+    "installHint": "Føj appen til din hjemmeskærm: Åbn Del-menuen i Safari (på nyere iPhones ligger den under ⋯), og vælg »Føj til hjemmeskærm« (under »Vis flere«, hvis den ikke står der). Ellers kan Safari fjerne dine noter fra denne enhed, hvis appen ikke bruges i en uge.",
+    "installFirst": "Føj først appen til din hjemmeskærm, så du kun skal logge ind én gang: Åbn Del-menuen i Safari (på nyere iPhones ligger den under ⋯), og vælg »Føj til hjemmeskærm« (under »Vis flere«, hvis den ikke står der).",
     "dismiss": "OK"
   },
   "selection": {

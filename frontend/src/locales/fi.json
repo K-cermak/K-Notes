@@ -397,7 +397,8 @@
   "pwa": {
     "updateReady": "Päivitys saatavilla",
     "reload": "Lataa uudelleen",
-    "installHint": "Lisää sovellus kotivalikkoon: napauta Jaa ja sitten ”Lisää Koti-valikkoon”. Muuten Safari voi poistaa muistiinpanosi tältä laitteelta, jos sovellusta ei käytetä viikkoon.",
+    "installHint": "Lisää sovellus kotivalikkoon: avaa Safarin Jaa-valikko (uudemmissa iPhoneissa se on ⋯-kohdan alla) ja valitse ”Lisää Koti-valikkoon” (kohdasta ”Näytä lisää”, jos sitä ei näy). Muuten Safari voi poistaa muistiinpanosi tältä laitteelta, jos sovellusta ei käytetä viikkoon.",
+    "installFirst": "Lisää sovellus ensin kotivalikkoon, niin kirjaudut sisään vain kerran: avaa Safarin Jaa-valikko (uudemmissa iPhoneissa se on ⋯-kohdan alla) ja valitse ”Lisää Koti-valikkoon” (kohdasta ”Näytä lisää”, jos sitä ei näy).",
     "dismiss": "Selvä"
   },
   "selection": {

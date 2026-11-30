@@ -397,7 +397,8 @@
   "pwa": {
     "updateReady": "K dispozici je aktualizace",
     "reload": "Načíst znovu",
-    "installHint": "Přidejte si tuto aplikaci na plochu: klepněte na Sdílet a potom na „Přidat na plochu“. Jinak může Safari po týdnu bez používání smazat vaše poznámky z tohoto zařízení.",
+    "installHint": "Přidejte si tuto aplikaci na plochu: v Safari otevřete nabídku Sdílet (na novějších iPhonech je pod ⋯) a zvolte „Přidat na plochu“ (pokud tam není, je pod „Zobrazit více“). Jinak může Safari po týdnu bez používání smazat vaše poznámky z tohoto zařízení.",
+    "installFirst": "Nejdřív si aplikaci přidejte na plochu, ať se přihlašujete jen jednou: v Safari otevřete nabídku Sdílet (na novějších iPhonech je pod ⋯) a zvolte „Přidat na plochu“ (pokud tam není, je pod „Zobrazit více“).",
     "dismiss": "Rozumím"
   },
   "selection": {

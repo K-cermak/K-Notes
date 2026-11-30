@@ -397,7 +397,8 @@
   "pwa": {
     "updateReady": "Yra naujinys",
     "reload": "Įkelti iš naujo",
-    "installHint": "Pridėkite šią programą prie pagrindinio ekrano: palieskite „Bendrinti“, tada „Pridėti prie pagrindinio ekrano“. Kitaip „Safari“ gali pašalinti jūsų užrašus iš šio įrenginio, jei programos nenaudosite savaitę.",
+    "installHint": "Pridėkite šią programą prie pagrindinio ekrano: „Safari“ atidarykite meniu „Bendrinti“ (naujesniuose „iPhone“ jis yra po ⋯) ir pasirinkite „Pridėti prie pagrindinio ekrano“ (po „Rodyti daugiau“, jei jo nematyti). Kitaip „Safari“ gali pašalinti jūsų užrašus iš šio įrenginio, jei programos nenaudosite savaitę.",
+    "installFirst": "Pirmiausia pridėkite programą prie pagrindinio ekrano, kad prisijungtumėte tik kartą: „Safari“ atidarykite meniu „Bendrinti“ (naujesniuose „iPhone“ jis yra po ⋯) ir pasirinkite „Pridėti prie pagrindinio ekrano“ (po „Rodyti daugiau“, jei jo nematyti).",
     "dismiss": "Supratau"
   },
   "selection": {

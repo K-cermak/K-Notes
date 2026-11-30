@@ -397,7 +397,8 @@
   "pwa": {
     "updateReady": "Oppdatering tilgjengelig",
     "reload": "Last inn på nytt",
-    "installHint": "Legg til appen på Hjem-skjermen: trykk på Del og deretter på «Legg til på Hjem-skjerm». Ellers kan Safari fjerne notatene dine fra denne enheten etter en uke uten bruk.",
+    "installHint": "Legg til appen på Hjem-skjermen: Åpne Del-menyen i Safari (på nyere iPhoner ligger den under ⋯), og velg «Legg til på Hjem-skjerm» (under «Vis flere» hvis den ikke står der). Ellers kan Safari fjerne notatene dine fra denne enheten etter en uke uten bruk.",
+    "installFirst": "Legg til appen på Hjem-skjermen først, så du bare trenger å logge inn én gang: Åpne Del-menyen i Safari (på nyere iPhoner ligger den under ⋯), og velg «Legg til på Hjem-skjerm» (under «Vis flere» hvis den ikke står der).",
     "dismiss": "Skjønner"
   },
   "selection": {

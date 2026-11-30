@@ -138,6 +138,37 @@ test.describe('in Safari on an iPhone', () => {
     viewport: { width: 390, height: 760 },
   })
 
+  test('the sign-in page asks to add the app first, until dismissed', async ({ browser }) => {
+    const context = await browser.newContext()
+    const page = await context.newPage()
+    await page.goto('/login')
+    const hint = page.getByTestId('install-hint')
+    await expect(hint).toContainText('Add to Home Screen')
+    await expect(hint).toContainText('sign in once')
+    await hint.getByRole('button', { name: 'Got it' }).click()
+    await expect(hint).toHaveCount(0)
+    // Dismissed here, it stays away inside the app too.
+    const user = await newUser(browser)
+    await page.getByLabel('E-mail').fill(user.email)
+    await page.getByLabel('Password').fill(user.password)
+    await page.getByRole('button', { name: 'Sign in' }).click()
+    await expect(page.getByTestId('sync-status')).toBeVisible()
+    await expect(hint).toHaveCount(0)
+    await context.close()
+  })
+
+  test('the Home Screen app shows no hint', async ({ browser }) => {
+    const context = await browser.newContext()
+    await context.addInitScript(() =>
+      Object.defineProperty(navigator, 'standalone', { get: () => true }),
+    )
+    const page = await context.newPage()
+    await page.goto('/login')
+    await expect(page.getByLabel('E-mail')).toBeVisible()
+    await expect(page.getByTestId('install-hint')).toHaveCount(0)
+    await context.close()
+  })
+
   test('a hint explains how to add the app to the home screen', async ({ browser }) => {
     const { page } = await signedIn(browser, await newUser(browser))
     const hint = page.getByTestId('install-hint')

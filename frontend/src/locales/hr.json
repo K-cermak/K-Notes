@@ -397,7 +397,8 @@
   "pwa": {
     "updateReady": "Dostupno je ažuriranje",
     "reload": "Ponovno učitaj",
-    "installHint": "Dodajte ovu aplikaciju na početni zaslon: dodirnite Dijeli, a zatim „Dodaj na početni zaslon”. U suprotnom Safari nakon tjedan dana nekorištenja može izbrisati vaše bilješke s ovog uređaja.",
+    "installHint": "Dodajte ovu aplikaciju na početni zaslon: u Safariju otvorite izbornik Dijeli (na novijim iPhone uređajima nalazi se pod ⋯), a zatim odaberite „Dodaj na početni zaslon” (pod „Prikaži više” ako se ne vidi). U suprotnom Safari nakon tjedan dana nekorištenja može izbrisati vaše bilješke s ovog uređaja.",
+    "installFirst": "Najprije dodajte aplikaciju na početni zaslon kako biste se prijavili samo jednom: u Safariju otvorite izbornik Dijeli (na novijim iPhone uređajima nalazi se pod ⋯), a zatim odaberite „Dodaj na početni zaslon” (pod „Prikaži više” ako se ne vidi).",
     "dismiss": "U redu"
   },
   "selection": {

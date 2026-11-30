@@ -397,7 +397,8 @@
   "pwa": {
     "updateReady": "Đã có bản cập nhật",
     "reload": "Tải lại",
-    "installHint": "Thêm ứng dụng này vào màn hình chính: nhấn Chia sẻ, rồi chọn “Thêm vào MH chính”. Nếu không, Safari có thể xóa ghi chú của bạn khỏi thiết bị này sau một tuần không sử dụng.",
+    "installHint": "Thêm ứng dụng này vào màn hình chính: mở menu Chia sẻ của Safari (trên iPhone mới hơn, menu này nằm trong ⋯), rồi chọn “Thêm vào MH chính” (trong “Xem thêm” nếu không thấy). Nếu không, Safari có thể xóa ghi chú của bạn khỏi thiết bị này sau một tuần không sử dụng.",
+    "installFirst": "Hãy thêm ứng dụng này vào màn hình chính trước để chỉ cần đăng nhập một lần: mở menu Chia sẻ của Safari (trên iPhone mới hơn, menu này nằm trong ⋯), rồi chọn “Thêm vào MH chính” (trong “Xem thêm” nếu không thấy).",
     "dismiss": "Đã hiểu"
   },
   "selection": {

@@ -397,7 +397,8 @@
   "pwa": {
     "updateReady": "Dostępna jest aktualizacja",
     "reload": "Odśwież",
-    "installHint": "Dodaj tę aplikację do ekranu początkowego: stuknij Udostępnij, a potem „Do ekranu początkowego”. W przeciwnym razie Safari może usunąć twoje notatki z tego urządzenia po tygodniu nieużywania.",
+    "installHint": "Dodaj tę aplikację do ekranu początkowego: otwórz w Safari menu Udostępnij (w nowszych iPhone’ach jest pod ⋯), a potem wybierz „Do ekranu początkowego” (pod „Pokaż więcej”, jeśli go nie widać). W przeciwnym razie Safari może usunąć twoje notatki z tego urządzenia po tygodniu nieużywania.",
+    "installFirst": "Najpierw dodaj aplikację do ekranu początkowego, aby zalogować się tylko raz: otwórz w Safari menu Udostępnij (w nowszych iPhone’ach jest pod ⋯), a potem wybierz „Do ekranu początkowego” (pod „Pokaż więcej”, jeśli go nie widać).",
     "dismiss": "Rozumiem"
   },
   "selection": {

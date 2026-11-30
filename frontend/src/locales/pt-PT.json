@@ -397,7 +397,8 @@
   "pwa": {
     "updateReady": "Atualização disponível",
     "reload": "Recarregar",
-    "installHint": "Adicione esta aplicação ao ecrã principal: toque em Partilhar e depois em «Adicionar ao ecrã principal». Caso contrário, o Safari pode remover as suas notas deste dispositivo após uma semana sem utilização.",
+    "installHint": "Adicione esta aplicação ao ecrã principal: abra o menu Partilhar do Safari (nos iPhone mais recentes está em ⋯) e escolha «Adicionar ao ecrã principal» (em «Ver mais», se não aparecer). Caso contrário, o Safari pode remover as suas notas deste dispositivo após uma semana sem utilização.",
+    "installFirst": "Adicione primeiro a aplicação ao ecrã principal, para iniciar sessão só uma vez: abra o menu Partilhar do Safari (nos iPhone mais recentes está em ⋯) e escolha «Adicionar ao ecrã principal» (em «Ver mais», se não aparecer).",
     "dismiss": "Entendi"
   },
   "selection": {

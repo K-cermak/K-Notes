@@ -397,7 +397,8 @@
   "pwa": {
     "updateReady": "Actualizare disponibilă",
     "reload": "Reîncărcați",
-    "installHint": "Adăugați această aplicație pe ecranul principal: atingeți Partajează, apoi „Adaugă pe ecranul principal”. Altfel, Safari poate elimina notele de pe acest dispozitiv după o săptămână de neutilizare.",
+    "installHint": "Adăugați această aplicație pe ecranul principal: deschideți meniul Partajează din Safari (pe iPhone-urile mai noi se află sub ⋯), apoi alegeți „Adaugă pe ecranul principal” (sub „Afișează mai multe”, dacă nu apare). Altfel, Safari poate elimina notele de pe acest dispozitiv după o săptămână de neutilizare.",
+    "installFirst": "Adăugați mai întâi aplicația pe ecranul principal, ca să vă conectați o singură dată: deschideți meniul Partajează din Safari (pe iPhone-urile mai noi se află sub ⋯), apoi alegeți „Adaugă pe ecranul principal” (sub „Afișează mai multe”, dacă nu apare).",
     "dismiss": "Am înțeles"
   },
   "selection": {

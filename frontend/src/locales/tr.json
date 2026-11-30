@@ -397,7 +397,8 @@
   "pwa": {
     "updateReady": "Güncelleme mevcut",
     "reload": "Yeniden yükle",
-    "installHint": "Bu uygulamayı ana ekranınıza ekleyin: Paylaş düğmesine, ardından “Ana Ekrana Ekle” seçeneğine dokunun. Aksi takdirde Safari, bir hafta kullanılmadığında notlarınızı bu cihazdan kaldırabilir.",
+    "installHint": "Bu uygulamayı ana ekranınıza ekleyin: Safari’de Paylaş menüsünü açın (yeni iPhone’larda ⋯ altındadır), ardından “Ana Ekrana Ekle” seçeneğini seçin (listede yoksa “Daha Fazla Göster” altındadır). Aksi takdirde Safari, bir hafta kullanılmadığında notlarınızı bu cihazdan kaldırabilir.",
+    "installFirst": "Yalnızca bir kez oturum açmak için önce bu uygulamayı ana ekranınıza ekleyin: Safari’de Paylaş menüsünü açın (yeni iPhone’larda ⋯ altındadır), ardından “Ana Ekrana Ekle” seçeneğini seçin (listede yoksa “Daha Fazla Göster” altındadır).",
     "dismiss": "Anladım"
   },
   "selection": {

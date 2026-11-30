@@ -397,7 +397,8 @@
   "pwa": {
     "updateReady": "Atualização disponível",
     "reload": "Recarregar",
-    "installHint": "Adicione este app à sua tela de início: toque em Compartilhar e depois em “Adicionar à Tela de Início”. Caso contrário, o Safari pode remover suas notas deste dispositivo depois de uma semana sem uso.",
+    "installHint": "Adicione este app à sua tela de início: abra o menu Compartilhar do Safari (nos iPhones mais recentes ele fica em ⋯) e escolha “Adicionar à Tela de Início” (em “Ver Mais”, se não aparecer). Caso contrário, o Safari pode remover suas notas deste dispositivo depois de uma semana sem uso.",
+    "installFirst": "Adicione primeiro o app à sua tela de início, para entrar só uma vez: abra o menu Compartilhar do Safari (nos iPhones mais recentes ele fica em ⋯) e escolha “Adicionar à Tela de Início” (em “Ver Mais”, se não aparecer).",
     "dismiss": "Entendi"
   },
   "selection": {
