@@ -5,7 +5,7 @@ import { DialogContent, DialogOverlay, DialogPortal, DialogRoot, DialogTitle } f
 import NoteForm from '@/components/notes/NoteForm.vue'
 import { useCardMorph } from '@/composables/useCardMorph'
 import { useMediaQuery } from '@/composables/useMediaQuery'
-import { noteSurface, type NoteColor } from '@/notes'
+import { noteBackground, noteSurface, type NoteColor } from '@/notes'
 import { goBack } from '@/router'
 import { setBarColor } from '@/theme'
 
@@ -105,6 +105,15 @@ async function close(): Promise<void> {
       <DialogOverlay
         class="fixed inset-0 z-30 animate-fade bg-scrim data-[state=closed]:animate-fade-out"
         :class="{ 'note-scrim--travel': morph.phase.value !== 'none' }"
+      />
+      <!-- The phone editor ends where the on-screen keyboard begins, and the iOS keyboard is
+           translucent: the note's colour goes on down behind it instead of the grid. -->
+      <div
+        v-if="open && phone && morph.phase.value === 'none'"
+        class="fixed inset-x-0 top-[calc(var(--viewport-top,0px)+var(--viewport-height,100dvh))] bottom-0 z-30"
+        :style="{ background: noteBackground(form?.color ?? 'default') }"
+        aria-hidden="true"
+        data-testid="editor-underlay"
       />
       <DialogContent
         v-if="shown"

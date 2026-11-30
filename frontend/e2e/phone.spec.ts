@@ -149,6 +149,24 @@ test.describe('on a phone', () => {
       ),
     ).toBe(false)
   })
+
+  test('the note colour goes on under an iOS keyboard', async ({ browser }) => {
+    const { page } = await signedIn(browser, await newUser(browser))
+    await page.getByTestId('fab').click()
+    await page.getByTestId('note-form').getByRole('button', { name: 'Background colour' }).click()
+    await page.getByRole('radio', { name: 'Fog' }).click()
+    await page.keyboard.press('Escape')
+    // iOS keeps the layout viewport with the keyboard up and shrinks the visual one.
+    await page.evaluate(() =>
+      document.documentElement.style.setProperty('--viewport-height', '400px'),
+    )
+    const underlay = page.getByTestId('editor-underlay')
+    await expect.poll(async () => (await box(underlay)).y).toBe(400)
+    expect((await box(underlay)).height).toBe(844 - 400)
+    const colour = (locator: Locator) =>
+      locator.evaluate((el) => getComputedStyle(el).backgroundColor)
+    expect(await colour(underlay)).toBe(await colour(page.getByTestId('note-form')))
+  })
 })
 
 test('on a desktop the sign-in form focuses the e-mail field', async ({ page }) => {
