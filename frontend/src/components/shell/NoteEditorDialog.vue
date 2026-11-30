@@ -109,7 +109,7 @@ async function close(): Promise<void> {
       <!-- The phone editor ends where the on-screen keyboard begins, and the iOS keyboard is
            translucent: the note's colour goes on down behind it instead of the grid. -->
       <div
-        v-if="open && phone && morph.phase.value === 'none'"
+        v-if="open && phone && !morph.travelling.value"
         class="fixed inset-x-0 top-[calc(var(--viewport-top,0px)+var(--viewport-height,100dvh))] bottom-0 z-30"
         :style="{ background: noteBackground(form?.color ?? 'default') }"
         aria-hidden="true"
