@@ -42,6 +42,7 @@ async function labelOpenNote(page: Page, name: string): Promise<void> {
   await page.keyboard.press('Enter')
   await expect(page.getByTestId('note-form').getByTestId('label-chip')).toHaveText([name])
   await page.keyboard.press('Escape')
+  await expect(page.getByTestId('label-picker')).toHaveCount(0)
 }
 
 function intersects(
@@ -384,6 +385,73 @@ test.describe('on a phone', () => {
     await expect.poll(shadow).toContain('inset')
     await page.mouse.up()
     await expect.poll(shadow).not.toContain('inset')
+  })
+
+  test('menus rise from the bottom and close by the backdrop, a drag or Back', async ({
+    browser,
+  }) => {
+    const { page } = await signedIn(browser, await newUser(browser))
+    const atBottom = async (locator: Locator) => {
+      await expect(locator).toHaveClass(/ui-sheet/)
+      await expect
+        .poll(async () => Math.round((await box(locator)).y + (await box(locator)).height))
+        .toBe(844)
+      const { x, width } = await box(locator)
+      expect([x, width]).toEqual([0, 390])
+    }
+    await page.getByTestId('account-menu').click()
+    await atBottom(page.getByRole('menu'))
+    await page.getByTestId('sheet-backdrop').click({ position: { x: 195, y: 100 } })
+    await expect(page.getByRole('menu')).toHaveCount(0)
+
+    await page.getByTestId('sync-status').getByRole('button').click()
+    await atBottom(page.getByTestId('sync-details'))
+    await layers(page, 1)
+    await page.goBack()
+    await expect(page.getByTestId('sync-details')).toHaveCount(0)
+
+    await addOnPhone(page, 'Menus', 'Text')
+    await card(page, 'Menus').click()
+    const form = page.getByTestId('note-form')
+    const picker = page.getByTestId('color-picker')
+    await form.getByRole('button', { name: 'Background colour' }).click()
+    await atBottom(picker)
+    // A tap beside the sheet closes the sheet, not the note.
+    await page.getByTestId('sheet-backdrop').click({ position: { x: 195, y: 100 } })
+    await expect(picker).toHaveCount(0)
+    await expect(page.getByTestId('editor')).toBeVisible()
+
+    await form.getByRole('button', { name: 'Background colour' }).click()
+    await atBottom(picker)
+    const handle = await box(picker.getByTestId('sheet-handle'))
+    await page.mouse.move(handle.x + handle.width / 2, handle.y + handle.height / 2)
+    await page.mouse.down()
+    await page.mouse.move(handle.x + handle.width / 2, handle.y + 200, { steps: 8 })
+    await page.mouse.up()
+    await expect(picker).toHaveCount(0)
+
+    await form.getByRole('button', { name: 'More' }).click()
+    await atBottom(page.getByRole('menu'))
+    await layers(page, 1)
+    await page.goBack()
+    await expect(page.getByRole('menu')).toHaveCount(0)
+    await expect(page.getByTestId('editor')).toBeVisible()
+    await expect(page).toHaveURL(/\/note\//)
+
+    await form.getByRole('button', { name: 'More' }).click()
+    await page.getByRole('menuitem', { name: 'Add label' }).click()
+    await atBottom(page.getByTestId('label-picker'))
+    await page.keyboard.press('Escape')
+
+    // Formatting takes the toolbar's place and leaves the cursor in the text.
+    await page.getByTestId('editor-body').click()
+    await form.getByRole('button', { name: 'Formatting' }).click()
+    await atBottom(page.getByTestId('format-menu'))
+    await expect(page.getByTestId('editor-body')).toBeFocused()
+    await page.getByRole('button', { name: 'Bold' }).click()
+    await expect(page.getByTestId('format-menu')).toHaveCount(0)
+    await page.keyboard.type(' strong')
+    await expect(page.getByTestId('editor-body').locator('strong')).toHaveText('strong')
   })
 })
 

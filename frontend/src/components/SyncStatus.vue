@@ -1,13 +1,18 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { PopoverContent, PopoverPortal, PopoverRoot, PopoverTrigger } from 'reka-ui'
 import { Cloud, CloudAlert, CloudOff, RefreshCw } from '@lucide/vue'
 import CloudSynced from '@/components/icons/CloudSynced.vue'
+import { useSheet } from '@/composables/useSheet'
 import { floatingPanel } from '@/components/ui/menu'
+import SheetBackdrop from '@/components/ui/SheetBackdrop.vue'
+import SheetHandle from '@/components/ui/SheetHandle.vue'
 import { useSyncStore } from '@/stores/sync'
 
 const sync = useSyncStore()
+const open = ref(false)
+const sheet = useSheet(open)
 const { t, d } = useI18n()
 
 const icon = computed(
@@ -45,7 +50,7 @@ const canSync = computed(() => sync.state !== 'syncing' && sync.state !== 'unaut
 <template>
   <!-- The wrapper carries the sync state: Reka writes its own data-state (open, closed) on the trigger. -->
   <div class="flex shrink-0" data-testid="sync-status" :data-state="sync.state">
-    <PopoverRoot>
+    <PopoverRoot v-model:open="open">
       <PopoverTrigger
         class="flex h-9 cursor-pointer items-center justify-center gap-1.5 px-1.5 text-muted transition-colors duration-150 hover:text-ink data-[state=open]:text-ink pointer-coarse:h-11 pointer-coarse:min-w-11"
         :aria-label="label"
@@ -68,49 +73,53 @@ const canSync = computed(() => sync.state !== 'syncing' && sync.state !== 'unaut
         </span>
       </PopoverTrigger>
       <PopoverPortal>
+        <SheetBackdrop v-if="sheet" :open="open" @close="open = false" />
         <PopoverContent
-          :class="[floatingPanel, 'flex w-[280px] flex-col gap-3 p-4']"
+          :class="sheet ? 'ui-sheet' : [floatingPanel, 'w-[280px]']"
           side="bottom"
           align="end"
           :side-offset="6"
           :collision-padding="8"
           data-testid="sync-details"
         >
-          <div>
-            <p class="font-semibold">{{ $t(`sync.${sync.state}`) }}</p>
-            <p class="text-label text-muted">{{ $t(`sync.about.${sync.state}`) }}</p>
+          <SheetHandle v-if="sheet" @close="open = false" />
+          <div class="flex flex-col gap-3 p-4" :class="sheet && 'pt-0'">
+            <div>
+              <p class="font-semibold">{{ $t(`sync.${sync.state}`) }}</p>
+              <p class="text-label text-muted">{{ $t(`sync.about.${sync.state}`) }}</p>
+            </div>
+            <dl class="flex flex-col gap-1 border-t border-line pt-3 text-label">
+              <div class="flex justify-between gap-4">
+                <dt class="text-muted">{{ $t('sync.unsentLabel') }}</dt>
+                <dd class="tabular-nums" data-testid="sync-details-unsent">{{ sync.unsent }}</dd>
+              </div>
+              <div v-if="sync.rejected > 0" class="flex justify-between gap-4">
+                <dt class="text-muted">{{ $t('sync.rejectedLabel') }}</dt>
+                <dd class="text-danger tabular-nums">{{ sync.rejected }}</dd>
+              </div>
+              <div class="flex justify-between gap-4">
+                <dt class="text-muted">{{ $t('sync.lastSynced') }}</dt>
+                <dd class="tabular-nums" data-testid="sync-details-last">{{ lastSynced }}</dd>
+              </div>
+            </dl>
+            <RouterLink
+              v-if="sync.state === 'unauthorized'"
+              to="/login"
+              class="ui-button ui-button--sm ui-button--primary self-end"
+            >
+              {{ $t('login.submit') }}
+            </RouterLink>
+            <button
+              v-else
+              type="button"
+              class="ui-button ui-button--sm self-end"
+              :disabled="!canSync"
+              data-testid="sync-now"
+              @click="sync.syncNow()"
+            >
+              {{ $t('sync.now') }}
+            </button>
           </div>
-          <dl class="flex flex-col gap-1 border-t border-line pt-3 text-label">
-            <div class="flex justify-between gap-4">
-              <dt class="text-muted">{{ $t('sync.unsentLabel') }}</dt>
-              <dd class="tabular-nums" data-testid="sync-details-unsent">{{ sync.unsent }}</dd>
-            </div>
-            <div v-if="sync.rejected > 0" class="flex justify-between gap-4">
-              <dt class="text-muted">{{ $t('sync.rejectedLabel') }}</dt>
-              <dd class="text-danger tabular-nums">{{ sync.rejected }}</dd>
-            </div>
-            <div class="flex justify-between gap-4">
-              <dt class="text-muted">{{ $t('sync.lastSynced') }}</dt>
-              <dd class="tabular-nums" data-testid="sync-details-last">{{ lastSynced }}</dd>
-            </div>
-          </dl>
-          <RouterLink
-            v-if="sync.state === 'unauthorized'"
-            to="/login"
-            class="ui-button ui-button--sm ui-button--primary self-end"
-          >
-            {{ $t('login.submit') }}
-          </RouterLink>
-          <button
-            v-else
-            type="button"
-            class="ui-button ui-button--sm self-end"
-            :disabled="!canSync"
-            data-testid="sync-now"
-            @click="sync.syncNow()"
-          >
-            {{ $t('sync.now') }}
-          </button>
         </PopoverContent>
       </PopoverPortal>
     </PopoverRoot>

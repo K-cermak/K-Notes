@@ -79,6 +79,11 @@ const phone = useMediaQuery('(max-width: 639px)')
 const finePointer = useMediaQuery('(pointer: fine)')
 const autofocus = computed(() => shown.value?.id === 'new' || finePointer.value)
 
+// A tap on the backdrop of a sheet opened from the note closes the sheet, not the note.
+function keepOpenForSheet(event: Event): void {
+  if ((event.target as Element | null)?.closest('.ui-sheet-backdrop')) event.preventDefault()
+}
+
 /** Reka would put focus on the first field, the title, before the form places the cursor. */
 function openAutoFocus(event: Event): void {
   if (autofocus.value) event.preventDefault()
@@ -129,6 +134,7 @@ async function close(): Promise<void> {
         data-testid="editor"
         :data-morph="morph.phase.value"
         @open-auto-focus="openAutoFocus"
+        @interact-outside="keepOpenForSheet"
       >
         <DialogTitle class="sr-only">{{ $t('note.editor') }}</DialogTitle>
         <NoteForm

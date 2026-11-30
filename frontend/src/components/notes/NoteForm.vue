@@ -418,7 +418,7 @@ defineExpose({ finish, color, loaded })
         </button>
       </template>
       <template v-else>
-        <FormatMenu v-if="noteType === 'text'" :editor="editor" />
+        <FormatMenu v-if="noteType === 'text'" :editor="editor" :color="color" />
         <ColorPicker :model-value="color" @update:model-value="setColor" />
         <button
           type="button"

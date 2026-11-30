@@ -54,7 +54,10 @@ export function dismissInstallHint(): void {
   }
 }
 
-/** Keeps --viewport-top and --viewport-height on the part of the page the on-screen keyboard leaves free. */
+/**
+ * Keeps --viewport-top and --viewport-height on the part of the page the on-screen keyboard leaves
+ * free, and --viewport-bottom on the part below it, which iOS leaves in the layout under the keyboard.
+ */
 export function trackVisualViewport(): void {
   const viewport = window.visualViewport
   if (!viewport) return
@@ -62,6 +65,8 @@ export function trackVisualViewport(): void {
   const update = () => {
     root.style.setProperty('--viewport-top', `${viewport.offsetTop}px`)
     root.style.setProperty('--viewport-height', `${viewport.height}px`)
+    const below = window.innerHeight - viewport.offsetTop - viewport.height
+    root.style.setProperty('--viewport-bottom', `${Math.max(0, below)}px`)
   }
   viewport.addEventListener('resize', update)
   viewport.addEventListener('scroll', update)

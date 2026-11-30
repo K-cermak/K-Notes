@@ -166,6 +166,14 @@
   }
 }
 
+/* Reka places popovers and menus beside their trigger with a transform on a wrapper; as a bottom
+   sheet on a phone (.ui-sheet) the panel places itself, which it can only do against the viewport
+   while no transform (or the promise of one) makes the wrapper its frame. */
+[data-reka-popper-content-wrapper]:has(> .ui-sheet) {
+  transform: none !important;
+  will-change: auto !important;
+}
+
 /*
  * Cards joining or leaving a list on screen (a new note, archive, Undo, a change from another
  * device) fade and scale a little rather than popping, while the others slide into place.

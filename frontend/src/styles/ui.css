@@ -507,6 +507,69 @@
     background: var(--line);
   }
 
+  /* Menus and pickers on a phone rise from the bottom: .ui-sheet-backdrop behind
+     .ui-sheet > .ui-sheet__handle + content. The page may keep --viewport-bottom at the height an
+     on-screen keyboard covers, and the sheet then stays above it. .ui-sheet--bar is a row of controls
+     standing in for a toolbar at the bottom, with no handle and no backdrop. */
+  .ui-sheet {
+    position: fixed;
+    right: 0;
+    bottom: var(--viewport-bottom, 0px);
+    left: 0;
+    z-index: 50;
+    display: flex;
+    flex-direction: column;
+    max-height: min(85dvh, calc(100dvh - var(--viewport-bottom, 0px) - 16px));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    border-top: 1px solid var(--line);
+    background: var(--bg);
+    box-shadow: var(--float);
+    outline: none;
+    animation: ui-sheet-rise var(--motion) var(--motion-ease) both;
+
+    &[data-state='closed'] {
+      animation: ui-sheet-sink var(--motion-fast) var(--motion-ease) both;
+    }
+  }
+
+  .ui-sheet--bar {
+    flex-direction: row;
+    align-items: center;
+    padding-top: 4px;
+    padding-bottom: max(8px, env(safe-area-inset-bottom));
+    overflow: visible;
+    box-shadow: none;
+  }
+
+  .ui-sheet__handle {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    height: 24px;
+    cursor: grab;
+    touch-action: none;
+
+    &::before {
+      content: '';
+      width: 32px;
+      height: 3px;
+      background: var(--line-hover);
+    }
+  }
+
+  .ui-sheet-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    background: var(--scrim);
+    /* Takes the tap that closes the sheet even over a modal dialog, which turns off pointer events
+       on the page around it. */
+    pointer-events: auto;
+    animation: ui-fade var(--motion) var(--motion-ease) both;
+  }
+
   /* Modal dialog: .ui-overlay behind .ui-dialog > .ui-dialog__title, content, .ui-dialog__actions. */
   .ui-overlay {
     position: fixed;
@@ -713,6 +776,14 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
+    .ui-sheet {
+      animation-name: ui-fade;
+    }
+
+    .ui-sheet[data-state='closed'] {
+      animation-name: ui-fade-out;
+    }
+
     .ui-panel,
     .ui-dialog,
     .ui-notice,

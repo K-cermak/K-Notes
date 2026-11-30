@@ -81,6 +81,18 @@
   }
 }
 
+@keyframes ui-sheet-rise {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes ui-sheet-sink {
+  to {
+    transform: translateY(100%);
+  }
+}
+
 @keyframes ui-spin {
   to {
     transform: rotate(360deg);

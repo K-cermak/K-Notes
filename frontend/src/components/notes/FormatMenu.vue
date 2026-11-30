@@ -11,15 +11,21 @@ import {
   RemoveFormatting,
   Type,
   Underline,
+  X,
 } from '@lucide/vue'
+import { noteSurface, type NoteColor } from '@/notes'
+import { useSheet } from '@/composables/useSheet'
 import { floatingPanel, iconButton } from '@/components/ui/menu'
 
-const props = defineProps<{ editor: Editor | undefined }>()
+const props = defineProps<{ editor: Editor | undefined; color: NoteColor }>()
 
 // Opened with the mouse, the menu leaves focus (and the selection) in the editor, so typing goes
 // on in the new format. Opened from the keyboard it takes focus as usual.
 const byPointer = ref(false)
 const open = ref(false)
+// On a phone the choices take the place of the editor's toolbar, in the note's colour, rather than a
+// sheet: a sheet would take the focus from the text, and the keyboard with it.
+const bar = useSheet(open)
 
 // With focus left in the editor, Escape would reach the note form, which closes the whole note.
 // While the menu is open, Escape closes only the menu.
@@ -103,14 +109,21 @@ const marks = computed(() => [
     </PopoverTrigger>
     <PopoverPortal>
       <PopoverContent
-        :class="floatingPanel"
+        :class="bar ? 'ui-sheet ui-sheet--bar' : floatingPanel"
+        :style="bar ? noteSurface(color) : undefined"
         side="top"
         align="start"
         :side-offset="4"
+        data-testid="format-menu"
         @open-auto-focus="(event: Event) => byPointer && event.preventDefault()"
         @close-auto-focus="(event: Event) => byPointer && event.preventDefault()"
       >
-        <div class="flex items-center gap-0.5 p-1" role="toolbar" :aria-label="$t('format.title')">
+        <div
+          class="flex items-center gap-0.5 p-1"
+          :class="bar && 'min-w-0 flex-1 overflow-x-auto px-2 py-0'"
+          role="toolbar"
+          :aria-label="$t('format.title')"
+        >
           <template v-for="(group, index) in [blocks, marks]" :key="index">
             <span v-if="index > 0" class="mx-1 h-6 w-px bg-line" aria-hidden="true" />
             <button
@@ -131,6 +144,17 @@ const marks = computed(() => [
             </button>
           </template>
         </div>
+        <button
+          v-if="bar"
+          type="button"
+          :class="[iconButton, 'me-2']"
+          :aria-label="$t('common.close')"
+          :title="$t('common.close')"
+          @mousedown.prevent
+          @click="open = false"
+        >
+          <X :size="18" />
+        </button>
       </PopoverContent>
     </PopoverPortal>
   </PopoverRoot>
