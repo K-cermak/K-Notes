@@ -113,7 +113,7 @@ defineExpose({
         class="ui-hit"
         :model-value="item.checked"
         :disabled="readonly"
-        :aria-label="text"
+        :aria-label="text || $t('checklist.item')"
         data-testid="item-checkbox"
         @update:model-value="(value) => emit('check', value === true)"
       />

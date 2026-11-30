@@ -170,7 +170,7 @@ function select(event: MouseEvent): void {
                 class="pointer-coarse:after:absolute pointer-coarse:after:inset-y-0 pointer-coarse:after:-start-4 pointer-coarse:after:w-11 pointer-coarse:after:content-['']"
                 :model-value="false"
                 :disabled="trashed"
-                :aria-label="item.text"
+                :aria-label="item.text || $t('checklist.item')"
                 @update:model-value="(value) => updateItem(item.id, { checked: value === true })"
               />
             </span>
@@ -200,7 +200,7 @@ function select(event: MouseEvent): void {
                   class="pointer-coarse:after:absolute pointer-coarse:after:inset-y-0 pointer-coarse:after:-start-4 pointer-coarse:after:w-11 pointer-coarse:after:content-['']"
                   :model-value="true"
                   :disabled="trashed"
-                  :aria-label="item.text"
+                  :aria-label="item.text || $t('checklist.item')"
                   @update:model-value="(value) => updateItem(item.id, { checked: value === true })"
                 />
               </span>
