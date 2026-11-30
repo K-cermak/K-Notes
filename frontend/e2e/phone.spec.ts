@@ -84,6 +84,26 @@ test.describe('on a phone', () => {
     await expect(card(page, 'Tagged').getByTestId('label-chip')).toHaveText(['Work'])
     await expect(card(page, 'Tagged').getByTestId('label-remove')).toBeHidden()
   })
+
+  test('settings tabs and their back arrow leave no settings pages to come back to', async ({
+    browser,
+  }) => {
+    const { page } = await signedIn(browser, await newUser(browser))
+    const start = await page.evaluate(() => history.length)
+    await page.getByTestId('account-menu').click()
+    await page.getByRole('menuitem', { name: 'Settings' }).click()
+    await expect(page).toHaveURL(/\/settings\/profile$/)
+    for (const tab of ['security', 'storage', 'device']) {
+      await page.getByTestId(`settings-${tab}`).click()
+      await expect(page).toHaveURL(new RegExp(`/settings/${tab}$`))
+    }
+    expect(await page.evaluate(() => history.length)).toBe(start + 1)
+    await page.getByTestId('page-back').click()
+    await expect(page).toHaveURL(/\/$/)
+    // The entry before the notes is the blank page the test started from.
+    await page.goBack()
+    await expect(page).toHaveURL('about:blank')
+  })
 })
 
 test('on a desktop the label remove button shows on hover', async ({ browser }) => {

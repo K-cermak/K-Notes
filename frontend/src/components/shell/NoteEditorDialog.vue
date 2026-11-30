@@ -1,11 +1,12 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
+import { useRoute } from 'vue-router'
 import { DialogContent, DialogOverlay, DialogPortal, DialogRoot, DialogTitle } from 'reka-ui'
 import NoteForm from '@/components/notes/NoteForm.vue'
 import { useCardMorph } from '@/composables/useCardMorph'
 import { useMediaQuery } from '@/composables/useMediaQuery'
 import { noteSurface, type NoteColor } from '@/notes'
+import { goBack } from '@/router'
 import { setBarColor } from '@/theme'
 
 // The open note has its own route, so Back and the Android back gesture close it (SPEC 9, Editor).
@@ -13,7 +14,6 @@ import { setBarColor } from '@/theme'
 const props = defineProps<{ open: boolean; fallback: string }>()
 
 const route = useRoute()
-const router = useRouter()
 const form = ref<{ finish: () => Promise<void>; color: NoteColor; loaded: boolean } | null>(null)
 const content = ref<{ $el: unknown } | null>(null)
 const morph = useCardMorph()
@@ -95,8 +95,7 @@ async function close(): Promise<void> {
   closing = true
   await form.value?.finish()
   // Back keeps the list's scroll position; a directly opened note goes to the list instead.
-  if (window.history.state?.back) router.back()
-  else await router.replace(props.fallback)
+  await goBack(props.fallback)
 }
 </script>
 
