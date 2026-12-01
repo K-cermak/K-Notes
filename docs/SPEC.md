@@ -526,6 +526,7 @@ Times (the "Edited" timestamp, sync status, sessions, tokens) use a 24-hour cloc
 - GitHub Actions:
   - On every push and pull request: backend lint, types and pytest; frontend lint, typecheck and Vitest; a check that the generated API types are current; Playwright against the built image.
   - On a `v*` tag: build a multi-architecture image for `linux/amd64` and `linux/arm64` (Docker Buildx; Raspberry Pi and ARM NAS devices are common among self-hosters) and push to GHCR with the version and `latest` tags. Avoid dependencies that lack prebuilt arm64 wheels, so the arm64 build does not compile native code under emulation.
+  - On a push to the `dev` branch: the same checks, then the same multi-architecture image pushed to GHCR with only the `dev` tag, never `latest`, so the development state can be tried on a server before a release.
 - License: MIT.
 - `README.md`: what it is, screenshots, quick start with Docker Compose, configuration table, reverse proxy and HTTPS notes, backup and restore (stop the container, copy `/data`), admin CLI, how to add a translation, development setup.
 - `CONTRIBUTING.md`. Release notes are written by hand on each GitHub release; there is no changelog file.
