@@ -62,7 +62,9 @@ const palette = [
 </script>
 
 <template>
-  <main class="mx-auto flex max-w-[560px] flex-col gap-10 px-4 py-6 sm:px-0 sm:py-10">
+  <main
+    class="mx-auto flex max-w-[560px] flex-col gap-10 px-4 pt-[calc(24px+env(safe-area-inset-top))] pb-6 sm:px-0 sm:pt-[calc(40px+env(safe-area-inset-top))] sm:pb-10"
+  >
     <header class="flex items-start justify-between gap-4">
       <div class="flex flex-col gap-1">
         <h1 class="text-xl leading-tight">{{ $t('showcase.title') }}</h1>

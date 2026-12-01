@@ -21,7 +21,7 @@ const session = useSessionStore()
 
 <template>
   <header
-    class="sticky top-0 z-20 flex h-16 items-center gap-1 border-b border-line bg-bg ps-2 pe-3 pt-[env(safe-area-inset-top)] sm:ps-3"
+    class="sticky top-0 z-20 flex h-[calc(64px+env(safe-area-inset-top))] items-center gap-1 border-b border-line bg-bg ps-2 pe-3 pt-[env(safe-area-inset-top)] sm:ps-3"
   >
     <button
       type="button"

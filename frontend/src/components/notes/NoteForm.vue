@@ -303,7 +303,10 @@ defineExpose({ finish, color, loaded })
     data-testid="note-form"
     @keydown="onKeydown"
   >
-    <div v-if="back" class="flex h-12 shrink-0 items-center px-1 sm:hidden">
+    <div
+      v-if="back"
+      class="flex h-[calc(48px+env(safe-area-inset-top))] shrink-0 items-center px-1 pt-[env(safe-area-inset-top)] sm:hidden"
+    >
       <button
         type="button"
         :class="iconButton"

@@ -477,6 +477,40 @@ test('the text size is a device setting that enlarges the text, not the layout',
   expect(await fontSize()).toBe('14px')
 })
 
+test.describe('under a status bar that lies over the page', () => {
+  test.use(phone)
+
+  test('every page keeps clear of it', async ({ browser }) => {
+    const { page, context } = await signedIn(browser, await newUser(browser))
+    // A status bar taking the top 59 px, as on an iPhone with a Dynamic Island.
+    const cdp = await context.newCDPSession(page)
+    await cdp.send('Emulation.setSafeAreaInsetsOverride', { insets: { top: 59, topMax: 59 } })
+    await page.reload()
+    const below = async (locator: Locator) =>
+      expect((await box(locator)).y).toBeGreaterThanOrEqual(59)
+    await below(page.getByRole('button', { name: 'Main menu' }))
+    // The bar keeps its full height below the inset.
+    expect((await box(page.locator('header'))).height).toBe(64 + 59)
+    await page.getByRole('button', { name: 'Main menu' }).click()
+    await below(page.getByTestId('drawer').getByRole('link', { name: 'Notes' }))
+    await page.mouse.click(380, 400)
+    await addOnPhone(page, 'Under the bar')
+    await card(page, 'Under the bar').click()
+    await below(page.getByTestId('editor-back'))
+    await page.getByTestId('editor-back').click()
+    await page.goto('/settings/profile')
+    await below(page.getByTestId('page-back'))
+    const guest = await browser.newContext()
+    const login = await guest.newPage()
+    await (
+      await guest.newCDPSession(login)
+    ).send('Emulation.setSafeAreaInsetsOverride', { insets: { top: 59, topMax: 59 } })
+    await login.goto('/login')
+    await below(login.getByRole('heading', { name: 'Sign in' }))
+    await guest.close()
+  })
+})
+
 test('on a desktop Back goes through the pages, whatever is selected', async ({ browser }) => {
   const { page } = await signedIn(browser, await newUser(browser))
   await page.getByTestId('composer').click()

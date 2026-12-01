@@ -75,7 +75,7 @@ function navigated(): void {
             open ? 'translate-x-0 shadow-float' : '-translate-x-full rtl:translate-x-full',
           ]
         : [
-            'top-16',
+            'top-[calc(64px+env(safe-area-inset-top))]',
             open || hovered ? 'w-[280px]' : 'w-[72px]',
             hovered && !open && 'border-e border-line shadow-float',
           ]
