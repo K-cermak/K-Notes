@@ -43,8 +43,12 @@ export default defineConfig({
         // The launch screen, which should match the first screen to avoid a flash before it.
         background_color: branding.background_color,
         display: 'standalone',
+        // A stable identity, so a later change of start_url does not make it another app.
+        id: '/',
         start_url: '/',
         scope: '/',
+        // The interface comes in many languages and follows the device; the plugin would claim English.
+        lang: undefined,
         icons: [
           { src: '/pwa-64x64.png', sizes: '64x64', type: 'image/png' },
           { src: '/pwa-192x192.png', sizes: '192x192', type: 'image/png' },

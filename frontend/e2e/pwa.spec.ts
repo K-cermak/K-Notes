@@ -90,9 +90,14 @@ test('the browser considers the app installable', async ({ browser }) => {
   const manifest = await cdp.send('Page.getAppManifest')
   expect(manifest.errors).toEqual([])
   // The launch screen has the colour of the light page, so it does not flash before it.
-  const { background_color } = JSON.parse(manifest.data ?? '{}') as {
+  const { background_color, id, lang } = JSON.parse(manifest.data ?? '{}') as {
     background_color?: string
+    id?: string
+    lang?: string
   }
+  expect(id).toBe('/')
+  // The app speaks many languages, so the manifest names none.
+  expect(lang).toBeUndefined()
   const pageBackground = await page.evaluate(() =>
     getComputedStyle(document.body)
       .backgroundColor.match(/\d+/g)!
