@@ -33,13 +33,20 @@ function between(from: DOMRect, to: DOMRect): string {
   return `translate(${x}px, ${y}px) scale(${from.width / to.width}, ${from.height / to.height})`
 }
 
+/** A CSS time in milliseconds. The production build minifies 210ms to .21s, so both units occur. */
+export function milliseconds(value: string): number | null {
+  const match = /^(\d*\.?\d+)(ms|s)$/.exec(value.trim())
+  if (!match) return null
+  return parseFloat(match[1]!) * (match[2] === 's' ? 1000 : 1)
+}
+
 // Read from the tokens, so the CSS animations that run alongside (the scrim, the closing hold) last
 // exactly as long.
 function timing(direction: 'in' | 'out'): { duration: number; easing: string } {
   const style = getComputedStyle(document.documentElement)
   return {
     duration:
-      parseFloat(style.getPropertyValue(`--motion-travel-${direction}`)) ||
+      milliseconds(style.getPropertyValue(`--motion-travel-${direction}`)) ??
       (direction === 'in' ? 210 : 180),
     easing: style.getPropertyValue('--motion-travel-ease').trim() || 'ease-in-out',
   }
