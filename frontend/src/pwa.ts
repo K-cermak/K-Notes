@@ -23,6 +23,11 @@ export function registerServiceWorker(onUpdate: (reload: () => Promise<void>) =>
   })
 }
 
+/** The app opened from the iOS Home Screen, which has no system back gesture. */
+export function iosHomeScreenApp(): boolean {
+  return 'standalone' in navigator && navigator.standalone === true
+}
+
 function isIosSafari(): boolean {
   const ios =
     /iPad|iPhone|iPod/.test(navigator.userAgent) ||

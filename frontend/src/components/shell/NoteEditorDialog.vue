@@ -4,6 +4,7 @@ import { useRoute } from 'vue-router'
 import { DialogContent, DialogOverlay, DialogPortal, DialogRoot, DialogTitle } from 'reka-ui'
 import NoteForm from '@/components/notes/NoteForm.vue'
 import { useCardMorph } from '@/composables/useCardMorph'
+import { useEdgeBack } from '@/composables/useEdgeBack'
 import { useMediaQuery } from '@/composables/useMediaQuery'
 import { noteBackground, noteSurface, type NoteColor } from '@/notes'
 import { goBack } from '@/router'
@@ -94,6 +95,11 @@ watch(
   (color) => setBarColor(color && color !== 'default' ? `var(--note-${color})` : null),
 )
 onBeforeUnmount(() => setBarColor(null))
+
+useEdgeBack(
+  () => props.open && phone.value,
+  () => void close(),
+)
 
 async function close(): Promise<void> {
   if (closing) return

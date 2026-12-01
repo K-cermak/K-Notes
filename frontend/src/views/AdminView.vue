@@ -14,6 +14,7 @@ import { api, call, type AdminUser, type CreatedLink, type PendingInvite } from 
 import type { components } from '@/api/schema'
 import { useSubmit } from '@/composables/useSubmit'
 import { formatBytes } from '@/format'
+import { useEdgeBack } from '@/composables/useEdgeBack'
 import { goBack } from '@/router'
 import { useConfirmStore } from '@/stores/confirm'
 import { useInstanceStore } from '@/stores/instance'
@@ -358,6 +359,11 @@ async function copyResetLink(): Promise<void> {
 function formatDate(ms: number): string {
   return i18n.d(new Date(ms), 'dateTime')
 }
+
+useEdgeBack(
+  () => true,
+  () => void goBack('/'),
+)
 
 onMounted(refresh)
 </script>

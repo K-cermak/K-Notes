@@ -73,8 +73,73 @@ async function longPress(page: Page, locator: Locator): Promise<void> {
   await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
 }
 
+/** A finger moving across the screen in small steps; Playwright has no touch drag of its own. */
+async function swipe(
+  page: Page,
+  from: { x: number; y: number },
+  to: { x: number; y: number },
+  during?: () => Promise<void>,
+): Promise<void> {
+  const cdp = await page.context().newCDPSession(page)
+  const at = (t: number) => [{ x: from.x + (to.x - from.x) * t, y: from.y + (to.y - from.y) * t }]
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: at(0) })
+  for (let step = 1; step <= 12; step++) {
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: at(step / 12) })
+    await page.waitForTimeout(16)
+    if (step === 6) await during?.()
+  }
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
+}
+
 test.describe('on a phone', () => {
   test.use(phone)
+
+  test('a swipe from the edge opens the drawer, and one back closes it', async ({ browser }) => {
+    const { page } = await signedIn(browser, await newUser(browser))
+    const menu = page.getByRole('button', { name: 'Main menu' })
+    const drawer = page.getByTestId('drawer')
+    // Halfway, the drawer follows the finger.
+    await swipe(page, { x: 20, y: 400 }, { x: 260, y: 410 }, async () => {
+      expect(await drawer.getAttribute('style')).toContain('translate')
+    })
+    await expect(menu).toHaveAttribute('aria-expanded', 'true')
+    await expect.poll(async () => (await box(drawer)).x).toBe(0)
+    await swipe(page, { x: 240, y: 400 }, { x: 20, y: 400 })
+    await expect(menu).toHaveAttribute('aria-expanded', 'false')
+
+    // A swipe that starts away from the edge, or goes up and down, is left to the page.
+    await swipe(page, { x: 200, y: 400 }, { x: 380, y: 400 })
+    await swipe(page, { x: 20, y: 600 }, { x: 30, y: 300 })
+    await page.waitForTimeout(300)
+    await expect(menu).toHaveAttribute('aria-expanded', 'false')
+
+    // With reduced motion it opens without following the finger.
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await swipe(page, { x: 20, y: 400 }, { x: 260, y: 400 }, async () => {
+      expect((await drawer.getAttribute('style')) ?? '').not.toContain('translate')
+    })
+    await expect(menu).toHaveAttribute('aria-expanded', 'true')
+  })
+
+  test('photos are swiped through and swiped down to close', async ({ browser }) => {
+    const { page } = await signedIn(browser, await newUser(browser))
+    await addOnPhone(page, 'Album')
+    await card(page, 'Album').click()
+    for (const name of ['one.png', 'two.png']) {
+      const chooser = page.waitForEvent('filechooser')
+      await page.getByTestId('editor-add-image').click()
+      await (await chooser).setFiles({ name, mimeType: 'image/png', buffer: PNG })
+    }
+    await expect(page.getByTestId('note-form').getByTestId('note-image')).toHaveCount(2)
+    await page.getByTestId('note-form').getByTestId('note-image').first().click()
+    const viewer = page.getByTestId('image-viewer')
+    await expect(viewer).toContainText('1 / 2')
+    await swipe(page, { x: 300, y: 420 }, { x: 80, y: 430 })
+    await expect(viewer).toContainText('2 / 2')
+    await swipe(page, { x: 200, y: 300 }, { x: 205, y: 600 })
+    await expect(viewer).toHaveCount(0)
+    await expect(page.getByTestId('editor')).toBeVisible()
+  })
 
   test('Back closes the drawer before it navigates, and leaves no entry behind', async ({
     browser,
@@ -508,6 +573,44 @@ test.describe('under a status bar that lies over the page', () => {
     await login.goto('/login')
     await below(login.getByRole('heading', { name: 'Sign in' }))
     await guest.close()
+  })
+})
+
+test.describe('in the iOS Home Screen app', () => {
+  test.use(phone)
+
+  test('a swipe from the left edge closes the note and leaves settings', async ({ browser }) => {
+    const { page, context } = await signedIn(browser, await newUser(browser))
+    await context.addInitScript(() =>
+      Object.defineProperty(navigator, 'standalone', { get: () => true }),
+    )
+    await page.reload()
+    await addOnPhone(page, 'Swiped')
+    await card(page, 'Swiped').click()
+    await expect(page.getByTestId('editor-underlay')).toBeAttached()
+    await swipe(page, { x: 6, y: 400 }, { x: 220, y: 410 })
+    await expect(page.getByTestId('editor')).toHaveCount(0)
+    await expect(page).toHaveURL(/\/$/)
+
+    await page.getByTestId('account-menu').click()
+    await page.getByRole('menuitem', { name: 'Settings' }).click()
+    await expect(page).toHaveURL(/\/settings\//)
+    await swipe(page, { x: 6, y: 400 }, { x: 220, y: 410 })
+    await expect(page).toHaveURL(/\/$/)
+  })
+})
+
+test.describe('in Safari on a phone', () => {
+  test.use(phone)
+
+  test('a swipe from the edge leaves the note to the browser', async ({ browser }) => {
+    const { page } = await signedIn(browser, await newUser(browser))
+    await addOnPhone(page, 'Kept')
+    await card(page, 'Kept').click()
+    await expect(page.getByTestId('editor-underlay')).toBeAttached()
+    await swipe(page, { x: 6, y: 400 }, { x: 220, y: 410 })
+    await page.waitForTimeout(300)
+    await expect(page.getByTestId('editor')).toBeVisible()
   })
 })
 

@@ -1,8 +1,13 @@
 <script setup lang="ts">
 import { ArrowLeft } from '@lucide/vue'
+import { useEdgeBack } from '@/composables/useEdgeBack'
 import { goBack } from '@/router'
 
 const sections = ['profile', 'security', 'tokens', 'storage', 'device'] as const
+useEdgeBack(
+  () => true,
+  () => void goBack('/'),
+)
 </script>
 
 <template>
