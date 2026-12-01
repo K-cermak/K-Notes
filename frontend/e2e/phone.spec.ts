@@ -563,6 +563,7 @@ test.describe('under a status bar that lies over the page', () => {
     await card(page, 'Under the bar').click()
     await below(page.getByTestId('editor-back'))
     await page.getByTestId('editor-back').click()
+    await expect(page.getByTestId('editor')).toHaveCount(0)
     await page.goto('/settings/profile')
     await below(page.getByTestId('page-back'))
     const guest = await browser.newContext()
