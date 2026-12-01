@@ -305,6 +305,7 @@
     "archived": "Užrašas suarchyvuotas",
     "unarchived": "Užrašas išarchyvuotas",
     "trashed": "Užrašas perkeltas į šiukšliadėžę",
+    "discarded": "Tuščias užrašas atmestas",
     "restored": "Užrašas atkurtas",
     "copied": "Kopija sukurta",
     "edited": "Redaguota {time}",
@@ -392,12 +393,14 @@
     "deleted": "Etiketė ištrinta",
     "delete": "Ištrinti etiketę {name}",
     "rename": "Pervadinti etiketę {name}",
-    "remove": "Pašalinti etiketę {name}"
+    "remove": "Pašalinti etiketę {name}",
+    "removed": "Etiketė pašalinta iš užrašo"
   },
   "pwa": {
     "updateReady": "Yra naujinys",
     "reload": "Įkelti iš naujo",
-    "installHint": "Pridėkite šią programą prie pagrindinio ekrano: palieskite „Bendrinti“, tada „Pridėti prie pagrindinio ekrano“. Kitaip „Safari“ gali pašalinti jūsų užrašus iš šio įrenginio, jei programos nenaudosite savaitę.",
+    "installHint": "Pridėkite šią programą prie pagrindinio ekrano: „Safari“ atidarykite meniu „Bendrinti“ (naujesniuose „iPhone“ jis yra po ⋯) ir pasirinkite „Pridėti prie pagrindinio ekrano“ (po „Rodyti daugiau“, jei jo nematyti). Kitaip „Safari“ gali pašalinti jūsų užrašus iš šio įrenginio, jei programos nenaudosite savaitę.",
+    "installFirst": "Pirmiausia pridėkite programą prie pagrindinio ekrano, kad prisijungtumėte tik kartą: „Safari“ atidarykite meniu „Bendrinti“ (naujesniuose „iPhone“ jis yra po ⋯) ir pasirinkite „Pridėti prie pagrindinio ekrano“ (po „Rodyti daugiau“, jei jo nematyti).",
     "dismiss": "Supratau"
   },
   "selection": {
@@ -432,8 +435,16 @@
     "device": {
       "title": "Šis įrenginys",
       "intro": "Šie nustatymai taikomi tik šiai naršyklei.",
+      "textSize": "Teksto dydis",
+      "textSizeHint": "„iPhone“ ar „iPad“ įrenginyje tekstas taip pat prisitaiko prie sistemos teksto dydžio.",
       "onDemandHint": "Vaizdai lieka serveryje, kol jų nepaliesite. Taupomi įrenginio duomenys ir vieta.",
-      "usage": "Šiame įrenginyje užimta {size}: pati programa ir į jį atsisiųsti užrašai bei vaizdai"
+      "usage": "Šiame įrenginyje užimta {size}: pati programa ir į jį atsisiųsti užrašai bei vaizdai",
+      "textSizes": {
+        "s": "Mažas",
+        "m": "Numatytasis",
+        "l": "Didelis",
+        "xl": "Labai didelis"
+      }
     },
     "password": {
       "title": "Slaptažodis",

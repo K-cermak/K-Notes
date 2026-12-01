@@ -19,11 +19,16 @@ import {
   setNoteLabel,
 } from '@/db/labels'
 import { db } from '@/db/schema'
+import { useBackDismiss } from '@/composables/useBackDismiss'
 import { useLiveQuery } from '@/composables/useLiveQuery'
 import { useSnackbarStore } from '@/stores/snackbar'
 import { iconButton } from '@/components/ui/menu'
 
 const open = defineModel<boolean>('open', { required: true })
+useBackDismiss(
+  () => open.value,
+  () => (open.value = false),
+)
 
 const { t } = useI18n()
 const snackbar = useSnackbarStore()
@@ -89,7 +94,7 @@ async function remove(id: string): Promise<void> {
           <span class="grid size-9 place-items-center text-muted"><Plus :size="18" /></span>
           <input
             v-model="newName"
-            class="h-10 min-w-0 flex-1 border-b border-line bg-transparent outline-none placeholder:text-faint focus:border-ink"
+            class="h-10 min-w-0 flex-1 border-b border-line bg-transparent outline-none placeholder:text-faint focus:border-ink pointer-coarse:h-11"
             :placeholder="$t('labels.new')"
             :aria-label="$t('labels.new')"
             :maxlength="MAX_LABEL_LENGTH"
@@ -125,7 +130,7 @@ async function remove(id: string): Promise<void> {
             </button>
             <input
               :value="label.name"
-              class="h-10 min-w-0 flex-1 border-b border-transparent bg-transparent outline-none focus:border-ink"
+              class="h-10 min-w-0 flex-1 border-b border-transparent bg-transparent outline-none focus:border-ink pointer-coarse:h-11"
               :aria-label="$t('labels.rename', { name: label.name })"
               :maxlength="MAX_LABEL_LENGTH"
               data-testid="label-name"

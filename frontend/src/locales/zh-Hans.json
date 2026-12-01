@@ -305,6 +305,7 @@
     "archived": "笔记已归档",
     "unarchived": "笔记已取消归档",
     "trashed": "笔记已移至回收站",
+    "discarded": "已舍弃空笔记",
     "restored": "笔记已恢复",
     "copied": "已创建副本",
     "edited": "编辑于 {time}",
@@ -392,12 +393,14 @@
     "deleted": "标签已删除",
     "delete": "删除标签 {name}",
     "rename": "重命名标签 {name}",
-    "remove": "移除标签 {name}"
+    "remove": "移除标签 {name}",
+    "removed": "已从笔记中移除标签"
   },
   "pwa": {
     "updateReady": "有可用更新",
     "reload": "重新加载",
-    "installHint": "请将此应用添加到主屏幕：轻点“共享”，然后选择“添加到主屏幕”。否则，如果一周未使用，Safari 可能会从此设备上删除你的笔记。",
+    "installHint": "请将此应用添加到主屏幕：打开 Safari 的“共享”菜单（在较新的 iPhone 上位于 ⋯ 中），然后选择“添加到主屏幕”（如果没有列出，请在“查看更多”中查找）。否则，如果一周未使用，Safari 可能会从此设备上删除你的笔记。",
+    "installFirst": "请先将此应用添加到主屏幕，这样只需登录一次：打开 Safari 的“共享”菜单（在较新的 iPhone 上位于 ⋯ 中），然后选择“添加到主屏幕”（如果没有列出，请在“查看更多”中查找）。",
     "dismiss": "知道了"
   },
   "selection": {
@@ -432,8 +435,16 @@
     "device": {
       "title": "此设备",
       "intro": "这些设置仅适用于此浏览器。",
+      "textSize": "文字大小",
+      "textSizeHint": "在 iPhone 或 iPad 上，文字还会跟随系统设置的文字大小。",
       "onDemandHint": "图片会保留在服务器上，直到你轻点它们。可为设备节省流量和空间。",
-      "usage": "此设备上已用 {size}：包括应用本身以及下载到此设备的笔记和图片"
+      "usage": "此设备上已用 {size}：包括应用本身以及下载到此设备的笔记和图片",
+      "textSizes": {
+        "s": "小",
+        "m": "默认",
+        "l": "大",
+        "xl": "特大"
+      }
     },
     "password": {
       "title": "密码",

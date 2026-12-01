@@ -1,3 +1,4 @@
+import type { TextSize } from '@/textSize'
 import type { NotesDatabase } from './schema'
 
 export async function getMeta<T>(db: NotesDatabase, key: string): Promise<T | undefined> {
@@ -11,10 +12,15 @@ export async function setMeta(db: NotesDatabase, key: string, value: unknown): P
 /** Settings that belong to this browser rather than to the account (SPEC 9, Settings). */
 export interface DeviceSettings {
   downloadOnDemand: boolean
+  textSize: TextSize
 }
 
 export async function deviceSettings(db: NotesDatabase): Promise<DeviceSettings> {
-  return { downloadOnDemand: false, ...(await getMeta<Partial<DeviceSettings>>(db, 'device')) }
+  return {
+    downloadOnDemand: false,
+    textSize: 'm',
+    ...(await getMeta<Partial<DeviceSettings>>(db, 'device')),
+  }
 }
 
 export async function setDeviceSettings(

@@ -40,10 +40,15 @@ export default defineConfig({
         short_name: branding.short_name,
         description: branding.description,
         theme_color: branding.theme_color,
-        background_color: branding.theme_color,
+        // The launch screen, which should match the first screen to avoid a flash before it.
+        background_color: branding.background_color,
         display: 'standalone',
+        // A stable identity, so a later change of start_url does not make it another app.
+        id: '/',
         start_url: '/',
         scope: '/',
+        // The interface comes in many languages and follows the device; the plugin would claim English.
+        lang: undefined,
         icons: [
           { src: '/pwa-64x64.png', sizes: '64x64', type: 'image/png' },
           { src: '/pwa-192x192.png', sizes: '192x192', type: 'image/png' },
@@ -65,6 +70,9 @@ export default defineConfig({
         // The API is never cached: notes live in IndexedDB, and responses are per user.
         navigateFallbackDenylist: [/^\/api\//, /^\/captcha\.html/],
         cleanupOutdatedCaches: true,
+        // The first visit, such as the first launch from the iOS Home Screen, is protected offline
+        // at once rather than from the next start. An update still waits for "Reload".
+        clientsClaim: true,
       },
     }),
   ],

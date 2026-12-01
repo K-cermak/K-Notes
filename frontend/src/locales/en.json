@@ -305,6 +305,7 @@
     "archived": "Note archived",
     "unarchived": "Note unarchived",
     "trashed": "Note moved to trash",
+    "discarded": "Empty note discarded",
     "restored": "Note restored",
     "copied": "Copy created",
     "edited": "Edited {time}",
@@ -392,12 +393,14 @@
     "deleted": "Label deleted",
     "delete": "Delete label {name}",
     "rename": "Rename label {name}",
-    "remove": "Remove label {name}"
+    "remove": "Remove label {name}",
+    "removed": "Label removed from the note"
   },
   "pwa": {
     "updateReady": "Update available",
     "reload": "Reload",
-    "installHint": "Add this app to your home screen: tap Share, then “Add to Home Screen”. Safari may otherwise remove your notes from this device after a week without use.",
+    "installHint": "Add this app to your Home Screen: open Safari’s Share menu (on newer iPhones it is under ⋯), then choose “Add to Home Screen” (under “View More” if it is not listed). Safari may otherwise remove your notes from this device after a week without use.",
+    "installFirst": "Add this app to your Home Screen first, so you only sign in once: open Safari’s Share menu (on newer iPhones it is under ⋯), then choose “Add to Home Screen” (under “View More” if it is not listed).",
     "dismiss": "Got it"
   },
   "selection": {
@@ -432,8 +435,16 @@
     "device": {
       "title": "This device",
       "intro": "These settings apply to this browser only.",
+      "textSize": "Text size",
+      "textSizeHint": "On an iPhone or iPad, text also follows the system’s text size.",
       "onDemandHint": "Images stay on the server until you tap them. Saves data and space on the device.",
-      "usage": "{size} on this device: the app itself and the notes and images downloaded to it"
+      "usage": "{size} on this device: the app itself and the notes and images downloaded to it",
+      "textSizes": {
+        "s": "Small",
+        "m": "Default",
+        "l": "Large",
+        "xl": "Extra large"
+      }
     },
     "password": {
       "title": "Password",

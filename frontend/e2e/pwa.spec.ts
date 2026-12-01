@@ -81,6 +81,20 @@ test('on a connection that never answers the app still opens with its notes', as
   await expect(card(page, 'Weak signal')).toBeVisible({ timeout: 3000 })
 })
 
+test('the first visit is controlled by the service worker without a reload', async ({
+  browser,
+}) => {
+  const { page } = await signedIn(browser, await newUser(browser))
+  await page.evaluate(() => {
+    ;(window as unknown as { untouched: boolean }).untouched = true
+  })
+  await page.evaluate(() => navigator.serviceWorker.ready)
+  await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true)
+  expect(await page.evaluate(() => (window as unknown as { untouched?: boolean }).untouched)).toBe(
+    true,
+  )
+})
+
 test('the browser considers the app installable', async ({ browser }) => {
   const { page, context } = await signedIn(browser, await newUser(browser))
   await controlled(page)
@@ -89,6 +103,23 @@ test('the browser considers the app installable', async ({ browser }) => {
   expect(installabilityErrors).toEqual([])
   const manifest = await cdp.send('Page.getAppManifest')
   expect(manifest.errors).toEqual([])
+  // The launch screen has the colour of the light page, so it does not flash before it.
+  const { background_color, id, lang } = JSON.parse(manifest.data ?? '{}') as {
+    background_color?: string
+    id?: string
+    lang?: string
+  }
+  expect(id).toBe('/')
+  // The app speaks many languages, so the manifest names none.
+  expect(lang).toBeUndefined()
+  const pageBackground = await page.evaluate(() =>
+    getComputedStyle(document.body)
+      .backgroundColor.match(/\d+/g)!
+      .slice(0, 3)
+      .map((c) => Number(c).toString(16).padStart(2, '0'))
+      .join(''),
+  )
+  expect(background_color).toBe(`#${pageBackground}`)
 })
 
 test('a new version shows "Update available" and reloads only when asked', async ({ browser }) => {
@@ -136,6 +167,37 @@ test.describe('in Safari on an iPhone', () => {
     userAgent:
       'Mozilla/5.0 (iPhone; CPU iPhone OS 26_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Mobile/15E148 Safari/604.1',
     viewport: { width: 390, height: 760 },
+  })
+
+  test('the sign-in page asks to add the app first, until dismissed', async ({ browser }) => {
+    const context = await browser.newContext()
+    const page = await context.newPage()
+    await page.goto('/login')
+    const hint = page.getByTestId('install-hint')
+    await expect(hint).toContainText('Add to Home Screen')
+    await expect(hint).toContainText('sign in once')
+    await hint.getByRole('button', { name: 'Got it' }).click()
+    await expect(hint).toHaveCount(0)
+    // Dismissed here, it stays away inside the app too.
+    const user = await newUser(browser)
+    await page.getByLabel('E-mail').fill(user.email)
+    await page.getByLabel('Password').fill(user.password)
+    await page.getByRole('button', { name: 'Sign in' }).click()
+    await expect(page.getByTestId('sync-status')).toBeVisible()
+    await expect(hint).toHaveCount(0)
+    await context.close()
+  })
+
+  test('the Home Screen app shows no hint', async ({ browser }) => {
+    const context = await browser.newContext()
+    await context.addInitScript(() =>
+      Object.defineProperty(navigator, 'standalone', { get: () => true }),
+    )
+    const page = await context.newPage()
+    await page.goto('/login')
+    await expect(page.getByLabel('E-mail')).toBeVisible()
+    await expect(page.getByTestId('install-hint')).toHaveCount(0)
+    await context.close()
   })
 
   test('a hint explains how to add the app to the home screen', async ({ browser }) => {

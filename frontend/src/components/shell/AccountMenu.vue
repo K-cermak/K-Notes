@@ -12,12 +12,16 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from 'reka-ui'
+import { ref } from 'vue'
 import { Check, LayoutGrid, LogOut, Rows3, Settings, Shield } from '@lucide/vue'
 import { themes } from '@/theme'
 import { useSubmit } from '@/composables/useSubmit'
 import { useSessionStore } from '@/stores/session'
 import { useSnackbarStore } from '@/stores/snackbar'
+import { useSheet } from '@/composables/useSheet'
 import { menuItem, menuPanel } from '@/components/ui/menu'
+import SheetBackdrop from '@/components/ui/SheetBackdrop.vue'
+import SheetHandle from '@/components/ui/SheetHandle.vue'
 
 // On phones the view toggle and theme move in here from the top bar (SPEC 9, Layout).
 defineProps<{ compact: boolean }>()
@@ -26,6 +30,8 @@ const router = useRouter()
 const session = useSessionStore()
 const snackbar = useSnackbarStore()
 const signOut = useSubmit()
+const open = ref(false)
+const sheet = useSheet(open)
 
 async function logout(): Promise<void> {
   const done = await signOut.attempt(() => session.logout())
@@ -35,7 +41,7 @@ async function logout(): Promise<void> {
 </script>
 
 <template>
-  <DropdownMenuRoot :modal="false">
+  <DropdownMenuRoot v-model:open="open" :modal="false">
     <DropdownMenuTrigger
       class="grid size-9 cursor-pointer place-items-center border border-line bg-[color-mix(in_srgb,var(--ink)_6%,var(--bg))] font-medium text-ink hover:border-line-hover pointer-coarse:size-11"
       :aria-label="$t('account.menu')"
@@ -44,7 +50,13 @@ async function logout(): Promise<void> {
       {{ session.user?.display_name.charAt(0).toUpperCase() }}
     </DropdownMenuTrigger>
     <DropdownMenuPortal>
-      <DropdownMenuContent :class="[menuPanel, 'min-w-[260px]']" align="end" :side-offset="6">
+      <SheetBackdrop v-if="sheet" :open="open" @close="open = false" />
+      <DropdownMenuContent
+        :class="sheet ? 'ui-sheet ui-menu' : [menuPanel, 'min-w-[260px]']"
+        align="end"
+        :side-offset="6"
+      >
+        <SheetHandle v-if="sheet" @close="open = false" />
         <DropdownMenuLabel class="flex flex-col px-3 py-2">
           <span class="font-medium" data-testid="signed-in-as">{{
             session.user?.display_name

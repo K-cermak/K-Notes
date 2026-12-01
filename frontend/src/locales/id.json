@@ -305,6 +305,7 @@
     "archived": "Catatan diarsipkan",
     "unarchived": "Pengarsipan catatan dibatalkan",
     "trashed": "Catatan dipindahkan ke sampah",
+    "discarded": "Catatan kosong dibuang",
     "restored": "Catatan dipulihkan",
     "copied": "Salinan dibuat",
     "edited": "Diedit {time}",
@@ -392,12 +393,14 @@
     "deleted": "Label dihapus",
     "delete": "Hapus label {name}",
     "rename": "Ganti nama label {name}",
-    "remove": "Lepas label {name}"
+    "remove": "Lepas label {name}",
+    "removed": "Label dilepas dari catatan"
   },
   "pwa": {
     "updateReady": "Pembaruan tersedia",
     "reload": "Muat ulang",
-    "installHint": "Tambahkan aplikasi ini ke layar utama: ketuk Bagikan, lalu “Tambah ke Layar Utama”. Jika tidak, Safari dapat menghapus catatan Anda dari perangkat ini setelah seminggu tidak digunakan.",
+    "installHint": "Tambahkan aplikasi ini ke layar utama: buka menu Bagikan di Safari (di iPhone yang lebih baru ada di bawah ⋯), lalu pilih “Tambah ke Layar Utama” (di bawah “Lihat Lainnya” jika tidak tercantum). Jika tidak, Safari dapat menghapus catatan Anda dari perangkat ini setelah seminggu tidak digunakan.",
+    "installFirst": "Tambahkan dulu aplikasi ini ke layar utama agar Anda cukup login sekali: buka menu Bagikan di Safari (di iPhone yang lebih baru ada di bawah ⋯), lalu pilih “Tambah ke Layar Utama” (di bawah “Lihat Lainnya” jika tidak tercantum).",
     "dismiss": "Oke"
   },
   "selection": {
@@ -432,8 +435,16 @@
     "device": {
       "title": "Perangkat ini",
       "intro": "Setelan ini hanya berlaku untuk browser ini.",
+      "textSize": "Ukuran teks",
+      "textSizeHint": "Di iPhone atau iPad, teks juga mengikuti ukuran teks sistem.",
       "onDemandHint": "Gambar tetap di server hingga Anda mengetuknya. Menghemat kuota data dan ruang penyimpanan di perangkat.",
-      "usage": "{size} di perangkat ini: aplikasi itu sendiri serta catatan dan gambar yang didownload ke perangkat"
+      "usage": "{size} di perangkat ini: aplikasi itu sendiri serta catatan dan gambar yang didownload ke perangkat",
+      "textSizes": {
+        "s": "Kecil",
+        "m": "Default",
+        "l": "Besar",
+        "xl": "Sangat besar"
+      }
     },
     "password": {
       "title": "Sandi",

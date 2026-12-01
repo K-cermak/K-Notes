@@ -305,6 +305,7 @@
     "archived": "Noten er arkiveret",
     "unarchived": "Noten er fjernet fra arkivet",
     "trashed": "Noten er flyttet til papirkurven",
+    "discarded": "Den tomme note er kasseret",
     "restored": "Noten er gendannet",
     "copied": "Kopien er oprettet",
     "edited": "Redigeret {time}",
@@ -392,12 +393,14 @@
     "deleted": "Etiketten er slettet",
     "delete": "Slet etiketten {name}",
     "rename": "Omdøb etiketten {name}",
-    "remove": "Fjern etiketten {name}"
+    "remove": "Fjern etiketten {name}",
+    "removed": "Etiketten er fjernet fra noten"
   },
   "pwa": {
     "updateReady": "Opdatering klar",
     "reload": "Genindlæs",
-    "installHint": "Føj appen til din hjemmeskærm: Tryk på Del og derefter på »Føj til hjemmeskærm«. Ellers kan Safari fjerne dine noter fra denne enhed, hvis appen ikke bruges i en uge.",
+    "installHint": "Føj appen til din hjemmeskærm: Åbn Del-menuen i Safari (på nyere iPhones ligger den under ⋯), og vælg »Føj til hjemmeskærm« (under »Vis flere«, hvis den ikke står der). Ellers kan Safari fjerne dine noter fra denne enhed, hvis appen ikke bruges i en uge.",
+    "installFirst": "Føj først appen til din hjemmeskærm, så du kun skal logge ind én gang: Åbn Del-menuen i Safari (på nyere iPhones ligger den under ⋯), og vælg »Føj til hjemmeskærm« (under »Vis flere«, hvis den ikke står der).",
     "dismiss": "OK"
   },
   "selection": {
@@ -432,8 +435,16 @@
     "device": {
       "title": "Denne enhed",
       "intro": "Disse indstillinger gælder kun for denne browser.",
+      "textSize": "Tekststørrelse",
+      "textSizeHint": "På en iPhone eller iPad følger teksten også systemets tekststørrelse.",
       "onDemandHint": "Billeder bliver på serveren, indtil du trykker på dem. Sparer data og plads på enheden.",
-      "usage": "{size} på denne enhed: selve appen og de noter og billeder, der er downloadet til den"
+      "usage": "{size} på denne enhed: selve appen og de noter og billeder, der er downloadet til den",
+      "textSizes": {
+        "s": "Lille",
+        "m": "Standard",
+        "l": "Stor",
+        "xl": "Ekstra stor"
+      }
     },
     "password": {
       "title": "Adgangskode",

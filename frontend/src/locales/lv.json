@@ -305,6 +305,7 @@
     "archived": "Piezīme arhivēta",
     "unarchived": "Piezīme izņemta no arhīva",
     "trashed": "Piezīme pārvietota uz miskasti",
+    "discarded": "Tukšā piezīme izmesta",
     "restored": "Piezīme atjaunota",
     "copied": "Kopija izveidota",
     "edited": "Rediģēta {time}",
@@ -392,12 +393,14 @@
     "deleted": "Iezīme dzēsta",
     "delete": "Dzēst iezīmi {name}",
     "rename": "Pārdēvēt iezīmi {name}",
-    "remove": "Noņemt iezīmi {name}"
+    "remove": "Noņemt iezīmi {name}",
+    "removed": "Iezīme noņemta no piezīmes"
   },
   "pwa": {
     "updateReady": "Pieejams atjauninājums",
     "reload": "Pārlādēt",
-    "installHint": "Pievienojiet šo lietotni sākuma ekrānam: pieskarieties pogai Kopīgot un pēc tam „Pievienot sākuma ekrānam”. Citādi Safari var izdzēst jūsu piezīmes no šīs ierīces, ja lietotne nedēļu netiek izmantota.",
+    "installHint": "Pievienojiet šo lietotni sākuma ekrānam: atveriet Safari izvēlni Kopīgot (jaunākos iPhone tā ir zem ⋯) un izvēlieties „Pievienot sākuma ekrānam” (zem „Skatīt vairāk”, ja tā nav redzama). Citādi Safari var izdzēst jūsu piezīmes no šīs ierīces, ja lietotne nedēļu netiek izmantota.",
+    "installFirst": "Vispirms pievienojiet lietotni sākuma ekrānam, lai pierakstītos tikai vienreiz: atveriet Safari izvēlni Kopīgot (jaunākos iPhone tā ir zem ⋯) un izvēlieties „Pievienot sākuma ekrānam” (zem „Skatīt vairāk”, ja tā nav redzama).",
     "dismiss": "Skaidrs"
   },
   "selection": {
@@ -432,8 +435,16 @@
     "device": {
       "title": "Šī ierīce",
       "intro": "Šie iestatījumi attiecas tikai uz šo pārlūkprogrammu.",
+      "textSize": "Teksta lielums",
+      "textSizeHint": "iPhone vai iPad ierīcē teksts ievēro arī sistēmā iestatīto teksta lielumu.",
       "onDemandHint": "Attēli paliek serverī, līdz tiem pieskaraties. Taupa datus un vietu ierīcē.",
-      "usage": "{size} šajā ierīcē: pati lietotne un tajā lejupielādētās piezīmes un attēli"
+      "usage": "{size} šajā ierīcē: pati lietotne un tajā lejupielādētās piezīmes un attēli",
+      "textSizes": {
+        "s": "Mazs",
+        "m": "Noklusējums",
+        "l": "Liels",
+        "xl": "Ļoti liels"
+      }
     },
     "password": {
       "title": "Parole",

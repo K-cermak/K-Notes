@@ -305,6 +305,7 @@
     "archived": "Nota a fost arhivată",
     "unarchived": "Nota a fost dezarhivată",
     "trashed": "Nota a fost mutată în coșul de gunoi",
+    "discarded": "Nota goală a fost eliminată",
     "restored": "Nota a fost restabilită",
     "copied": "Copia a fost creată",
     "edited": "Editată: {time}",
@@ -392,12 +393,14 @@
     "deleted": "Eticheta a fost ștearsă",
     "delete": "Ștergeți eticheta {name}",
     "rename": "Redenumiți eticheta {name}",
-    "remove": "Eliminați eticheta {name}"
+    "remove": "Eliminați eticheta {name}",
+    "removed": "Eticheta a fost eliminată de pe notă"
   },
   "pwa": {
     "updateReady": "Actualizare disponibilă",
     "reload": "Reîncărcați",
-    "installHint": "Adăugați această aplicație pe ecranul principal: atingeți Partajează, apoi „Adaugă pe ecranul principal”. Altfel, Safari poate elimina notele de pe acest dispozitiv după o săptămână de neutilizare.",
+    "installHint": "Adăugați această aplicație pe ecranul principal: deschideți meniul Partajează din Safari (pe iPhone-urile mai noi se află sub ⋯), apoi alegeți „Adaugă pe ecranul principal” (sub „Afișează mai multe”, dacă nu apare). Altfel, Safari poate elimina notele de pe acest dispozitiv după o săptămână de neutilizare.",
+    "installFirst": "Adăugați mai întâi aplicația pe ecranul principal, ca să vă conectați o singură dată: deschideți meniul Partajează din Safari (pe iPhone-urile mai noi se află sub ⋯), apoi alegeți „Adaugă pe ecranul principal” (sub „Afișează mai multe”, dacă nu apare).",
     "dismiss": "Am înțeles"
   },
   "selection": {
@@ -432,8 +435,16 @@
     "device": {
       "title": "Acest dispozitiv",
       "intro": "Aceste setări se aplică doar acestui browser.",
+      "textSize": "Dimensiunea textului",
+      "textSizeHint": "Pe iPhone sau iPad, textul urmează și dimensiunea textului setată în sistem.",
       "onDemandHint": "Imaginile rămân pe server până când le atingeți. Economisește date și spațiu pe dispozitiv.",
-      "usage": "{size} pe acest dispozitiv: aplicația propriu-zisă și notele și imaginile descărcate pe el"
+      "usage": "{size} pe acest dispozitiv: aplicația propriu-zisă și notele și imaginile descărcate pe el",
+      "textSizes": {
+        "s": "Mică",
+        "m": "Implicită",
+        "l": "Mare",
+        "xl": "Foarte mare"
+      }
     },
     "password": {
       "title": "Parolă",

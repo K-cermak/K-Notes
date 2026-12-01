@@ -305,6 +305,7 @@
     "archived": "Notatet er arkivert",
     "unarchived": "Notatet er fjernet fra arkivet",
     "trashed": "Notatet er flyttet til papirkurven",
+    "discarded": "Tomt notat forkastet",
     "restored": "Notatet er gjenopprettet",
     "copied": "Kopien er opprettet",
     "edited": "Redigert {time}",
@@ -392,12 +393,14 @@
     "deleted": "Etiketten er slettet",
     "delete": "Slett etiketten {name}",
     "rename": "Gi nytt navn til etiketten {name}",
-    "remove": "Fjern etiketten {name}"
+    "remove": "Fjern etiketten {name}",
+    "removed": "Etiketten er fjernet fra notatet"
   },
   "pwa": {
     "updateReady": "Oppdatering tilgjengelig",
     "reload": "Last inn på nytt",
-    "installHint": "Legg til appen på Hjem-skjermen: trykk på Del og deretter på «Legg til på Hjem-skjerm». Ellers kan Safari fjerne notatene dine fra denne enheten etter en uke uten bruk.",
+    "installHint": "Legg til appen på Hjem-skjermen: Åpne Del-menyen i Safari (på nyere iPhoner ligger den under ⋯), og velg «Legg til på Hjem-skjerm» (under «Vis flere» hvis den ikke står der). Ellers kan Safari fjerne notatene dine fra denne enheten etter en uke uten bruk.",
+    "installFirst": "Legg til appen på Hjem-skjermen først, så du bare trenger å logge inn én gang: Åpne Del-menyen i Safari (på nyere iPhoner ligger den under ⋯), og velg «Legg til på Hjem-skjerm» (under «Vis flere» hvis den ikke står der).",
     "dismiss": "Skjønner"
   },
   "selection": {
@@ -432,8 +435,16 @@
     "device": {
       "title": "Denne enheten",
       "intro": "Disse innstillingene gjelder bare for denne nettleseren.",
+      "textSize": "Tekststørrelse",
+      "textSizeHint": "På iPhone og iPad følger teksten også tekststørrelsen i systemet.",
       "onDemandHint": "Bildene blir liggende på serveren til du trykker på dem. Sparer data og plass på enheten.",
-      "usage": "{size} på denne enheten: selve appen og notatene og bildene som er lastet ned hit"
+      "usage": "{size} på denne enheten: selve appen og notatene og bildene som er lastet ned hit",
+      "textSizes": {
+        "s": "Liten",
+        "m": "Standard",
+        "l": "Stor",
+        "xl": "Ekstra stor"
+      }
     },
     "password": {
       "title": "Passord",

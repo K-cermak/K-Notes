@@ -88,6 +88,17 @@ test('an empty new note is discarded when closed', async ({ browser }) => {
   await page.keyboard.press('Escape')
   await expect(page.getByTestId('note-card')).toHaveCount(0)
   await expect(page.getByTestId('empty-state')).toBeVisible()
+  // Nothing was written, so there is nothing to say.
+  await expect(page.getByTestId('snackbar')).toHaveCount(0)
+
+  // A note written and then emptied again goes too, and the snackbar says where it went.
+  await page.keyboard.press('c')
+  await page.getByTestId('editor-title').fill('Never mind')
+  await expect(page.getByTestId('note-card')).toHaveCount(1)
+  await page.getByTestId('editor-title').fill('')
+  await page.getByTestId('close-note').click()
+  await expect(page.getByTestId('snackbar')).toContainText('Empty note discarded')
+  await expect(page.getByTestId('note-card')).toHaveCount(0)
 })
 
 test('the theme is saved in the profile and follows the user', async ({ browser }) => {
@@ -141,9 +152,23 @@ test('a note grows out of its card and shrinks back into it', async ({ browser }
   // The masonry cell is what hides, so the card keeps its place in the grid.
   const cell = card(page, 'Morph').locator('..')
   const editor = page.getByTestId('editor')
+  // The built CSS writes the timing tokens in seconds, which once made the growth last 0.21 ms.
+  await page.evaluate(() => {
+    const durations: unknown[] = []
+    Object.assign(window, { durations })
+    const original = Object.getOwnPropertyDescriptor(Element.prototype, 'animate')!
+      .value as Element['animate']
+    Element.prototype.animate = function (this: Element, keyframes, options) {
+      durations.push(typeof options === 'object' ? options.duration : options)
+      return original.call(this, keyframes, options)
+    }
+  })
 
   await openNote(page, 'Morph')
   await expect(editor).toHaveAttribute('data-morph', /waiting|growing/)
+  await expect
+    .poll(() => page.evaluate(() => (window as unknown as { durations: unknown[] }).durations))
+    .toContain(210)
   await expect(cell).toHaveCSS('opacity', '0')
   await page.keyboard.press('Escape')
   await expect(editor).toHaveCount(0)
@@ -183,9 +208,12 @@ test.describe('on a phone', () => {
     const { page } = await signedIn(browser, await newUser(browser))
     await page.getByTestId('fab').click()
     await expect(page.getByTestId('editor-body')).toBeFocused()
+    // The field that held the keyboard up while the editor mounted is gone once it took over.
+    await expect(page.locator('[data-keyboard-proxy]')).toHaveCount(0)
     await page.keyboard.type('Written on the phone')
     await page.getByTestId('editor-back').click()
     await expect(page.getByTestId('editor')).toHaveCount(0)
+    await expect(page.getByTestId('fab')).toBeFocused()
     await expect(
       page.getByTestId('note-card').filter({ hasText: 'Written on the phone' }),
     ).toBeVisible()

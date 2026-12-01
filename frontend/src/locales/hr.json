@@ -305,6 +305,7 @@
     "archived": "Bilješka je arhivirana",
     "unarchived": "Bilješka je vraćena iz arhive",
     "trashed": "Bilješka je premještena u otpad",
+    "discarded": "Prazna bilješka je odbačena",
     "restored": "Bilješka je vraćena",
     "copied": "Kopija je izrađena",
     "edited": "Uređeno {time}",
@@ -392,12 +393,14 @@
     "deleted": "Oznaka je izbrisana",
     "delete": "Izbriši oznaku {name}",
     "rename": "Preimenuj oznaku {name}",
-    "remove": "Ukloni oznaku {name}"
+    "remove": "Ukloni oznaku {name}",
+    "removed": "Oznaka je uklonjena s bilješke"
   },
   "pwa": {
     "updateReady": "Dostupno je ažuriranje",
     "reload": "Ponovno učitaj",
-    "installHint": "Dodajte ovu aplikaciju na početni zaslon: dodirnite Dijeli, a zatim „Dodaj na početni zaslon”. U suprotnom Safari nakon tjedan dana nekorištenja može izbrisati vaše bilješke s ovog uređaja.",
+    "installHint": "Dodajte ovu aplikaciju na početni zaslon: u Safariju otvorite izbornik Dijeli (na novijim iPhone uređajima nalazi se pod ⋯), a zatim odaberite „Dodaj na početni zaslon” (pod „Prikaži više” ako se ne vidi). U suprotnom Safari nakon tjedan dana nekorištenja može izbrisati vaše bilješke s ovog uređaja.",
+    "installFirst": "Najprije dodajte aplikaciju na početni zaslon kako biste se prijavili samo jednom: u Safariju otvorite izbornik Dijeli (na novijim iPhone uređajima nalazi se pod ⋯), a zatim odaberite „Dodaj na početni zaslon” (pod „Prikaži više” ako se ne vidi).",
     "dismiss": "U redu"
   },
   "selection": {
@@ -432,8 +435,16 @@
     "device": {
       "title": "Ovaj uređaj",
       "intro": "Ove postavke vrijede samo za ovaj preglednik.",
+      "textSize": "Veličina teksta",
+      "textSizeHint": "Na iPhone ili iPad uređaju tekst prati i veličinu teksta postavljenu u sustavu.",
       "onDemandHint": "Slike ostaju na poslužitelju dok ih ne dodirnete. Štedi podatkovni promet i prostor na uređaju.",
-      "usage": "{size} na ovom uređaju: sama aplikacija te bilješke i slike preuzete na njega"
+      "usage": "{size} na ovom uređaju: sama aplikacija te bilješke i slike preuzete na njega",
+      "textSizes": {
+        "s": "Mala",
+        "m": "Zadana",
+        "l": "Velika",
+        "xl": "Vrlo velika"
+      }
     },
     "password": {
       "title": "Zaporka",

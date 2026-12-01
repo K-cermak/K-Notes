@@ -8,6 +8,7 @@ import ConfirmDialog from '@/components/ConfirmDialog.vue'
 import { applyLocale, applyTimeFormat } from '@/i18n'
 import { registerServiceWorker, trackVisualViewport } from '@/pwa'
 import { applyTheme, rememberTheme } from '@/theme'
+import { startTextSize } from '@/textSize'
 import { useSessionStore } from '@/stores/session'
 import { useSnackbarStore } from '@/stores/snackbar'
 import { useSyncStore } from '@/stores/sync'
@@ -23,6 +24,7 @@ const router = useRouter()
 
 onMounted(() => {
   trackVisualViewport()
+  void startTextSize()
   registerServiceWorker((reload) =>
     snackbar.pin(t('pwa.updateReady'), { label: t('pwa.reload'), run: reload }),
   )

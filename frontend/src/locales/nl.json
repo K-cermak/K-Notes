@@ -305,6 +305,7 @@
     "archived": "Notitie gearchiveerd",
     "unarchived": "Notitie uit archief gehaald",
     "trashed": "Notitie naar prullenbak verplaatst",
+    "discarded": "Lege notitie verwijderd",
     "restored": "Notitie hersteld",
     "copied": "Kopie gemaakt",
     "edited": "Bewerkt: {time}",
@@ -392,12 +393,14 @@
     "deleted": "Label verwijderd",
     "delete": "Label {name} verwijderen",
     "rename": "Label {name} hernoemen",
-    "remove": "Label {name} weghalen"
+    "remove": "Label {name} weghalen",
+    "removed": "Label van notitie weggehaald"
   },
   "pwa": {
     "updateReady": "Update beschikbaar",
     "reload": "Opnieuw laden",
-    "installHint": "Zet deze app op je beginscherm: tik op ‘Deel’ en dan op ‘Zet op beginscherm’. Anders kan Safari je notities van dit apparaat verwijderen als je de app een week niet gebruikt.",
+    "installHint": "Zet deze app op je beginscherm: open in Safari het menu ‘Deel’ (op nieuwere iPhones onder ⋯) en kies ‘Zet op beginscherm’ (onder ‘Toon meer’ als het er niet tussen staat). Anders kan Safari je notities van dit apparaat verwijderen als je de app een week niet gebruikt.",
+    "installFirst": "Zet de app eerst op je beginscherm, dan hoef je maar één keer in te loggen: open in Safari het menu ‘Deel’ (op nieuwere iPhones onder ⋯) en kies ‘Zet op beginscherm’ (onder ‘Toon meer’ als het er niet tussen staat).",
     "dismiss": "OK"
   },
   "selection": {
@@ -432,8 +435,16 @@
     "device": {
       "title": "Dit apparaat",
       "intro": "Deze instellingen gelden alleen voor deze browser.",
+      "textSize": "Tekstgrootte",
+      "textSizeHint": "Op een iPhone of iPad volgt de tekst ook de tekstgrootte van het systeem.",
       "onDemandHint": "Afbeeldingen blijven op de server tot je erop tikt. Bespaart data en ruimte op het apparaat.",
-      "usage": "{size} op dit apparaat: de app zelf en de notities en afbeeldingen die erop zijn gedownload"
+      "usage": "{size} op dit apparaat: de app zelf en de notities en afbeeldingen die erop zijn gedownload",
+      "textSizes": {
+        "s": "Klein",
+        "m": "Standaard",
+        "l": "Groot",
+        "xl": "Extra groot"
+      }
     },
     "password": {
       "title": "Wachtwoord",

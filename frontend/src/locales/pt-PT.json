@@ -305,6 +305,7 @@
     "archived": "Nota arquivada",
     "unarchived": "Nota desarquivada",
     "trashed": "Nota movida para o lixo",
+    "discarded": "Nota vazia descartada",
     "restored": "Nota restaurada",
     "copied": "Cópia criada",
     "edited": "Editada: {time}",
@@ -392,12 +393,14 @@
     "deleted": "Etiqueta eliminada",
     "delete": "Eliminar a etiqueta {name}",
     "rename": "Mudar o nome da etiqueta {name}",
-    "remove": "Remover a etiqueta {name}"
+    "remove": "Remover a etiqueta {name}",
+    "removed": "Etiqueta removida da nota"
   },
   "pwa": {
     "updateReady": "Atualização disponível",
     "reload": "Recarregar",
-    "installHint": "Adicione esta aplicação ao ecrã principal: toque em Partilhar e depois em «Adicionar ao ecrã principal». Caso contrário, o Safari pode remover as suas notas deste dispositivo após uma semana sem utilização.",
+    "installHint": "Adicione esta aplicação ao ecrã principal: abra o menu Partilhar do Safari (nos iPhone mais recentes está em ⋯) e escolha «Adicionar ao ecrã principal» (em «Ver mais», se não aparecer). Caso contrário, o Safari pode remover as suas notas deste dispositivo após uma semana sem utilização.",
+    "installFirst": "Adicione primeiro a aplicação ao ecrã principal, para iniciar sessão só uma vez: abra o menu Partilhar do Safari (nos iPhone mais recentes está em ⋯) e escolha «Adicionar ao ecrã principal» (em «Ver mais», se não aparecer).",
     "dismiss": "Entendi"
   },
   "selection": {
@@ -432,8 +435,16 @@
     "device": {
       "title": "Este dispositivo",
       "intro": "Estas definições aplicam-se apenas a este navegador.",
+      "textSize": "Tamanho do texto",
+      "textSizeHint": "No iPhone ou iPad, o texto também segue o tamanho do texto definido no sistema.",
       "onDemandHint": "As imagens ficam no servidor até lhes tocar. Poupa dados e espaço no dispositivo.",
-      "usage": "{size} neste dispositivo: a própria aplicação e as notas e imagens transferidas para ele"
+      "usage": "{size} neste dispositivo: a própria aplicação e as notas e imagens transferidas para ele",
+      "textSizes": {
+        "s": "Pequeno",
+        "m": "Predefinido",
+        "l": "Grande",
+        "xl": "Muito grande"
+      }
     },
     "password": {
       "title": "Palavra-passe",

@@ -305,6 +305,7 @@
     "archived": "Notiz archiviert",
     "unarchived": "Archivierung aufgehoben",
     "trashed": "Notiz in den Papierkorb verschoben",
+    "discarded": "Leere Notiz verworfen",
     "restored": "Notiz wiederhergestellt",
     "copied": "Kopie erstellt",
     "edited": "Bearbeitet: {time}",
@@ -392,12 +393,14 @@
     "deleted": "Label gelöscht",
     "delete": "Label {name} löschen",
     "rename": "Label {name} umbenennen",
-    "remove": "Label {name} entfernen"
+    "remove": "Label {name} entfernen",
+    "removed": "Label von der Notiz entfernt"
   },
   "pwa": {
     "updateReady": "Update verfügbar",
     "reload": "Neu laden",
-    "installHint": "Füge diese App zu deinem Home-Bildschirm hinzu: Tippe auf „Teilen“ und dann auf „Zum Home-Bildschirm“. Sonst entfernt Safari deine Notizen möglicherweise von diesem Gerät, wenn du die App eine Woche lang nicht nutzt.",
+    "installHint": "Füge diese App zu deinem Home-Bildschirm hinzu: Öffne in Safari das Menü „Teilen“ (auf neueren iPhones unter ⋯) und wähle „Zum Home-Bildschirm“ (unter „Mehr anzeigen“, falls es fehlt). Sonst entfernt Safari deine Notizen möglicherweise von diesem Gerät, wenn du die App eine Woche lang nicht nutzt.",
+    "installFirst": "Füge die App zuerst zu deinem Home-Bildschirm hinzu, damit du dich nur einmal anmelden musst: Öffne in Safari das Menü „Teilen“ (auf neueren iPhones unter ⋯) und wähle „Zum Home-Bildschirm“ (unter „Mehr anzeigen“, falls es fehlt).",
     "dismiss": "OK"
   },
   "selection": {
@@ -432,8 +435,16 @@
     "device": {
       "title": "Dieses Gerät",
       "intro": "Diese Einstellungen gelten nur für diesen Browser.",
+      "textSize": "Textgröße",
+      "textSizeHint": "Auf iPhone und iPad richtet sich der Text auch nach der Textgröße des Systems.",
       "onDemandHint": "Bilder bleiben auf dem Server, bis du darauf tippst. Spart Daten und Speicherplatz auf dem Gerät.",
-      "usage": "{size} auf diesem Gerät: die App selbst sowie die heruntergeladenen Notizen und Bilder"
+      "usage": "{size} auf diesem Gerät: die App selbst sowie die heruntergeladenen Notizen und Bilder",
+      "textSizes": {
+        "s": "Klein",
+        "m": "Standard",
+        "l": "Groß",
+        "xl": "Sehr groß"
+      }
     },
     "password": {
       "title": "Passwort",

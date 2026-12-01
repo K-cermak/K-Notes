@@ -24,9 +24,9 @@ Thanks for helping. This file covers how the project is put together and what a 
 - The app name lives only in `branding.json`. Do not write it anywhere in the code.
 - The look follows SPEC section 9, "Visual design": colours only from the tokens and the note palette, square corners, hairlines instead of shadows, tabular figures for numbers that read as data.
 - The design lives in three plain CSS files in `frontend/src/styles/`, which need neither Vue nor Tailwind and can be copied into another project together with the Geist fonts:
-  - `tokens.css`: colours for both themes, the note palette, type sizes, motion.
+  - `tokens.css`: colours for both themes, the note palette, type sizes (multiples of one type unit, `--type`, which the text size setting and iOS Dynamic Type scale), motion.
   - `base.css`: element defaults and the shared keyframes.
-  - `ui.css`: the shared elements as `.ui-*` classes: buttons, inputs, selects, fields, checkboxes, radios, segmented choices, notices, badges, spinner, menus and popovers, dialogs, snackbar, meter, meta text.
+  - `ui.css`: the shared elements as `.ui-*` classes: buttons, inputs, selects, fields, checkboxes, radios, segmented choices, notices, badges, spinner, menus and popovers, bottom sheets, dialogs, snackbar, meter, meta text, and the 44 px tap target (`.ui-hit`) and pressed state (`.ui-press`) for touch screens.
 
   `main.css` adds Tailwind and the styles only this app needs. The components in `frontend/src/components/ui/` are thin Vue wrappers over the `.ui-*` classes. Before styling an element by hand, check whether `ui.css` already has it; if something new is needed in more than one place, add it there.
 - Icon buttons need an accessible name, dialogs keep and return the focus, and everything works from the keyboard. `e2e/a11y.spec.ts` runs axe over the main screens in both themes; keep it passing.
@@ -56,7 +56,7 @@ Then run the app with `just dev` and try the change yourself, in both themes and
 1. Set the new version in `backend/pyproject.toml` and `frontend/package.json`, and run `cd backend && uv lock` so the lockfile follows.
 2. Commit, then tag and push: `git tag v1.2.3 && git push origin main v1.2.3`.
 
-The release workflow runs all checks again, refuses a tag that does not match the version in `backend/pyproject.toml`, and publishes `ghcr.io/k-cermak/k-notes` for `linux/amd64` and `linux/arm64`, tagged with the version and `latest`. The GitHub release and its notes are written by hand. Every release uses this form:
+The release workflow runs all checks again, refuses a tag that does not match the version in `backend/pyproject.toml`, and publishes `ghcr.io/k-cermak/k-notes` for `linux/amd64` and `linux/arm64`, tagged with the version and `latest`. Every push to the `dev` branch publishes the same image tagged only `dev`, after the same checks; it never moves `latest`. The GitHub release and its notes are written by hand. Every release uses this form:
 
 Title: `K-Notes {version}`
 

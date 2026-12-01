@@ -305,6 +305,7 @@
     "archived": "Muistiinpano arkistoitu",
     "unarchived": "Muistiinpano palautettu arkistosta",
     "trashed": "Muistiinpano siirretty roskakoriin",
+    "discarded": "Tyhjä muistiinpano hylättiin",
     "restored": "Muistiinpano palautettu",
     "copied": "Kopio luotu",
     "edited": "Muokattu {time}",
@@ -392,12 +393,14 @@
     "deleted": "Tunniste poistettu",
     "delete": "Poista tunniste {name}",
     "rename": "Nimeä tunniste {name} uudelleen",
-    "remove": "Poista tunniste {name} muistiinpanosta"
+    "remove": "Poista tunniste {name} muistiinpanosta",
+    "removed": "Tunniste poistettu muistiinpanosta"
   },
   "pwa": {
     "updateReady": "Päivitys saatavilla",
     "reload": "Lataa uudelleen",
-    "installHint": "Lisää sovellus kotivalikkoon: napauta Jaa ja sitten ”Lisää Koti-valikkoon”. Muuten Safari voi poistaa muistiinpanosi tältä laitteelta, jos sovellusta ei käytetä viikkoon.",
+    "installHint": "Lisää sovellus kotivalikkoon: avaa Safarin Jaa-valikko (uudemmissa iPhoneissa se on ⋯-kohdan alla) ja valitse ”Lisää Koti-valikkoon” (kohdasta ”Näytä lisää”, jos sitä ei näy). Muuten Safari voi poistaa muistiinpanosi tältä laitteelta, jos sovellusta ei käytetä viikkoon.",
+    "installFirst": "Lisää sovellus ensin kotivalikkoon, niin kirjaudut sisään vain kerran: avaa Safarin Jaa-valikko (uudemmissa iPhoneissa se on ⋯-kohdan alla) ja valitse ”Lisää Koti-valikkoon” (kohdasta ”Näytä lisää”, jos sitä ei näy).",
     "dismiss": "Selvä"
   },
   "selection": {
@@ -432,8 +435,16 @@
     "device": {
       "title": "Tämä laite",
       "intro": "Nämä asetukset koskevat vain tätä selainta.",
+      "textSize": "Tekstin koko",
+      "textSizeHint": "iPhonessa ja iPadissa teksti seuraa myös järjestelmän tekstin kokoa.",
       "onDemandHint": "Kuvat pysyvät palvelimella, kunnes napautat niitä. Säästää dataa ja tilaa laitteella.",
-      "usage": "{size} tällä laitteella: itse sovellus sekä siihen ladatut muistiinpanot ja kuvat"
+      "usage": "{size} tällä laitteella: itse sovellus sekä siihen ladatut muistiinpanot ja kuvat",
+      "textSizes": {
+        "s": "Pieni",
+        "m": "Oletus",
+        "l": "Suuri",
+        "xl": "Erittäin suuri"
+      }
     },
     "password": {
       "title": "Salasana",

@@ -305,6 +305,7 @@
     "archived": "Anteckningen har arkiverats",
     "unarchived": "Anteckningen har avarkiverats",
     "trashed": "Anteckningen har flyttats till papperskorgen",
+    "discarded": "Tom anteckning togs bort",
     "restored": "Anteckningen har återställts",
     "copied": "Kopian har skapats",
     "edited": "Redigerad {time}",
@@ -392,12 +393,14 @@
     "deleted": "Etiketten har raderats",
     "delete": "Radera etiketten {name}",
     "rename": "Byt namn på etiketten {name}",
-    "remove": "Ta bort etiketten {name}"
+    "remove": "Ta bort etiketten {name}",
+    "removed": "Etiketten har tagits bort från anteckningen"
   },
   "pwa": {
     "updateReady": "Uppdatering tillgänglig",
     "reload": "Läs in igen",
-    "installHint": "Lägg till appen på hemskärmen: tryck på Dela och sedan på ”Lägg till på hemskärmen”. Annars kan Safari ta bort dina anteckningar från enheten efter en vecka utan användning.",
+    "installHint": "Lägg till appen på hemskärmen: öppna Dela-menyn i Safari (på nyare iPhone finns den under ⋯) och välj ”Lägg till på hemskärmen” (under ”Visa fler” om den inte syns). Annars kan Safari ta bort dina anteckningar från enheten efter en vecka utan användning.",
+    "installFirst": "Lägg först till appen på hemskärmen, så behöver du bara logga in en gång: öppna Dela-menyn i Safari (på nyare iPhone finns den under ⋯) och välj ”Lägg till på hemskärmen” (under ”Visa fler” om den inte syns).",
     "dismiss": "Uppfattat"
   },
   "selection": {
@@ -432,8 +435,16 @@
     "device": {
       "title": "Den här enheten",
       "intro": "De här inställningarna gäller bara i den här webbläsaren.",
+      "textSize": "Textstorlek",
+      "textSizeHint": "På iPhone och iPad följer texten också systemets textstorlek.",
       "onDemandHint": "Bilderna stannar på servern tills du trycker på dem. Sparar data och utrymme på enheten.",
-      "usage": "{size} på den här enheten: själva appen och de anteckningar och bilder som har laddats ned hit"
+      "usage": "{size} på den här enheten: själva appen och de anteckningar och bilder som har laddats ned hit",
+      "textSizes": {
+        "s": "Liten",
+        "m": "Standard",
+        "l": "Stor",
+        "xl": "Extra stor"
+      }
     },
     "password": {
       "title": "Lösenord",

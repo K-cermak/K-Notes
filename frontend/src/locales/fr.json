@@ -305,6 +305,7 @@
     "archived": "Note archivée",
     "unarchived": "Note désarchivée",
     "trashed": "Note placée dans la corbeille",
+    "discarded": "Note vide supprimée",
     "restored": "Note restaurée",
     "copied": "Copie créée",
     "edited": "Modifiée : {time}",
@@ -392,12 +393,14 @@
     "deleted": "Libellé supprimé",
     "delete": "Supprimer le libellé {name}",
     "rename": "Renommer le libellé {name}",
-    "remove": "Retirer le libellé {name}"
+    "remove": "Retirer le libellé {name}",
+    "removed": "Libellé retiré de la note"
   },
   "pwa": {
     "updateReady": "Mise à jour disponible",
     "reload": "Actualiser",
-    "installHint": "Ajoutez cette application à votre écran d’accueil : touchez Partager, puis « Sur l’écran d’accueil ». Sinon, Safari risque de supprimer vos notes de cet appareil après une semaine sans utilisation.",
+    "installHint": "Ajoutez cette application à votre écran d’accueil : ouvrez le menu Partager de Safari (sous ⋯ sur les iPhone récents), puis choisissez « Sur l’écran d’accueil » (sous « Afficher plus » s’il n’apparaît pas). Sinon, Safari risque de supprimer vos notes de cet appareil après une semaine sans utilisation.",
+    "installFirst": "Ajoutez d’abord l’application à votre écran d’accueil pour ne vous connecter qu’une seule fois : ouvrez le menu Partager de Safari (sous ⋯ sur les iPhone récents), puis choisissez « Sur l’écran d’accueil » (sous « Afficher plus » s’il n’apparaît pas).",
     "dismiss": "J’ai compris"
   },
   "selection": {
@@ -432,8 +435,16 @@
     "device": {
       "title": "Cet appareil",
       "intro": "Ces paramètres s’appliquent uniquement à ce navigateur.",
+      "textSize": "Taille du texte",
+      "textSizeHint": "Sur iPhone ou iPad, le texte suit aussi la taille du texte du système.",
       "onDemandHint": "Les images restent sur le serveur jusqu’à ce que vous les touchiez. Économise des données et de l’espace sur l’appareil.",
-      "usage": "{size} sur cet appareil : l’application elle-même ainsi que les notes et images qui y sont téléchargées"
+      "usage": "{size} sur cet appareil : l’application elle-même ainsi que les notes et images qui y sont téléchargées",
+      "textSizes": {
+        "s": "Petite",
+        "m": "Par défaut",
+        "l": "Grande",
+        "xl": "Très grande"
+      }
     },
     "password": {
       "title": "Mot de passe",

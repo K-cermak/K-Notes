@@ -4,7 +4,7 @@ import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 import type { JSONContent } from '@tiptap/core'
 import { Editor, EditorContent } from '@tiptap/vue-3'
-import { Archive, ArchiveRestore, ArrowLeft, ImagePlus, Pin, PinOff, Undo2 } from '@lucide/vue'
+import { Archive, ArchiveRestore, ArrowLeft, ImagePlus, Pin, Undo2 } from '@lucide/vue'
 import { noteAttachments, removeAttachment } from '@/db/attachments'
 import { convertNote } from '@/db/checklist'
 import { byName, setNoteLabel } from '@/db/labels'
@@ -12,11 +12,13 @@ import { createNote, isNoteEmpty, purgeNote, updateNote } from '@/db/notes'
 import { emptyDoc } from '@/db/richtext'
 import { db, type LocalNote, type RichDoc } from '@/db/schema'
 import { noteExtensions } from '@/editor/extensions'
+import { KEYBOARD_PROXY } from '@/keyboard'
 import { noteSurface, type NoteColor } from '@/notes'
 import { useDebouncedSave } from '@/composables/useDebouncedSave'
 import { useLiveQuery } from '@/composables/useLiveQuery'
 import { useImageAttach } from '@/composables/useImageAttach'
 import { useNoteActions } from '@/composables/useNoteActions'
+import { useSnackbarStore } from '@/stores/snackbar'
 import { useSyncStore } from '@/stores/sync'
 import ImageCollage from '@/components/images/ImageCollage.vue'
 import ImageViewer from '@/components/images/ImageViewer.vue'
@@ -57,6 +59,7 @@ const attachments = useLiveQuery(() => (id.value ? noteAttachments(id.value) : [
 const viewing = ref<number | null>(null)
 const images = useImageAttach()
 const sync = useSyncStore()
+const snackbar = useSnackbarStore()
 const labels = useLiveQuery(
   async () => {
     if (!id.value) return []
@@ -121,17 +124,21 @@ function createEditor(content: JSONContent, editable: boolean): void {
 }
 
 // Not Tiptap's focus command: it focuses a frame later regardless, and typing into the title in
-// the meantime went to the body.
-function focusBodyEnd(): void {
+// the meantime went to the body. Unless forced, it leaves a field the user is already typing in.
+function focusBodyEnd(force = false): void {
   const current = editor.value
   if (!current || current.isDestroyed) return
   // EditorContent moves the editor into the page a few ticks after it renders.
   if (!current.view.dom.isConnected) {
-    requestAnimationFrame(focusBodyEnd)
+    requestAnimationFrame(() => focusBodyEnd(force))
     return
   }
   const active = document.activeElement
-  if (active?.matches('input, textarea, [contenteditable="true"]')) return
+  if (
+    !force &&
+    active?.matches(`input:not([${KEYBOARD_PROXY}]), textarea, [contenteditable="true"]`)
+  )
+    return
   current.commands.setTextSelection(current.state.doc.content.size)
   current.view.focus()
 }
@@ -217,24 +224,58 @@ watch(
   { immediate: true },
 )
 
-function setColor(value: NoteColor): void {
-  if (id.value) void updateNote(id.value, { color: value })
+// Tapping a button takes the focus from the title, which saves; a draft being created by that save
+// would not take a change made to the draft meanwhile, so these wait for it.
+async function setColor(value: NoteColor): Promise<void> {
+  await queue
+  if (id.value) await updateNote(id.value, { color: value })
   else draft.value.color = value
 }
 
-function togglePin(): void {
-  if (id.value) void actions.pin(id.value, !pinned.value)
+async function togglePin(): Promise<void> {
+  await queue
+  if (id.value) await actions.pin(id.value, !pinned.value)
   else draft.value.pinned = !pinned.value
 }
 
-const checklist = ref<{ flush: () => Promise<void> } | null>(null)
+const checklist = ref<{ flush: () => Promise<void>; focusAdd: () => void } | null>(null)
 
-/** Saves what is pending and discards the note if it is empty (SPEC 9, Editor). */
+// The on-screen keyboard labels Enter in the title "next"; it goes on to the note's text.
+function onTitleEnter(event: KeyboardEvent): void {
+  if (event.isComposing) return
+  event.preventDefault()
+  if (noteType.value === 'checklist') checklist.value?.focusAdd()
+  else focusBodyEnd(true)
+}
+const scroller = ref<HTMLElement | null>(null)
+const content = ref<HTMLElement | null>(null)
+
+/**
+ * Tapping the empty space below the note's text puts the cursor at its end, or in a checklist's
+ * new item field, as in Keep (SPEC 9, Editor). Taps on anything in the note go to that instead.
+ */
+function onBlankClick(event: MouseEvent): void {
+  if (trashed.value || !loaded.value) return
+  if (event.target !== scroller.value && event.target !== content.value) return
+  const list = noteType.value === 'checklist'
+  const body = content.value?.querySelector(list ? '[data-testid="checklist"]' : '.ProseMirror')
+  if (body && event.clientY < body.getBoundingClientRect().bottom) return
+  if (list) checklist.value?.focusAdd()
+  else focusBodyEnd(true)
+}
+
+/**
+ * Saves what is pending and discards the note if it is empty, saying so, as the note would
+ * otherwise just be gone (SPEC 9, Editor).
+ */
 async function finish(): Promise<void> {
   flush()
   await save()
   await checklist.value?.flush()
-  if (id.value && !trashed.value && (await isNoteEmpty(id.value))) await purgeNote(id.value)
+  if (id.value && !trashed.value && (await isNoteEmpty(id.value))) {
+    await purgeNote(id.value)
+    snackbar.show(t('note.discarded'))
+  }
 }
 
 async function convert(to: LocalNote['type']): Promise<void> {
@@ -283,7 +324,10 @@ defineExpose({ finish, color, loaded })
     data-testid="note-form"
     @keydown="onKeydown"
   >
-    <div v-if="back" class="flex h-12 shrink-0 items-center px-1 sm:hidden">
+    <div
+      v-if="back"
+      class="flex h-[calc(48px+env(safe-area-inset-top))] shrink-0 items-center px-1 pt-[env(safe-area-inset-top)] sm:hidden"
+    >
       <button
         type="button"
         :class="iconButton"
@@ -295,7 +339,7 @@ defineExpose({ finish, color, loaded })
         <ArrowLeft :size="20" />
       </button>
     </div>
-    <div class="min-h-0 flex-1 overflow-y-auto">
+    <div ref="scroller" class="min-h-0 flex-1 overflow-y-auto" @click="onBlankClick">
       <ImageCollage
         :attachments="attachments"
         :removable="!trashed"
@@ -306,7 +350,10 @@ defineExpose({ finish, color, loaded })
       <ImageViewer v-model:index="viewing" :attachments="attachments" />
       <!-- The pin sits beside the title but comes after the note's text in the page, so Tab goes
            from the title straight to the text. -->
-      <div class="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-2 px-4 pt-3 pb-2">
+      <div
+        ref="content"
+        class="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-2 px-4 pt-3 pb-2"
+      >
         <div
           v-if="note?.conflict_of"
           class="col-span-2 mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 border border-[color-mix(in_srgb,var(--warning)_35%,transparent)] bg-[color-mix(in_srgb,var(--warning)_8%,transparent)] px-3 py-2 text-label"
@@ -315,14 +362,14 @@ defineExpose({ finish, color, loaded })
           <span class="flex-1">{{ $t('note.conflictCopy') }}</span>
           <button
             type="button"
-            class="cursor-pointer font-medium text-accent"
+            class="ui-hit cursor-pointer font-medium text-accent"
             @click="router.push(`/note/${note.conflict_of}`)"
           >
             {{ $t('note.openOriginal') }}
           </button>
           <button
             type="button"
-            class="cursor-pointer font-medium text-accent"
+            class="ui-hit cursor-pointer font-medium text-accent"
             @click="updateNote(note.id, { conflict_of: null })"
           >
             {{ $t('note.dismissConflict') }}
@@ -330,13 +377,15 @@ defineExpose({ finish, color, loaded })
         </div>
         <input
           v-model="title"
-          class="min-w-0 bg-transparent py-1.5 text-base font-semibold tracking-[-0.01em] outline-none placeholder:text-faint pointer-coarse:text-lg"
+          class="min-w-0 bg-transparent py-1.5 text-base font-semibold tracking-[-0.01em] outline-none placeholder:text-faint pointer-coarse:py-2 pointer-coarse:text-lg"
           :placeholder="$t('note.title')"
           :aria-label="$t('note.title')"
           :readonly="trashed || !loaded"
           maxlength="1000"
+          enterkeyhint="next"
           data-testid="editor-title"
           @input="schedule"
+          @keydown.enter="onTitleEnter"
           @focus="focused = true"
           @blur="((focused = false), flush())"
         />
@@ -356,6 +405,7 @@ defineExpose({ finish, color, loaded })
           :note-id="id"
           :labels="labels"
           :color="color"
+          removable-on-touch
           class="col-span-2 pt-1 pb-2"
         />
         <p v-if="edited" class="ui-meta col-span-2 pt-1 text-end sm:hidden">
@@ -375,8 +425,7 @@ defineExpose({ finish, color, loaded })
           :title="$t(pinned ? 'note.unpin' : 'note.pin')"
           @click="togglePin"
         >
-          <PinOff v-if="pinned" :size="18" />
-          <Pin v-else :size="18" />
+          <Pin :size="18" :fill="pinned ? 'currentColor' : 'none'" />
         </button>
       </div>
     </div>
@@ -395,7 +444,7 @@ defineExpose({ finish, color, loaded })
         </button>
       </template>
       <template v-else>
-        <FormatMenu v-if="noteType === 'text'" :editor="editor" />
+        <FormatMenu v-if="noteType === 'text'" :editor="editor" :color="color" />
         <ColorPicker :model-value="color" @update:model-value="setColor" />
         <button
           type="button"
@@ -440,7 +489,7 @@ defineExpose({ finish, color, loaded })
       <span class="ms-auto sm:hidden" />
       <button
         type="button"
-        class="ui-button ui-button--ghost h-9 text-ink"
+        class="ui-button ui-button--ghost min-h-9 text-ink pointer-coarse:min-h-11"
         data-testid="close-note"
         @click="emit('close')"
       >

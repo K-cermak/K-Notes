@@ -305,6 +305,7 @@
     "archived": "Not arşivlendi",
     "unarchived": "Not arşivden çıkarıldı",
     "trashed": "Not çöp kutusuna taşındı",
+    "discarded": "Boş not silindi",
     "restored": "Not geri yüklendi",
     "copied": "Kopya oluşturuldu",
     "edited": "Düzenlenme: {time}",
@@ -392,12 +393,14 @@
     "deleted": "Etiket silindi",
     "delete": "{name} etiketini sil",
     "rename": "{name} etiketini yeniden adlandır",
-    "remove": "{name} etiketini kaldır"
+    "remove": "{name} etiketini kaldır",
+    "removed": "Etiket nottan kaldırıldı"
   },
   "pwa": {
     "updateReady": "Güncelleme mevcut",
     "reload": "Yeniden yükle",
-    "installHint": "Bu uygulamayı ana ekranınıza ekleyin: Paylaş düğmesine, ardından “Ana Ekrana Ekle” seçeneğine dokunun. Aksi takdirde Safari, bir hafta kullanılmadığında notlarınızı bu cihazdan kaldırabilir.",
+    "installHint": "Bu uygulamayı ana ekranınıza ekleyin: Safari’de Paylaş menüsünü açın (yeni iPhone’larda ⋯ altındadır), ardından “Ana Ekrana Ekle” seçeneğini seçin (listede yoksa “Daha Fazla Göster” altındadır). Aksi takdirde Safari, bir hafta kullanılmadığında notlarınızı bu cihazdan kaldırabilir.",
+    "installFirst": "Yalnızca bir kez oturum açmak için önce bu uygulamayı ana ekranınıza ekleyin: Safari’de Paylaş menüsünü açın (yeni iPhone’larda ⋯ altındadır), ardından “Ana Ekrana Ekle” seçeneğini seçin (listede yoksa “Daha Fazla Göster” altındadır).",
     "dismiss": "Anladım"
   },
   "selection": {
@@ -432,8 +435,16 @@
     "device": {
       "title": "Bu cihaz",
       "intro": "Bu ayarlar yalnızca bu tarayıcı için geçerlidir.",
+      "textSize": "Metin boyutu",
+      "textSizeHint": "iPhone veya iPad’de metin, sistemde ayarlanan metin boyutunu da izler.",
       "onDemandHint": "Görseller siz dokunana kadar sunucuda kalır. Cihazda veri ve alan tasarrufu sağlar.",
-      "usage": "Bu cihazda {size}: uygulamanın kendisi ile cihaza indirilen notlar ve görseller"
+      "usage": "Bu cihazda {size}: uygulamanın kendisi ile cihaza indirilen notlar ve görseller",
+      "textSizes": {
+        "s": "Küçük",
+        "m": "Varsayılan",
+        "l": "Büyük",
+        "xl": "Çok büyük"
+      }
     },
     "password": {
       "title": "Şifre",

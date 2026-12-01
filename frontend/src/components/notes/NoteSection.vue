@@ -8,6 +8,7 @@ import { GRID, LIST, PHONE_GAP, useMasonry } from '@/composables/useMasonry'
 import { useMediaQuery } from '@/composables/useMediaQuery'
 import { useNoteDrag } from '@/composables/useNoteDrag'
 import { useSelectionStore } from '@/stores/selection'
+import { typeScale } from '@/textSize'
 import NoteCard from './NoteCard.vue'
 
 const props = defineProps<{
@@ -67,8 +68,14 @@ const {
   heights,
   track,
 } = useMasonry(container, order, () => {
-  const options = props.layout === 'list' ? LIST : GRID
-  return phone.value ? { ...options, gap: PHONE_GAP } : options
+  if (props.layout === 'list') return phone.value ? { ...LIST, gap: PHONE_GAP } : LIST
+  // Larger text gets wider cards, and fewer of them in a row, rather than a word or two a line.
+  return {
+    ...GRID,
+    columnWidth: GRID.columnWidth * typeScale.value,
+    minColumnWidth: GRID.minColumnWidth * typeScale.value,
+    ...(phone.value ? { gap: PHONE_GAP } : {}),
+  }
 })
 
 function transform(key: string): string {

@@ -8,7 +8,6 @@ import {
   ChevronDown,
   ImagePlus,
   Pin,
-  PinOff,
   Trash2,
   Undo2,
 } from '@lucide/vue'
@@ -102,7 +101,7 @@ function select(event: MouseEvent): void {
 
 <template>
   <article
-    class="group relative flex flex-col border transition-[border-color] duration-150 hover:border-(--line-hover-card) focus-visible:border-ink focus-visible:outline-none"
+    class="group ui-press relative flex flex-col border transition-[border-color,box-shadow] duration-150 hover:border-(--line-hover-card) focus-visible:border-ink focus-visible:outline-none"
     :class="selected && 'outline-2! -outline-offset-2! outline-ink!'"
     :style="{
       ...noteSurface(color),
@@ -147,33 +146,41 @@ function select(event: MouseEvent): void {
       </p>
       <h3
         v-if="note.title"
-        class="pe-7 text-[15px] leading-snug font-semibold tracking-[-0.01em] break-words"
+        class="pe-7 text-[calc(var(--type)*0.9375)] leading-snug font-semibold tracking-[-0.01em] break-words"
         data-testid="card-title"
       >
         {{ note.title }}
       </h3>
       <div
         ref="body"
-        class="max-h-[22rem] overflow-hidden text-sm break-words"
+        class="max-h-[calc(var(--type)*22)] overflow-x-visible overflow-y-clip text-sm break-words"
         :class="[note.title && 'mt-1.5', clipped && 'mask-b-from-[calc(100%-48px)]']"
         data-testid="card-body"
       >
         <ul v-if="checklist" class="flex flex-col" data-testid="card-items">
-          <li v-for="item in openItems" :key="item.id" class="flex items-start gap-2 py-0.5">
+          <!-- On touch screens a checkbox takes taps across its row's height and out to the card's
+               edge, but not on its text, which opens the note. -->
+          <li
+            v-for="item in openItems"
+            :key="item.id"
+            class="relative flex items-start gap-2 py-0.5"
+          >
             <span class="grid h-5 shrink-0 place-items-center" @click.stop>
               <UiCheckbox
+                class="pointer-coarse:after:absolute pointer-coarse:after:inset-y-0 pointer-coarse:after:-start-4 pointer-coarse:after:w-11 pointer-coarse:after:content-['']"
                 :model-value="false"
                 :disabled="trashed"
-                :aria-label="item.text"
+                :aria-label="item.text || $t('checklist.item')"
                 @update:model-value="(value) => updateItem(item.id, { checked: value === true })"
               />
             </span>
             <span class="min-w-0 break-words">{{ item.text }}</span>
           </li>
-          <li v-if="checkedItems.length > 0" class="pt-1">
+          <!-- On touch screens a 44 px row that takes taps across the card's width. -->
+          <li v-if="checkedItems.length > 0" class="relative pt-1 pointer-coarse:pt-0">
             <button
               type="button"
-              class="ui-disclosure py-0.5"
+              class="ui-disclosure py-0.5 pointer-coarse:py-3.5 pointer-coarse:after:absolute pointer-coarse:after:-inset-x-4 pointer-coarse:after:inset-y-0 pointer-coarse:after:content-['']"
               :aria-expanded="showChecked"
               data-testid="card-checked"
               @click.stop="expanded.toggle(note.id)"
@@ -183,12 +190,17 @@ function select(event: MouseEvent): void {
             </button>
           </li>
           <template v-if="showChecked">
-            <li v-for="item in checkedItems" :key="item.id" class="flex items-start gap-2 py-0.5">
+            <li
+              v-for="item in checkedItems"
+              :key="item.id"
+              class="relative flex items-start gap-2 py-0.5"
+            >
               <span class="grid h-5 shrink-0 place-items-center" @click.stop>
                 <UiCheckbox
+                  class="pointer-coarse:after:absolute pointer-coarse:after:inset-y-0 pointer-coarse:after:-start-4 pointer-coarse:after:w-11 pointer-coarse:after:content-['']"
                   :model-value="true"
                   :disabled="trashed"
-                  :aria-label="item.text"
+                  :aria-label="item.text || $t('checklist.item')"
                   @update:model-value="(value) => updateItem(item.id, { checked: value === true })"
                 />
               </span>
@@ -198,7 +210,9 @@ function select(event: MouseEvent): void {
         </ul>
         <RichTextView v-else :doc="note.content" />
       </div>
-      <p v-if="empty" class="text-[22px] leading-snug text-muted">{{ $t('note.emptyCard') }}</p>
+      <p v-if="empty" class="text-[calc(var(--type)*1.375)] leading-snug text-muted">
+        {{ $t('note.emptyCard') }}
+      </p>
       <LabelChips :note-id="note.id" :labels="labels" :color="color" :limit="3" class="mt-3" />
     </div>
 
@@ -215,8 +229,7 @@ function select(event: MouseEvent): void {
       :title="$t(note.pinned ? 'note.unpin' : 'note.pin')"
       @click.stop="actions.pin(note.id, !note.pinned)"
     >
-      <PinOff v-if="note.pinned" :size="18" />
-      <Pin v-else :size="18" />
+      <Pin :size="18" :fill="note.pinned ? 'currentColor' : 'none'" />
     </button>
 
     <div

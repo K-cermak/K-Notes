@@ -1,11 +1,14 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
+import { useRoute } from 'vue-router'
 import { DialogContent, DialogOverlay, DialogPortal, DialogRoot, DialogTitle } from 'reka-ui'
 import NoteForm from '@/components/notes/NoteForm.vue'
 import { useCardMorph } from '@/composables/useCardMorph'
+import { useEdgeBack } from '@/composables/useEdgeBack'
 import { useMediaQuery } from '@/composables/useMediaQuery'
-import { noteSurface, type NoteColor } from '@/notes'
+import { noteBackground, noteSurface, type NoteColor } from '@/notes'
+import { restoreHeldFocus } from '@/keyboard'
+import { goBack } from '@/router'
 import { setBarColor } from '@/theme'
 
 // The open note has its own route, so Back and the Android back gesture close it (SPEC 9, Editor).
@@ -13,7 +16,6 @@ import { setBarColor } from '@/theme'
 const props = defineProps<{ open: boolean; fallback: string }>()
 
 const route = useRoute()
-const router = useRouter()
 const form = ref<{ finish: () => Promise<void>; color: NoteColor; loaded: boolean } | null>(null)
 const content = ref<{ $el: unknown } | null>(null)
 const morph = useCardMorph()
@@ -79,9 +81,18 @@ const phone = useMediaQuery('(max-width: 639px)')
 const finePointer = useMediaQuery('(pointer: fine)')
 const autofocus = computed(() => shown.value?.id === 'new' || finePointer.value)
 
+// A tap on the backdrop of a sheet opened from the note closes the sheet, not the note.
+function keepOpenForSheet(event: Event): void {
+  if ((event.target as Element | null)?.closest('.ui-sheet-backdrop')) event.preventDefault()
+}
+
 /** Reka would put focus on the first field, the title, before the form places the cursor. */
 function openAutoFocus(event: Event): void {
   if (autofocus.value) event.preventDefault()
+}
+
+function closeAutoFocus(event: Event): void {
+  if (restoreHeldFocus()) event.preventDefault()
 }
 
 watch(
@@ -90,13 +101,17 @@ watch(
 )
 onBeforeUnmount(() => setBarColor(null))
 
+useEdgeBack(
+  () => props.open && phone.value,
+  () => void close(),
+)
+
 async function close(): Promise<void> {
   if (closing) return
   closing = true
   await form.value?.finish()
   // Back keeps the list's scroll position; a directly opened note goes to the list instead.
-  if (window.history.state?.back) router.back()
-  else await router.replace(props.fallback)
+  await goBack(props.fallback)
 }
 </script>
 
@@ -106,6 +121,15 @@ async function close(): Promise<void> {
       <DialogOverlay
         class="fixed inset-0 z-30 animate-fade bg-scrim data-[state=closed]:animate-fade-out"
         :class="{ 'note-scrim--travel': morph.phase.value !== 'none' }"
+      />
+      <!-- The phone editor ends where the on-screen keyboard begins, and the iOS keyboard is
+           translucent: the note's colour goes on down behind it instead of the grid. -->
+      <div
+        v-if="open && phone && !morph.travelling.value"
+        class="fixed inset-x-0 top-[calc(var(--viewport-top,0px)+var(--viewport-height,100dvh))] bottom-0 z-30"
+        :style="{ background: noteBackground(form?.color ?? 'default') }"
+        aria-hidden="true"
+        data-testid="editor-underlay"
       />
       <DialogContent
         v-if="shown"
@@ -121,6 +145,8 @@ async function close(): Promise<void> {
         data-testid="editor"
         :data-morph="morph.phase.value"
         @open-auto-focus="openAutoFocus"
+        @close-auto-focus="closeAutoFocus"
+        @interact-outside="keepOpenForSheet"
       >
         <DialogTitle class="sr-only">{{ $t('note.editor') }}</DialogTitle>
         <NoteForm

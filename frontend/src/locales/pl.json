@@ -305,6 +305,7 @@
     "archived": "Notatka zarchiwizowana",
     "unarchived": "Cofnięto archiwizację notatki",
     "trashed": "Notatka przeniesiona do kosza",
+    "discarded": "Pusta notatka odrzucona",
     "restored": "Notatka przywrócona",
     "copied": "Utworzono kopię",
     "edited": "Edytowano {time}",
@@ -392,12 +393,14 @@
     "deleted": "Usunięto etykietę",
     "delete": "Usuń etykietę {name}",
     "rename": "Zmień nazwę etykiety {name}",
-    "remove": "Usuń etykietę {name} z notatki"
+    "remove": "Usuń etykietę {name} z notatki",
+    "removed": "Usunięto etykietę z notatki"
   },
   "pwa": {
     "updateReady": "Dostępna jest aktualizacja",
     "reload": "Odśwież",
-    "installHint": "Dodaj tę aplikację do ekranu początkowego: stuknij Udostępnij, a potem „Do ekranu początkowego”. W przeciwnym razie Safari może usunąć twoje notatki z tego urządzenia po tygodniu nieużywania.",
+    "installHint": "Dodaj tę aplikację do ekranu początkowego: otwórz w Safari menu Udostępnij (w nowszych iPhone’ach jest pod ⋯), a potem wybierz „Do ekranu początkowego” (pod „Pokaż więcej”, jeśli go nie widać). W przeciwnym razie Safari może usunąć twoje notatki z tego urządzenia po tygodniu nieużywania.",
+    "installFirst": "Najpierw dodaj aplikację do ekranu początkowego, aby zalogować się tylko raz: otwórz w Safari menu Udostępnij (w nowszych iPhone’ach jest pod ⋯), a potem wybierz „Do ekranu początkowego” (pod „Pokaż więcej”, jeśli go nie widać).",
     "dismiss": "Rozumiem"
   },
   "selection": {
@@ -432,8 +435,16 @@
     "device": {
       "title": "To urządzenie",
       "intro": "Te ustawienia dotyczą tylko tej przeglądarki.",
+      "textSize": "Rozmiar tekstu",
+      "textSizeHint": "Na iPhonie lub iPadzie tekst dostosowuje się też do rozmiaru tekstu ustawionego w systemie.",
       "onDemandHint": "Obrazy zostają na serwerze, dopóki ich nie stukniesz. Oszczędza to transfer danych i miejsce na urządzeniu.",
-      "usage": "{size} na tym urządzeniu: sama aplikacja oraz pobrane na nie notatki i obrazy"
+      "usage": "{size} na tym urządzeniu: sama aplikacja oraz pobrane na nie notatki i obrazy",
+      "textSizes": {
+        "s": "Mały",
+        "m": "Domyślny",
+        "l": "Duży",
+        "xl": "Bardzo duży"
+      }
     },
     "password": {
       "title": "Hasło",

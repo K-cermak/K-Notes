@@ -305,6 +305,7 @@
     "archived": "Märge arhiveeriti",
     "unarchived": "Märge eemaldati arhiivist",
     "trashed": "Märge teisaldati prügikasti",
+    "discarded": "Tühi märge visati ära",
     "restored": "Märge taastati",
     "copied": "Koopia loodi",
     "edited": "Muudetud {time}",
@@ -392,12 +393,14 @@
     "deleted": "Silt kustutati",
     "delete": "Kustuta silt {name}",
     "rename": "Nimeta silt {name} ümber",
-    "remove": "Eemalda silt {name}"
+    "remove": "Eemalda silt {name}",
+    "removed": "Silt eemaldati märkmelt"
   },
   "pwa": {
     "updateReady": "Värskendus on saadaval",
     "reload": "Laadi uuesti",
-    "installHint": "Lisa see rakendus avakuvale: puuduta nuppu Jaga ja seejärel „Lisa avakuvale“. Muidu võib Safari sinu märkmed pärast nädalast kasutamata jätmist sellest seadmest eemaldada.",
+    "installHint": "Lisa see rakendus avakuvale: ava Safaris menüü Jaga (uuematel iPhone’idel on see ⋯ all) ja vali „Lisa avakuvale“ (kui seda pole näha, siis „Kuva rohkem“ alt). Muidu võib Safari sinu märkmed pärast nädalast kasutamata jätmist sellest seadmest eemaldada.",
+    "installFirst": "Lisa rakendus kõigepealt avakuvale, siis pead sisse logima ainult üks kord: ava Safaris menüü Jaga (uuematel iPhone’idel on see ⋯ all) ja vali „Lisa avakuvale“ (kui seda pole näha, siis „Kuva rohkem“ alt).",
     "dismiss": "Selge"
   },
   "selection": {
@@ -432,8 +435,16 @@
     "device": {
       "title": "See seade",
       "intro": "Need seaded kehtivad ainult selles brauseris.",
+      "textSize": "Teksti suurus",
+      "textSizeHint": "iPhone’is või iPadis järgib tekst ka süsteemi teksti suurust.",
       "onDemandHint": "Pildid jäävad serverisse, kuni neid puudutad. Säästab seadmes andmesidet ja ruumi.",
-      "usage": "Selles seadmes {size}: rakendus ise ning sellesse alla laaditud märkmed ja pildid"
+      "usage": "Selles seadmes {size}: rakendus ise ning sellesse alla laaditud märkmed ja pildid",
+      "textSizes": {
+        "s": "Väike",
+        "m": "Vaikimisi",
+        "l": "Suur",
+        "xl": "Väga suur"
+      }
     },
     "password": {
       "title": "Parool",

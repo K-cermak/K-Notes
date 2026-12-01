@@ -305,6 +305,7 @@
     "archived": "S’ha arxivat la nota",
     "unarchived": "S’ha desarxivat la nota",
     "trashed": "S’ha mogut la nota a la paperera",
+    "discarded": "S’ha descartat la nota buida",
     "restored": "S’ha restaurat la nota",
     "copied": "S’ha creat una còpia",
     "edited": "Modificada: {time}",
@@ -392,12 +393,14 @@
     "deleted": "S’ha suprimit l’etiqueta",
     "delete": "Suprimeix l’etiqueta {name}",
     "rename": "Canvia el nom de l’etiqueta {name}",
-    "remove": "Treu l’etiqueta {name}"
+    "remove": "Treu l’etiqueta {name}",
+    "removed": "S’ha tret l’etiqueta de la nota"
   },
   "pwa": {
     "updateReady": "Hi ha una actualització disponible",
     "reload": "Torna a carregar",
-    "installHint": "Afegeix aquesta aplicació a la pantalla d’inici: toca Comparteix i després «Afegeix a la pantalla d’inici». Si no ho fas, és possible que Safari suprimeixi les notes d’aquest dispositiu després d’una setmana sense fer-la servir.",
+    "installHint": "Afegeix aquesta aplicació a la pantalla d’inici: obre el menú Comparteix del Safari (als iPhone més nous és a ⋯) i tria «Afegeix a la pantalla d’inici» (a «Mostra’n més» si no hi surt). Si no ho fas, és possible que Safari suprimeixi les notes d’aquest dispositiu després d’una setmana sense fer-la servir.",
+    "installFirst": "Afegeix primer l’aplicació a la pantalla d’inici, així només iniciaràs la sessió una vegada: obre el menú Comparteix del Safari (als iPhone més nous és a ⋯) i tria «Afegeix a la pantalla d’inici» (a «Mostra’n més» si no hi surt).",
     "dismiss": "Entesos"
   },
   "selection": {
@@ -432,8 +435,16 @@
     "device": {
       "title": "Aquest dispositiu",
       "intro": "Aquesta configuració només s’aplica a aquest navegador.",
+      "textSize": "Mida del text",
+      "textSizeHint": "A l’iPhone o l’iPad, el text també segueix la mida del text del sistema.",
       "onDemandHint": "Les imatges es queden al servidor fins que les toques. Estalvia dades i espai al dispositiu.",
-      "usage": "{size} en aquest dispositiu: l’aplicació i les notes i imatges que s’hi han baixat"
+      "usage": "{size} en aquest dispositiu: l’aplicació i les notes i imatges que s’hi han baixat",
+      "textSizes": {
+        "s": "Petita",
+        "m": "Per defecte",
+        "l": "Gran",
+        "xl": "Molt gran"
+      }
     },
     "password": {
       "title": "Contrasenya",

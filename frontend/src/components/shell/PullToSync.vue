@@ -34,7 +34,7 @@ const HIDDEN = -48
 <template>
   <div
     v-if="phase !== 'idle'"
-    class="pointer-events-none fixed inset-x-0 top-16 z-10 flex justify-center"
+    class="pointer-events-none fixed inset-x-0 top-[calc(64px+env(safe-area-inset-top))] z-10 flex justify-center"
     aria-hidden="true"
     data-testid="pull-to-sync"
     :data-phase="phase"

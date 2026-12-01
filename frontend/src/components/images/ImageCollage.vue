@@ -65,7 +65,7 @@ const rows = computed(() => {
         <button
           v-if="removable"
           type="button"
-          class="absolute top-1.5 right-1.5 grid size-8 cursor-pointer place-items-center bg-[color-mix(in_srgb,var(--bg)_85%,transparent)] text-ink opacity-0 transition-opacity duration-150 group-focus-within/image:opacity-100 group-hover/image:opacity-100 focus-visible:opacity-100 pointer-coarse:opacity-100"
+          class="ui-hit absolute top-1.5 right-1.5 grid size-8 cursor-pointer place-items-center bg-[color-mix(in_srgb,var(--bg)_85%,transparent)] text-ink opacity-0 transition-opacity duration-150 group-focus-within/image:opacity-100 group-hover/image:opacity-100 focus-visible:opacity-100 pointer-coarse:opacity-100"
           :aria-label="$t('images.remove')"
           :title="$t('images.remove')"
           data-testid="remove-image"

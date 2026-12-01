@@ -33,13 +33,20 @@ function between(from: DOMRect, to: DOMRect): string {
   return `translate(${x}px, ${y}px) scale(${from.width / to.width}, ${from.height / to.height})`
 }
 
+/** A CSS time in milliseconds. The production build minifies 210ms to .21s, so both units occur. */
+export function milliseconds(value: string): number | null {
+  const match = /^(\d*\.?\d+)(ms|s)$/.exec(value.trim())
+  if (!match) return null
+  return parseFloat(match[1]!) * (match[2] === 's' ? 1000 : 1)
+}
+
 // Read from the tokens, so the CSS animations that run alongside (the scrim, the closing hold) last
 // exactly as long.
 function timing(direction: 'in' | 'out'): { duration: number; easing: string } {
   const style = getComputedStyle(document.documentElement)
   return {
     duration:
-      parseFloat(style.getPropertyValue(`--motion-travel-${direction}`)) ||
+      milliseconds(style.getPropertyValue(`--motion-travel-${direction}`)) ??
       (direction === 'in' ? 210 : 180),
     easing: style.getPropertyValue('--motion-travel-ease').trim() || 'ease-in-out',
   }
@@ -52,6 +59,9 @@ function timing(direction: 'in' | 'out'): { duration: number; easing: string } {
  */
 export function useCardMorph() {
   const phase = ref<Phase>('none')
+  // The phase stays at growing while the note is open, as the card stays hidden; this says whether
+  // the box is still on its way.
+  const travelling = ref(false)
   let running: Animation[] = []
 
   function stop(): void {
@@ -91,6 +101,7 @@ export function useCardMorph() {
     stop()
     hiddenCard.value = null
     phase.value = !reducedMotion() && cardRect(id) ? 'waiting' : 'none'
+    travelling.value = phase.value === 'waiting'
   }
 
   /**
@@ -102,6 +113,7 @@ export function useCardMorph() {
     const from = box && cardRect(id)
     if (!box || !from) {
       phase.value = 'none'
+      travelling.value = false
       return
     }
     phase.value = 'growing'
@@ -114,7 +126,17 @@ export function useCardMorph() {
       { opacity: 1, offset: 0.6 },
       { opacity: 1 },
     ]
-    animate(box, between(from, box.getBoundingClientRect()), 'none', fade, 'none', 'in')
+    animate(
+      box,
+      between(from, box.getBoundingClientRect()),
+      'none',
+      fade,
+      'none',
+      'in',
+    ).finished.then(
+      () => (travelling.value = false),
+      () => {},
+    )
   }
 
   /**
@@ -126,10 +148,12 @@ export function useCardMorph() {
     const to = !reducedMotion() && box ? cardRect(id) : null
     if (!box || !to) {
       phase.value = 'none'
+      travelling.value = false
       hiddenCard.value = null
       return false
     }
     phase.value = 'shrinking'
+    travelling.value = true
     hiddenCard.value = id
     // Gone before the box is halfway, while the squeeze is not yet plain on the text.
     const fade = [{ opacity: 1 }, { opacity: 0, offset: 0.18 }, { opacity: 0 }]
@@ -156,5 +180,5 @@ export function useCardMorph() {
     hiddenCard.value = null
   })
 
-  return { phase, prepare, grow, shrink }
+  return { phase, travelling, prepare, grow, shrink }
 }

@@ -305,6 +305,7 @@
     "archived": "Jegyzet archiválva",
     "unarchived": "Jegyzet archiválása visszavonva",
     "trashed": "Jegyzet a kukába helyezve",
+    "discarded": "Üres jegyzet elvetve",
     "restored": "Jegyzet visszaállítva",
     "copied": "Másolat létrehozva",
     "edited": "Szerkesztve: {time}",
@@ -392,12 +393,14 @@
     "deleted": "Címke törölve",
     "delete": "Címke törlése: {name}",
     "rename": "Címke átnevezése: {name}",
-    "remove": "Címke eltávolítása: {name}"
+    "remove": "Címke eltávolítása: {name}",
+    "removed": "Címke eltávolítva a jegyzetről"
   },
   "pwa": {
     "updateReady": "Frissítés érhető el",
     "reload": "Újratöltés",
-    "installHint": "Add hozzá az alkalmazást a kezdőképernyőhöz: koppints a Megosztás gombra, majd a „Főképernyőhöz adás” lehetőségre. Különben a Safari egy hét használaton kívüli idő után törölheti a jegyzeteidet erről az eszközről.",
+    "installHint": "Add hozzá az alkalmazást a kezdőképernyőhöz: nyisd meg a Safari Megosztás menüjét (újabb iPhone-okon a ⋯ alatt van), majd válaszd a „Főképernyőhöz adás” lehetőséget (a „Továbbiak megjelenítése” alatt, ha nem látod). Különben a Safari egy hét használaton kívüli idő után törölheti a jegyzeteidet erről az eszközről.",
+    "installFirst": "Először add hozzá az alkalmazást a kezdőképernyőhöz, így csak egyszer kell bejelentkezned: nyisd meg a Safari Megosztás menüjét (újabb iPhone-okon a ⋯ alatt van), majd válaszd a „Főképernyőhöz adás” lehetőséget (a „Továbbiak megjelenítése” alatt, ha nem látod).",
     "dismiss": "Értem"
   },
   "selection": {
@@ -432,8 +435,16 @@
     "device": {
       "title": "Ez az eszköz",
       "intro": "Ezek a beállítások csak erre a böngészőre vonatkoznak.",
+      "textSize": "Szövegméret",
+      "textSizeHint": "iPhone-on és iPaden a szöveg a rendszerben beállított szövegmérethez is igazodik.",
       "onDemandHint": "A képek a szerveren maradnak, amíg rájuk nem koppintasz. Adatforgalmat és tárhelyet takarít meg az eszközön.",
-      "usage": "Ezen az eszközön foglalt hely: {size} – maga az alkalmazás és a rá letöltött jegyzetek és képek"
+      "usage": "Ezen az eszközön foglalt hely: {size} – maga az alkalmazás és a rá letöltött jegyzetek és képek",
+      "textSizes": {
+        "s": "Kicsi",
+        "m": "Alapértelmezett",
+        "l": "Nagy",
+        "xl": "Nagyon nagy"
+      }
     },
     "password": {
       "title": "Jelszó",

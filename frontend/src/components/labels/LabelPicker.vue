@@ -6,7 +6,10 @@ import { byName, createLabel, MAX_LABEL_LENGTH, setNoteLabel, setNotesLabel } fr
 import { db } from '@/db/schema'
 import { fold } from '@/db/search'
 import { useLiveQuery } from '@/composables/useLiveQuery'
+import { useSheet } from '@/composables/useSheet'
 import { floatingPanel } from '@/components/ui/menu'
+import SheetBackdrop from '@/components/ui/SheetBackdrop.vue'
+import SheetHandle from '@/components/ui/SheetHandle.vue'
 import UiCheckbox from '@/components/ui/UiCheckbox.vue'
 
 /**
@@ -22,6 +25,7 @@ const props = defineProps<{
   ensureNote?: () => Promise<string | null>
 }>()
 const open = defineModel<boolean>('open', { required: true })
+const sheet = useSheet(open)
 
 const filter = ref('')
 const labels = useLiveQuery(async () => (await db.labels.toArray()).sort(byName), [])
@@ -75,8 +79,9 @@ async function create(): Promise<void> {
   <PopoverRoot v-model:open="open">
     <PopoverAnchor as-child><slot /></PopoverAnchor>
     <PopoverPortal>
+      <SheetBackdrop v-if="sheet" :open="open" @close="open = false" />
       <PopoverContent
-        :class="[floatingPanel, 'flex w-[260px] flex-col']"
+        :class="sheet ? 'ui-sheet' : [floatingPanel, 'flex w-[260px] flex-col']"
         side="bottom"
         align="start"
         :side-offset="4"
@@ -84,10 +89,13 @@ async function create(): Promise<void> {
         @click.stop
         @focus-outside="(event: Event) => event.preventDefault()"
       >
-        <p class="px-3 pt-3 text-label font-medium">{{ $t('labels.pickerTitle') }}</p>
+        <SheetHandle v-if="sheet" @close="open = false" />
+        <p class="px-3 pt-3 text-label font-medium" :class="sheet && 'pt-0'">
+          {{ $t('labels.pickerTitle') }}
+        </p>
         <input
           v-model="filter"
-          class="mx-3 my-2 h-9 border-b border-line bg-transparent text-sm outline-none placeholder:text-faint focus:border-ink"
+          class="mx-3 my-2 h-9 border-b border-line bg-transparent text-sm outline-none placeholder:text-faint focus:border-ink pointer-coarse:h-11"
           :placeholder="$t('labels.filter')"
           :aria-label="$t('labels.filter')"
           :maxlength="MAX_LABEL_LENGTH"
@@ -96,7 +104,7 @@ async function create(): Promise<void> {
         <ul class="max-h-[260px] overflow-y-auto pb-1">
           <li v-for="label in visible" :key="label.id">
             <label
-              class="flex h-10 cursor-pointer items-center gap-3 px-3 hover:bg-[color-mix(in_srgb,var(--ink)_5%,var(--bg))]"
+              class="ui-press flex h-10 cursor-pointer items-center gap-3 px-3 hover:bg-[color-mix(in_srgb,var(--ink)_5%,var(--bg))] pointer-coarse:h-11"
             >
               <UiCheckbox
                 :model-value="state(label.id)"
@@ -109,7 +117,7 @@ async function create(): Promise<void> {
         <button
           v-if="canCreate"
           type="button"
-          class="flex h-10 cursor-pointer items-center gap-3 border-t border-line px-3 text-start hover:bg-[color-mix(in_srgb,var(--ink)_5%,var(--bg))]"
+          class="ui-press flex h-10 cursor-pointer items-center gap-3 border-t border-line px-3 text-start hover:bg-[color-mix(in_srgb,var(--ink)_5%,var(--bg))] pointer-coarse:h-11"
           data-testid="create-label"
           @click="create"
         >

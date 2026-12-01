@@ -305,6 +305,7 @@
     "archived": "Đã lưu trữ ghi chú",
     "unarchived": "Đã hủy lưu trữ ghi chú",
     "trashed": "Đã chuyển ghi chú vào thùng rác",
+    "discarded": "Đã bỏ ghi chú trống",
     "restored": "Đã khôi phục ghi chú",
     "copied": "Đã tạo bản sao",
     "edited": "Đã chỉnh sửa {time}",
@@ -392,12 +393,14 @@
     "deleted": "Đã xóa nhãn",
     "delete": "Xóa nhãn {name}",
     "rename": "Đổi tên nhãn {name}",
-    "remove": "Gỡ nhãn {name}"
+    "remove": "Gỡ nhãn {name}",
+    "removed": "Đã gỡ nhãn khỏi ghi chú"
   },
   "pwa": {
     "updateReady": "Đã có bản cập nhật",
     "reload": "Tải lại",
-    "installHint": "Thêm ứng dụng này vào màn hình chính: nhấn Chia sẻ, rồi chọn “Thêm vào MH chính”. Nếu không, Safari có thể xóa ghi chú của bạn khỏi thiết bị này sau một tuần không sử dụng.",
+    "installHint": "Thêm ứng dụng này vào màn hình chính: mở menu Chia sẻ của Safari (trên iPhone mới hơn, menu này nằm trong ⋯), rồi chọn “Thêm vào MH chính” (trong “Xem thêm” nếu không thấy). Nếu không, Safari có thể xóa ghi chú của bạn khỏi thiết bị này sau một tuần không sử dụng.",
+    "installFirst": "Hãy thêm ứng dụng này vào màn hình chính trước để chỉ cần đăng nhập một lần: mở menu Chia sẻ của Safari (trên iPhone mới hơn, menu này nằm trong ⋯), rồi chọn “Thêm vào MH chính” (trong “Xem thêm” nếu không thấy).",
     "dismiss": "Đã hiểu"
   },
   "selection": {
@@ -432,8 +435,16 @@
     "device": {
       "title": "Thiết bị này",
       "intro": "Các cài đặt này chỉ áp dụng cho trình duyệt này.",
+      "textSize": "Cỡ chữ",
+      "textSizeHint": "Trên iPhone hoặc iPad, chữ cũng theo cỡ chữ đặt trong hệ thống.",
       "onDemandHint": "Hình ảnh nằm trên máy chủ cho đến khi bạn nhấn vào. Giúp tiết kiệm dữ liệu và dung lượng trên thiết bị.",
-      "usage": "{size} trên thiết bị này: gồm bản thân ứng dụng cùng các ghi chú và hình ảnh đã tải xuống"
+      "usage": "{size} trên thiết bị này: gồm bản thân ứng dụng cùng các ghi chú và hình ảnh đã tải xuống",
+      "textSizes": {
+        "s": "Nhỏ",
+        "m": "Mặc định",
+        "l": "Lớn",
+        "xl": "Rất lớn"
+      }
     },
     "password": {
       "title": "Mật khẩu",

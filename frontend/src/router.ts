@@ -1,4 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router'
+import { installLayers, layersSettled } from '@/history'
 import type { NotesView } from '@/notes'
 import { useInstanceStore } from '@/stores/instance'
 import { useSessionStore } from '@/stores/session'
@@ -110,6 +111,8 @@ export const router = createRouter({
   ],
 })
 
+installLayers(router)
+
 router.beforeEach(async (to) => {
   const instance = useInstanceStore()
   const session = useSessionStore()
@@ -133,4 +136,15 @@ router.beforeEach(async (to) => {
 /** Where to go after signing in: the page that sent the user to the login screen, if it is ours. */
 export function afterSignIn(next: unknown): string {
   return typeof next === 'string' && next.startsWith('/') && !next.startsWith('//') ? next : '/'
+}
+
+/**
+ * Back to the page the user came from inside the app, so the page being left does not stay in the
+ * history to come back to; a page opened directly goes to `fallback` instead.
+ */
+export async function goBack(fallback: string): Promise<void> {
+  // A layer closing on the way out (a sheet, a confirmation) first takes its own entry back.
+  await layersSettled()
+  if (window.history.state?.back) router.back()
+  else await router.replace(fallback)
 }

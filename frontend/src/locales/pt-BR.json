@@ -305,6 +305,7 @@
     "archived": "Nota arquivada",
     "unarchived": "Nota desarquivada",
     "trashed": "Nota movida para a lixeira",
+    "discarded": "Nota vazia descartada",
     "restored": "Nota restaurada",
     "copied": "Cópia criada",
     "edited": "Editada: {time}",
@@ -392,12 +393,14 @@
     "deleted": "Marcador excluído",
     "delete": "Excluir o marcador {name}",
     "rename": "Renomear o marcador {name}",
-    "remove": "Remover o marcador {name}"
+    "remove": "Remover o marcador {name}",
+    "removed": "Marcador removido da nota"
   },
   "pwa": {
     "updateReady": "Atualização disponível",
     "reload": "Recarregar",
-    "installHint": "Adicione este app à sua tela de início: toque em Compartilhar e depois em “Adicionar à Tela de Início”. Caso contrário, o Safari pode remover suas notas deste dispositivo depois de uma semana sem uso.",
+    "installHint": "Adicione este app à sua tela de início: abra o menu Compartilhar do Safari (nos iPhones mais recentes ele fica em ⋯) e escolha “Adicionar à Tela de Início” (em “Ver Mais”, se não aparecer). Caso contrário, o Safari pode remover suas notas deste dispositivo depois de uma semana sem uso.",
+    "installFirst": "Adicione primeiro o app à sua tela de início, para entrar só uma vez: abra o menu Compartilhar do Safari (nos iPhones mais recentes ele fica em ⋯) e escolha “Adicionar à Tela de Início” (em “Ver Mais”, se não aparecer).",
     "dismiss": "Entendi"
   },
   "selection": {
@@ -432,8 +435,16 @@
     "device": {
       "title": "Este dispositivo",
       "intro": "Estas configurações valem apenas para este navegador.",
+      "textSize": "Tamanho do texto",
+      "textSizeHint": "No iPhone ou iPad, o texto também segue o tamanho de texto do sistema.",
       "onDemandHint": "As imagens ficam no servidor até você tocar nelas. Economiza dados e espaço no dispositivo.",
-      "usage": "{size} neste dispositivo: o próprio app e as notas e imagens baixadas nele"
+      "usage": "{size} neste dispositivo: o próprio app e as notas e imagens baixadas nele",
+      "textSizes": {
+        "s": "Pequeno",
+        "m": "Padrão",
+        "l": "Grande",
+        "xl": "Muito grande"
+      }
     },
     "password": {
       "title": "Senha",

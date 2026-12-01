@@ -305,6 +305,7 @@
     "archived": "Zapisek je arhiviran",
     "unarchived": "Zapisek je odstranjen iz arhiva",
     "trashed": "Zapisek je premaknjen v koš",
+    "discarded": "Prazen zapisek je zavržen",
     "restored": "Zapisek je obnovljen",
     "copied": "Kopija je ustvarjena",
     "edited": "Urejeno {time}",
@@ -392,12 +393,14 @@
     "deleted": "Oznaka je izbrisana",
     "delete": "Izbriši oznako {name}",
     "rename": "Preimenuj oznako {name}",
-    "remove": "Odstrani oznako {name}"
+    "remove": "Odstrani oznako {name}",
+    "removed": "Oznaka je odstranjena z zapiska"
   },
   "pwa": {
     "updateReady": "Na voljo je posodobitev",
     "reload": "Znova naloži",
-    "installHint": "Dodajte to aplikacijo na začetni zaslon: tapnite Deli in nato „Dodaj na začetni zaslon“. Sicer lahko Safari po tednu dni neuporabe odstrani vaše zapiske iz te naprave.",
+    "installHint": "Dodajte to aplikacijo na začetni zaslon: v Safariju odprite meni Deli (na novejših iPhonih je pod ⋯) in izberite „Dodaj na začetni zaslon“ (pod „Prikaži več“, če ga ni na seznamu). Sicer lahko Safari po tednu dni neuporabe odstrani vaše zapiske iz te naprave.",
+    "installFirst": "Najprej dodajte aplikacijo na začetni zaslon, da se boste prijavili samo enkrat: v Safariju odprite meni Deli (na novejših iPhonih je pod ⋯) in izberite „Dodaj na začetni zaslon“ (pod „Prikaži več“, če ga ni na seznamu).",
     "dismiss": "Razumem"
   },
   "selection": {
@@ -432,8 +435,16 @@
     "device": {
       "title": "Ta naprava",
       "intro": "Te nastavitve veljajo samo za ta brskalnik.",
+      "textSize": "Velikost besedila",
+      "textSizeHint": "Na iPhonu ali iPadu besedilo sledi tudi velikosti besedila, nastavljeni v sistemu.",
       "onDemandHint": "Slike ostanejo na strežniku, dokler jih ne tapnete. Tako v napravi prihranite prenos podatkov in prostor.",
-      "usage": "{size} v tej napravi: aplikacija sama ter zapiski in slike, preneseni vanjo"
+      "usage": "{size} v tej napravi: aplikacija sama ter zapiski in slike, preneseni vanjo",
+      "textSizes": {
+        "s": "Majhna",
+        "m": "Privzeta",
+        "l": "Velika",
+        "xl": "Zelo velika"
+      }
     },
     "password": {
       "title": "Geslo",

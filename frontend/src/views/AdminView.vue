@@ -14,6 +14,8 @@ import { api, call, type AdminUser, type CreatedLink, type PendingInvite } from 
 import type { components } from '@/api/schema'
 import { useSubmit } from '@/composables/useSubmit'
 import { formatBytes } from '@/format'
+import { useEdgeBack } from '@/composables/useEdgeBack'
+import { goBack } from '@/router'
 import { useConfirmStore } from '@/stores/confirm'
 import { useInstanceStore } from '@/stores/instance'
 import { useSessionStore } from '@/stores/session'
@@ -358,15 +360,29 @@ function formatDate(ms: number): string {
   return i18n.d(new Date(ms), 'dateTime')
 }
 
+useEdgeBack(
+  () => true,
+  () => void goBack('/'),
+)
+
 onMounted(refresh)
 </script>
 
 <template>
-  <main class="mx-auto flex w-full max-w-[600px] flex-col gap-10 px-4 py-6 sm:py-10">
+  <main
+    class="mx-auto flex w-full max-w-[600px] flex-col gap-10 px-4 pt-[calc(24px+env(safe-area-inset-top))] pb-6 sm:pt-[calc(40px+env(safe-area-inset-top))] sm:pb-10"
+  >
     <header class="flex items-center gap-3">
-      <RouterLink to="/" class="ui-icon-button" :aria-label="$t('common.back')">
+      <button
+        type="button"
+        class="ui-icon-button"
+        :aria-label="$t('common.back')"
+        :title="$t('common.back')"
+        data-testid="page-back"
+        @click="goBack('/')"
+      >
         <ArrowLeft />
-      </RouterLink>
+      </button>
       <h1 class="text-xl leading-tight">{{ $t('admin.title') }}</h1>
     </header>
 

@@ -226,6 +226,9 @@ onMounted(() => {
 })
 
 defineExpose({
+  focusAdd(): void {
+    addField.value?.focus()
+  },
   /** Writes everything pending now; the form calls it before it closes. */
   async flush(): Promise<void> {
     flushTimer()
@@ -262,18 +265,19 @@ defineExpose({
     </VueDraggable>
     <label
       v-if="!readonly"
-      class="flex h-8 cursor-text items-center gap-1 border-y border-transparent focus-within:border-[color-mix(in_srgb,var(--ink)_14%,transparent)]"
+      class="flex min-h-8 cursor-text items-center gap-1 border-y border-transparent focus-within:border-[color-mix(in_srgb,var(--ink)_14%,transparent)] pointer-coarse:min-h-11"
     >
       <span class="w-5 shrink-0" />
-      <span class="grid h-8 shrink-0 place-items-center px-0.5 text-muted">
+      <span class="grid h-8 shrink-0 place-items-center px-0.5 text-muted pointer-coarse:h-11">
         <Plus :size="18" />
       </span>
       <input
         ref="addField"
         v-model="adding"
-        class="min-w-0 flex-1 bg-transparent py-1.5 outline-none placeholder:text-muted pointer-coarse:text-base pointer-coarse:leading-5"
+        class="min-w-0 flex-1 bg-transparent py-1.5 outline-none placeholder:text-muted pointer-coarse:self-stretch pointer-coarse:text-base pointer-coarse:leading-[calc(var(--type)*1.25)]"
         :placeholder="$t('checklist.add')"
         :aria-label="$t('checklist.add')"
+        enterkeyhint="enter"
         data-testid="add-item"
         @input="onAddInput"
         @keydown.enter="onAddEnter"
@@ -283,7 +287,7 @@ defineExpose({
     <template v-if="checked.length > 0">
       <button
         type="button"
-        class="ui-disclosure ms-2 mt-2 block h-8 border-t border-[color-mix(in_srgb,var(--ink)_10%,transparent)] pt-1 text-start leading-[27px]"
+        class="ui-disclosure ui-hit ms-2 mt-2 block min-h-8 border-t border-[color-mix(in_srgb,var(--ink)_10%,transparent)] pt-1 text-start leading-[calc(var(--type)*1.6875)]"
         :aria-expanded="showChecked"
         data-testid="checked-toggle"
         @click="toggleChecked"

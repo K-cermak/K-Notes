@@ -10,7 +10,15 @@ const HINT_DISMISSED_KEY = 'installHintDismissed'
 export function registerServiceWorker(onUpdate: (reload: () => Promise<void>) => void): void {
   if (!('serviceWorker' in navigator) || import.meta.env.DEV) return
   const update = registerSW({
-    onNeedRefresh: () => onUpdate(() => update(true)),
+    onNeedRefresh: () =>
+      onUpdate(() => {
+        // The plugin reloads only a page that a worker already controlled when it loaded; a page
+        // the very first worker took over (clientsClaim) would stay on the old version.
+        navigator.serviceWorker.addEventListener('controllerchange', () => location.reload(), {
+          once: true,
+        })
+        return update(true)
+      }),
     onRegisteredSW: (_url, registration) => {
       if (!registration) return
       // An installed app can stay open for days; it looks for a new version now and then.
@@ -21,6 +29,11 @@ export function registerServiceWorker(onUpdate: (reload: () => Promise<void>) =>
       })
     },
   })
+}
+
+/** The app opened from the iOS Home Screen, which has no system back gesture. */
+export function iosHomeScreenApp(): boolean {
+  return 'standalone' in navigator && navigator.standalone === true
 }
 
 function isIosSafari(): boolean {
@@ -54,7 +67,10 @@ export function dismissInstallHint(): void {
   }
 }
 
-/** Keeps --viewport-top and --viewport-height on the part of the page the on-screen keyboard leaves free. */
+/**
+ * Keeps --viewport-top and --viewport-height on the part of the page the on-screen keyboard leaves
+ * free, and --viewport-bottom on the part below it, which iOS leaves in the layout under the keyboard.
+ */
 export function trackVisualViewport(): void {
   const viewport = window.visualViewport
   if (!viewport) return
@@ -62,6 +78,8 @@ export function trackVisualViewport(): void {
   const update = () => {
     root.style.setProperty('--viewport-top', `${viewport.offsetTop}px`)
     root.style.setProperty('--viewport-height', `${viewport.height}px`)
+    const below = window.innerHeight - viewport.offsetTop - viewport.height
+    root.style.setProperty('--viewport-bottom', `${Math.max(0, below)}px`)
   }
   viewport.addEventListener('resize', update)
   viewport.addEventListener('scroll', update)

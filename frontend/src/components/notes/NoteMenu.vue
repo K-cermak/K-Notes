@@ -6,8 +6,12 @@ import {
   DropdownMenuRoot,
   DropdownMenuTrigger,
 } from 'reka-ui'
+import { ref } from 'vue'
 import { Copy, EllipsisVertical, ListChecks, Tag, Trash2, Type, Undo2 } from '@lucide/vue'
+import { useSheet } from '@/composables/useSheet'
 import { iconButton, menuItem, menuPanel } from '@/components/ui/menu'
+import SheetBackdrop from '@/components/ui/SheetBackdrop.vue'
+import SheetHandle from '@/components/ui/SheetHandle.vue'
 
 defineProps<{ trashed: boolean; checklist?: boolean }>()
 
@@ -19,6 +23,9 @@ const emit = defineEmits<{
   labels: []
   convert: [to: 'text' | 'checklist']
 }>()
+
+const open = ref(false)
+const sheet = useSheet(open)
 
 // The label picker opens in the menu's place and focuses its filter field; the menu must not hand
 // the focus back to its button as it closes, or typing would go nowhere.
@@ -34,18 +41,20 @@ function onCloseAutoFocus(event: Event): void {
 </script>
 
 <template>
-  <DropdownMenuRoot :modal="false">
+  <DropdownMenuRoot v-model:open="open" :modal="false">
     <DropdownMenuTrigger :class="iconButton" :aria-label="$t('note.more')" :title="$t('note.more')">
       <EllipsisVertical :size="18" />
     </DropdownMenuTrigger>
     <DropdownMenuPortal>
+      <SheetBackdrop v-if="sheet" :open="open" @close="open = false" />
       <DropdownMenuContent
-        :class="menuPanel"
+        :class="sheet ? 'ui-sheet ui-menu' : menuPanel"
         side="top"
         align="start"
         :side-offset="4"
         @close-auto-focus="onCloseAutoFocus"
       >
+        <SheetHandle v-if="sheet" @close="open = false" />
         <template v-if="trashed">
           <DropdownMenuItem :class="menuItem" @select="emit('restore')">
             <Undo2 :size="16" /> {{ $t('note.restore') }}

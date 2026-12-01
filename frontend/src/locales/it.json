@@ -305,6 +305,7 @@
     "archived": "Nota archiviata",
     "unarchived": "Nota rimossa dall’archivio",
     "trashed": "Nota spostata nel cestino",
+    "discarded": "Nota vuota eliminata",
     "restored": "Nota ripristinata",
     "copied": "Copia creata",
     "edited": "Modificata: {time}",
@@ -392,12 +393,14 @@
     "deleted": "Etichetta eliminata",
     "delete": "Elimina etichetta {name}",
     "rename": "Rinomina etichetta {name}",
-    "remove": "Rimuovi etichetta {name}"
+    "remove": "Rimuovi etichetta {name}",
+    "removed": "Etichetta rimossa dalla nota"
   },
   "pwa": {
     "updateReady": "Aggiornamento disponibile",
     "reload": "Ricarica",
-    "installHint": "Aggiungi questa app alla schermata Home: tocca Condividi, poi “Aggiungi alla schermata Home”. Altrimenti Safari potrebbe rimuovere le tue note da questo dispositivo dopo una settimana di inutilizzo.",
+    "installHint": "Aggiungi questa app alla schermata Home: apri il menu Condividi di Safari (sugli iPhone più recenti si trova sotto ⋯), poi scegli “Aggiungi alla schermata Home” (sotto “Mostra altro” se non compare). Altrimenti Safari potrebbe rimuovere le tue note da questo dispositivo dopo una settimana di inutilizzo.",
+    "installFirst": "Aggiungi prima l’app alla schermata Home, così accedi una volta sola: apri il menu Condividi di Safari (sugli iPhone più recenti si trova sotto ⋯), poi scegli “Aggiungi alla schermata Home” (sotto “Mostra altro” se non compare).",
     "dismiss": "Ho capito"
   },
   "selection": {
@@ -432,8 +435,16 @@
     "device": {
       "title": "Questo dispositivo",
       "intro": "Queste impostazioni valgono solo per questo browser.",
+      "textSize": "Dimensioni del testo",
+      "textSizeHint": "Su iPhone o iPad il testo segue anche le dimensioni del testo impostate nel sistema.",
       "onDemandHint": "Le immagini restano sul server finché non le tocchi. Risparmia dati e spazio sul dispositivo.",
-      "usage": "{size} su questo dispositivo: l’app stessa più le note e le immagini scaricate"
+      "usage": "{size} su questo dispositivo: l’app stessa più le note e le immagini scaricate",
+      "textSizes": {
+        "s": "Piccole",
+        "m": "Predefinite",
+        "l": "Grandi",
+        "xl": "Molto grandi"
+      }
     },
     "password": {
       "title": "Password",
