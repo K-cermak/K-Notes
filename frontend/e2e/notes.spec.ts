@@ -152,9 +152,24 @@ test('a note grows out of its card and shrinks back into it', async ({ browser }
   // The masonry cell is what hides, so the card keeps its place in the grid.
   const cell = card(page, 'Morph').locator('..')
   const editor = page.getByTestId('editor')
+  // The built CSS writes the timing tokens in seconds, which once made the growth last 0.3 ms.
+  await page.evaluate(() => {
+    const durations: unknown[] = []
+    Object.assign(window, { durations })
+    const original = Object.getOwnPropertyDescriptor(Element.prototype, 'animate')!
+      .value as Element['animate']
+    Element.prototype.animate = function (this: Element, keyframes, options) {
+      durations.push(typeof options === 'object' ? options.duration : options)
+      return original.call(this, keyframes, options)
+    }
+  })
 
   await openNote(page, 'Morph')
   await expect(editor).toHaveAttribute('data-morph', /waiting|growing/)
+  // The way to a dialog in the middle is long; the phone's quicker timing read as a blink here.
+  await expect
+    .poll(() => page.evaluate(() => (window as unknown as { durations: unknown[] }).durations))
+    .toContain(300)
   await expect(cell).toHaveCSS('opacity', '0')
   await page.keyboard.press('Escape')
   await expect(editor).toHaveCount(0)
