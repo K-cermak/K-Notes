@@ -8,6 +8,7 @@ import { useBackDismiss } from '@/composables/useBackDismiss'
 import { useMarqueeSelection } from '@/composables/useMarqueeSelection'
 import { useMediaQuery } from '@/composables/useMediaQuery'
 import { fromStartEdge, inlineEnd, reducedMotion, useSwipe } from '@/composables/useSwipe'
+import { holdKeyboard } from '@/keyboard'
 import { dismissInstallHint, wantsInstallHint } from '@/pwa'
 import { useSessionStore } from '@/stores/session'
 import NotesView from '@/views/NotesView.vue'
@@ -137,6 +138,7 @@ function newNote(type: LocalNote['type'] = 'text'): void {
     composer.value?.start(type)
     return
   }
+  holdKeyboard()
   void router.push({
     path: '/note/new',
     query: {

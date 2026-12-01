@@ -194,9 +194,12 @@ test.describe('on a phone', () => {
     const { page } = await signedIn(browser, await newUser(browser))
     await page.getByTestId('fab').click()
     await expect(page.getByTestId('editor-body')).toBeFocused()
+    // The field that held the keyboard up while the editor mounted is gone once it took over.
+    await expect(page.locator('[data-keyboard-proxy]')).toHaveCount(0)
     await page.keyboard.type('Written on the phone')
     await page.getByTestId('editor-back').click()
     await expect(page.getByTestId('editor')).toHaveCount(0)
+    await expect(page.getByTestId('fab')).toBeFocused()
     await expect(
       page.getByTestId('note-card').filter({ hasText: 'Written on the phone' }),
     ).toBeVisible()

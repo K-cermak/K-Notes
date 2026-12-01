@@ -7,6 +7,7 @@ import { useCardMorph } from '@/composables/useCardMorph'
 import { useEdgeBack } from '@/composables/useEdgeBack'
 import { useMediaQuery } from '@/composables/useMediaQuery'
 import { noteBackground, noteSurface, type NoteColor } from '@/notes'
+import { restoreHeldFocus } from '@/keyboard'
 import { goBack } from '@/router'
 import { setBarColor } from '@/theme'
 
@@ -90,6 +91,10 @@ function openAutoFocus(event: Event): void {
   if (autofocus.value) event.preventDefault()
 }
 
+function closeAutoFocus(event: Event): void {
+  if (restoreHeldFocus()) event.preventDefault()
+}
+
 watch(
   () => (props.open && phone.value ? form.value?.color : undefined),
   (color) => setBarColor(color && color !== 'default' ? `var(--note-${color})` : null),
@@ -140,6 +145,7 @@ async function close(): Promise<void> {
         data-testid="editor"
         :data-morph="morph.phase.value"
         @open-auto-focus="openAutoFocus"
+        @close-auto-focus="closeAutoFocus"
         @interact-outside="keepOpenForSheet"
       >
         <DialogTitle class="sr-only">{{ $t('note.editor') }}</DialogTitle>

@@ -12,6 +12,7 @@ import { createNote, isNoteEmpty, purgeNote, updateNote } from '@/db/notes'
 import { emptyDoc } from '@/db/richtext'
 import { db, type LocalNote, type RichDoc } from '@/db/schema'
 import { noteExtensions } from '@/editor/extensions'
+import { KEYBOARD_PROXY } from '@/keyboard'
 import { noteSurface, type NoteColor } from '@/notes'
 import { useDebouncedSave } from '@/composables/useDebouncedSave'
 import { useLiveQuery } from '@/composables/useLiveQuery'
@@ -133,7 +134,11 @@ function focusBodyEnd(force = false): void {
     return
   }
   const active = document.activeElement
-  if (!force && active?.matches('input, textarea, [contenteditable="true"]')) return
+  if (
+    !force &&
+    active?.matches(`input:not([${KEYBOARD_PROXY}]), textarea, [contenteditable="true"]`)
+  )
+    return
   current.commands.setTextSelection(current.state.doc.content.size)
   current.view.focus()
 }
