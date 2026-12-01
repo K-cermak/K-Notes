@@ -70,6 +70,9 @@ export default defineConfig({
         // The API is never cached: notes live in IndexedDB, and responses are per user.
         navigateFallbackDenylist: [/^\/api\//, /^\/captcha\.html/],
         cleanupOutdatedCaches: true,
+        // The first visit, such as the first launch from the iOS Home Screen, is protected offline
+        // at once rather than from the next start. An update still waits for "Reload".
+        clientsClaim: true,
       },
     }),
   ],

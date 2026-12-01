@@ -81,6 +81,20 @@ test('on a connection that never answers the app still opens with its notes', as
   await expect(card(page, 'Weak signal')).toBeVisible({ timeout: 3000 })
 })
 
+test('the first visit is controlled by the service worker without a reload', async ({
+  browser,
+}) => {
+  const { page } = await signedIn(browser, await newUser(browser))
+  await page.evaluate(() => {
+    ;(window as unknown as { untouched: boolean }).untouched = true
+  })
+  await page.evaluate(() => navigator.serviceWorker.ready)
+  await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true)
+  expect(await page.evaluate(() => (window as unknown as { untouched?: boolean }).untouched)).toBe(
+    true,
+  )
+})
+
 test('the browser considers the app installable', async ({ browser }) => {
   const { page, context } = await signedIn(browser, await newUser(browser))
   await controlled(page)
