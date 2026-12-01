@@ -91,8 +91,68 @@ async function swipe(
   await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
 }
 
+/** A touch that moves straight down by `dy` in even steps, `stepMs` apart. */
+async function drag(
+  page: Page,
+  from: { x: number; y: number },
+  dy: number,
+  steps: number,
+  stepMs: number,
+  during?: () => Promise<void>,
+) {
+  const cdp = await page.context().newCDPSession(page)
+  const at = (t: number) => [{ x: from.x, y: from.y + dy * t }]
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: at(0) })
+  for (let step = 1; step <= steps; step++) {
+    await page.waitForTimeout(stepMs)
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: at(step / steps) })
+    if (step === Math.ceil(steps / 2)) await during?.()
+  }
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
+}
+
 test.describe('on a phone', () => {
   test.use(phone)
+
+  test('a sheet drags down from anywhere on it, and a short slow drag lets it settle back', async ({
+    browser,
+  }) => {
+    const { page } = await signedIn(browser, await newUser(browser))
+    await addOnPhone(page, 'Sheets', 'Text')
+    await card(page, 'Sheets').click()
+    const form = page.getByTestId('note-form')
+    const menu = page.getByRole('menu')
+    // Measured once the sheet has risen all the way.
+    const risen = async (locator: Locator) => {
+      await expect
+        .poll(async () => Math.round((await box(locator)).y + (await box(locator)).height))
+        .toBe(844)
+      return box(locator)
+    }
+
+    // Short and slow, it settles back, and the item the finger left on is not chosen.
+    await form.getByRole('button', { name: 'More' }).click()
+    const sheet = await risen(menu)
+    const item = await box(menu.getByRole('menuitem', { name: 'Delete' }))
+    await drag(page, { x: 195, y: item.y + item.height / 2 }, 40, 8, 60, async () => {
+      expect(await menu.evaluate((el) => el.style.transform)).toContain('translateY')
+    })
+    await expect(menu).toBeVisible()
+    await expect.poll(() => menu.evaluate((el) => el.style.transform)).toBe('')
+    await expect(page.getByTestId('editor')).toBeVisible()
+
+    // A quick flick closes it though it is short of a quarter of the sheet.
+    await drag(page, { x: 195, y: item.y + item.height / 2 }, Math.floor(sheet.height / 4), 2, 0)
+    await expect(menu).toHaveCount(0)
+    await expect(page.getByTestId('editor')).toBeVisible()
+
+    // A long drag from the middle of the content closes it too.
+    await form.getByRole('button', { name: 'Background colour' }).click()
+    const picker = await risen(page.getByTestId('color-picker'))
+    await drag(page, { x: 195, y: picker.y + picker.height / 2 }, 200, 12, 40)
+    await expect(page.getByTestId('color-picker')).toHaveCount(0)
+    await expect(page.getByTestId('editor')).toBeVisible()
+  })
 
   test('a swipe from the edge opens the drawer, and one back closes it', async ({ browser }) => {
     const { page } = await signedIn(browser, await newUser(browser))
@@ -489,10 +549,7 @@ test.describe('on a phone', () => {
     await form.getByRole('button', { name: 'Background colour' }).click()
     await atBottom(picker)
     const handle = await box(picker.getByTestId('sheet-handle'))
-    await page.mouse.move(handle.x + handle.width / 2, handle.y + handle.height / 2)
-    await page.mouse.down()
-    await page.mouse.move(handle.x + handle.width / 2, handle.y + 200, { steps: 8 })
-    await page.mouse.up()
+    await swipe(page, { x: 195, y: handle.y + 12 }, { x: 195, y: handle.y + 212 })
     await expect(picker).toHaveCount(0)
 
     await form.getByRole('button', { name: 'More' }).click()

@@ -1,10 +1,10 @@
 import { onBeforeUnmount, onMounted, toValue, watch, type MaybeRefOrGetter } from 'vue'
 
 // A finger that has moved less than this has not yet shown which way it is going.
-const SLOP_PX = 10
+export const SLOP_PX = 10
 // A quick flick counts even when it is short.
-const FLICK_PX_PER_MS = 0.5
-const FLICK_MIN_PX = 24
+export const FLICK_PX_PER_MS = 0.5
+export const FLICK_MIN_PX = 24
 
 export interface SwipeOptions {
   /** The element listened on; the whole window when left out. */
