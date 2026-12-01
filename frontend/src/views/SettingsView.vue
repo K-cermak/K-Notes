@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { useRoute } from 'vue-router'
 import { ArrowLeft } from '@lucide/vue'
 import { useEdgeBack } from '@/composables/useEdgeBack'
 import { goBack } from '@/router'
@@ -7,6 +9,43 @@ const sections = ['profile', 'security', 'tokens', 'storage', 'device'] as const
 useEdgeBack(
   () => true,
   () => void goBack('/'),
+)
+
+// On a narrow phone the tabs do not all fit: the strip fades out at an edge where more tabs lie
+// beyond it, and the open tab is scrolled into sight.
+const route = useRoute()
+const strip = ref<HTMLElement | null>(null)
+const more = ref({ start: false, end: false })
+function measure(): void {
+  const el = strip.value
+  if (!el) return
+  const overflow = el.scrollWidth - el.clientWidth
+  // Negative in right-to-left layouts.
+  const scrolled = Math.abs(el.scrollLeft)
+  more.value = { start: overflow > 1 && scrolled > 1, end: overflow > 1 && scrolled < overflow - 1 }
+}
+const fadeStyle = computed(() => {
+  const { start, end } = more.value
+  if (!start && !end) return undefined
+  const towards = document.documentElement.dir === 'rtl' ? 'to left' : 'to right'
+  const image = `linear-gradient(${towards}, ${start ? 'transparent' : 'black'}, black 40px, black calc(100% - 40px), ${end ? 'transparent' : 'black'})`
+  return { maskImage: image, webkitMaskImage: image }
+})
+const observer = new ResizeObserver(measure)
+onMounted(() => {
+  if (strip.value) observer.observe(strip.value)
+})
+onBeforeUnmount(() => observer.disconnect())
+watch(
+  () => route.path,
+  async () => {
+    await nextTick()
+    strip.value
+      ?.querySelector('[aria-current="page"]')
+      ?.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+    measure()
+  },
+  { immediate: true },
 )
 </script>
 
@@ -31,8 +70,12 @@ useEdgeBack(
       <!-- The hairline is an inset shadow so the active tab's underline can cover it without
            overflowing: any overflow would let the strip be dragged up and down on touch. -->
       <nav
-        class="-mx-4 flex shrink-0 gap-1 overflow-x-auto overflow-y-hidden overscroll-x-contain px-4 shadow-[inset_0_-1px_0_var(--line)] sm:mx-0 sm:w-44 sm:flex-col sm:px-0 sm:shadow-none"
+        ref="strip"
+        :style="fadeStyle"
+        data-testid="settings-tabs"
+        class="-mx-4 flex shrink-0 scroll-px-4 gap-1 overflow-x-auto overflow-y-hidden overscroll-x-contain px-4 shadow-[inset_0_-1px_0_var(--line)] sm:mx-0 sm:w-44 sm:flex-col sm:px-0 sm:shadow-none"
         :aria-label="$t('settings.title')"
+        @scroll.passive="measure"
       >
         <RouterLink
           v-for="section in sections"

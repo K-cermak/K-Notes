@@ -576,6 +576,25 @@ test.describe('under a status bar that lies over the page', () => {
   })
 })
 
+test.describe('on a narrow phone', () => {
+  test.use({ ...phone, viewport: { width: 320, height: 640 } })
+
+  test('settings tabs that do not fit fade out where more lie, and the open one shows', async ({
+    browser,
+  }) => {
+    const { page } = await signedIn(browser, await newUser(browser))
+    const tabs = page.getByTestId('settings-tabs')
+    const mask = () => tabs.evaluate((el) => getComputedStyle(el).maskImage)
+    await page.goto('/settings/profile')
+    await expect.poll(mask).toContain('linear-gradient')
+    await page.goto('/settings/device')
+    const device = await box(page.getByTestId('settings-device'))
+    expect(device.x).toBeGreaterThanOrEqual(0)
+    expect(device.x + device.width).toBeLessThanOrEqual(321)
+    await expect.poll(mask).toMatch(/^linear-gradient\(to right, rgba\(0, 0, 0, 0\)/)
+  })
+})
+
 test.describe('in the iOS Home Screen app', () => {
   test.use(phone)
 
