@@ -18,7 +18,7 @@ Use the current stable release of each dependency and check its documentation ra
 ## Repository layout
 
 ```
-branding.json        app name, short name, description, theme colour
+branding.json        app name, short name, description, theme and launch screen colours
 Dockerfile
 docker-compose.yml   example deployment
 justfile
