@@ -1,10 +1,11 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 
 import { Archive, Lightbulb, Pencil, Tag, Trash2 } from '@lucide/vue'
 import { byName } from '@/db/labels'
 import { db } from '@/db/schema'
 import { useLiveQuery } from '@/composables/useLiveQuery'
+import { inlineEnd, reducedMotion, useSwipe } from '@/composables/useSwipe'
 import { useSyncStore } from '@/stores/sync'
 import AppLogo from '@/components/AppLogo.vue'
 import StorageUsage from '@/components/StorageUsage.vue'
@@ -15,7 +16,13 @@ import type { NotesView } from '@/notes'
  * Desktop: an icon rail that expands on hover or with the menu button. Phone: an overlay opened
  * with the menu button (SPEC 9, Layout).
  */
-const props = defineProps<{ compact: boolean; current: NotesView; labelId?: string }>()
+const props = defineProps<{
+  compact: boolean
+  current: NotesView
+  labelId?: string
+  /** How far a swipe from the screen's edge has pulled the phone drawer open, from 0 to 1. */
+  pull?: number | null
+}>()
 const open = defineModel<boolean>('open', { required: true })
 const emit = defineEmits<{ editLabels: [] }>()
 
@@ -51,6 +58,48 @@ const label = computed(() => [
 function navigated(): void {
   if (props.compact) open.value = false
 }
+
+// A swipe back towards the edge, on the drawer or beside it, closes it, following the finger.
+const WIDTH_PX = 280
+const nav = ref<HTMLElement | null>(null)
+const scrim = ref<HTMLElement | null>(null)
+const push = ref<number | null>(null)
+useSwipe({
+  start: (_x, _y, target) =>
+    props.compact &&
+    open.value &&
+    target instanceof Node &&
+    (!!nav.value?.contains(target) || !!scrim.value?.contains(target)),
+  direction: () => (inlineEnd() === 1 ? -1 : 1),
+  threshold: () => WIDTH_PX / 3,
+  move: (distance) => {
+    if (!reducedMotion()) push.value = Math.max(0, 1 - distance / WIDTH_PX)
+  },
+  end: (commit) => {
+    push.value = null
+    if (commit) open.value = false
+  },
+})
+// Where the drawer stands while a finger moves it, from 0 (closed) to 1 (open).
+const following = computed(() => (props.compact ? (push.value ?? props.pull ?? null) : null))
+// A scrim that followed the finger must not start its fade-in over once the finger lets go.
+const followed = ref(false)
+watch([following, open], ([value, isOpen]) => {
+  if (value !== null) followed.value = true
+  else if (!isOpen) followed.value = false
+})
+const scrimStyle = computed(() =>
+  following.value === null
+    ? followed.value
+      ? { animation: 'none' }
+      : undefined
+    : { opacity: following.value, animation: 'none' },
+)
+const followStyle = computed(() =>
+  following.value === null
+    ? undefined
+    : { translate: `${(following.value - 1) * 100 * inlineEnd()}% 0`, transition: 'none' },
+)
 </script>
 
 <template>
@@ -59,13 +108,18 @@ function navigated(): void {
     leave-to-class="opacity-0"
   >
     <div
-      v-if="compact && open"
+      v-if="compact && (open || following !== null)"
+      ref="scrim"
       class="fixed inset-0 z-30 animate-fade bg-scrim"
+      :class="following === null && 'transition-opacity duration-200 ease-out'"
+      :style="scrimStyle"
+      data-testid="drawer-scrim"
       @click="open = false"
     />
   </Transition>
   <!-- Tailwind 4 moves elements with the translate property, not transform. -->
   <nav
+    ref="nav"
     :aria-label="$t('nav.label')"
     class="fixed start-0 bottom-0 z-30 flex flex-col overflow-x-hidden overflow-y-auto bg-bg py-2 transition-[width,translate] duration-200 ease-out motion-reduce:transition-none"
     :class="
@@ -80,6 +134,7 @@ function navigated(): void {
             hovered && !open && 'border-e border-line shadow-float',
           ]
     "
+    :style="followStyle"
     data-testid="drawer"
     @pointerenter="!compact && enter()"
     @pointerleave="!compact && leave()"

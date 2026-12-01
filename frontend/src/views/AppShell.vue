@@ -7,6 +7,7 @@ import type { NotesView as View } from '@/notes'
 import { useBackDismiss } from '@/composables/useBackDismiss'
 import { useMarqueeSelection } from '@/composables/useMarqueeSelection'
 import { useMediaQuery } from '@/composables/useMediaQuery'
+import { fromStartEdge, inlineEnd, reducedMotion, useSwipe } from '@/composables/useSwipe'
 import { dismissInstallHint, wantsInstallHint } from '@/pwa'
 import { useSessionStore } from '@/stores/session'
 import NotesView from '@/views/NotesView.vue'
@@ -65,6 +66,37 @@ useBackDismiss(
   () => selection.active,
   () => selection.clear(),
 )
+// On phones a swipe from the edge opens the drawer, which follows the finger (SPEC 9, Layout).
+// The very edge belongs to the browser's or the system's back gesture outside the iOS Home Screen
+// app, so the swipe may start a little inside it. On the list there is nothing to go back to.
+const DRAWER_PX = 280
+const EDGE_PX = 48
+const drawerPull = ref<number | null>(null)
+function layerOpen(): boolean {
+  return (
+    'dragging' in document.documentElement.dataset ||
+    !!document.querySelector('[role="dialog"], [role="alertdialog"], [role="menu"]')
+  )
+}
+useSwipe({
+  start: (x) =>
+    compact.value &&
+    !editing.value &&
+    !overlayOpen.value &&
+    !selection.active &&
+    !layerOpen() &&
+    fromStartEdge(x) <= EDGE_PX,
+  allowed: () => !selection.active && !layerOpen(),
+  direction: inlineEnd,
+  threshold: () => DRAWER_PX / 3,
+  move: (distance) => {
+    if (!reducedMotion()) drawerPull.value = Math.min(1, distance / DRAWER_PX)
+  },
+  end: (commit) => {
+    drawerPull.value = null
+    if (commit) overlayOpen.value = true
+  },
+})
 const composer = ref<{ start: (type?: LocalNote['type']) => void } | null>(null)
 const main = ref<HTMLElement | null>(null)
 const editLabels = ref(false)
@@ -159,6 +191,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
   <NavDrawer
     v-model:open="drawerOpen"
     :compact="compact"
+    :pull="drawerPull"
     :current="view"
     :label-id="labelId"
     @edit-labels="editLabels = true"
@@ -247,7 +280,9 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
       <Plus :size="24" />
     </button>
   </div>
-  <PullToSync :disabled="editing || selection.active || (compact && drawerOpen)" />
+  <PullToSync
+    :disabled="editing || selection.active || (compact && drawerOpen) || drawerPull !== null"
+  />
   <NoteEditorDialog :open="editing" :fallback="listPath" />
   <EditLabelsDialog v-model:open="editLabels" />
 </template>
