@@ -393,7 +393,8 @@
     "deleted": "Etiket silindi",
     "delete": "{name} etiketini sil",
     "rename": "{name} etiketini yeniden adlandır",
-    "remove": "{name} etiketini kaldır"
+    "remove": "{name} etiketini kaldır",
+    "removed": "Etiket nottan kaldırıldı"
   },
   "pwa": {
     "updateReady": "Güncelleme mevcut",

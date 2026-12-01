@@ -393,7 +393,8 @@
     "deleted": "Đã xóa nhãn",
     "delete": "Xóa nhãn {name}",
     "rename": "Đổi tên nhãn {name}",
-    "remove": "Gỡ nhãn {name}"
+    "remove": "Gỡ nhãn {name}",
+    "removed": "Đã gỡ nhãn khỏi ghi chú"
   },
   "pwa": {
     "updateReady": "Đã có bản cập nhật",

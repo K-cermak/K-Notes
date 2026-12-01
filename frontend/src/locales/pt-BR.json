@@ -393,7 +393,8 @@
     "deleted": "Marcador excluído",
     "delete": "Excluir o marcador {name}",
     "rename": "Renomear o marcador {name}",
-    "remove": "Remover o marcador {name}"
+    "remove": "Remover o marcador {name}",
+    "removed": "Marcador removido da nota"
   },
   "pwa": {
     "updateReady": "Atualização disponível",

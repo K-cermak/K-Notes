@@ -393,7 +393,8 @@
     "deleted": "Tunniste poistettu",
     "delete": "Poista tunniste {name}",
     "rename": "Nimeä tunniste {name} uudelleen",
-    "remove": "Poista tunniste {name} muistiinpanosta"
+    "remove": "Poista tunniste {name} muistiinpanosta",
+    "removed": "Tunniste poistettu muistiinpanosta"
   },
   "pwa": {
     "updateReady": "Päivitys saatavilla",

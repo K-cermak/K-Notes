@@ -393,7 +393,8 @@
     "deleted": "Iezīme dzēsta",
     "delete": "Dzēst iezīmi {name}",
     "rename": "Pārdēvēt iezīmi {name}",
-    "remove": "Noņemt iezīmi {name}"
+    "remove": "Noņemt iezīmi {name}",
+    "removed": "Iezīme noņemta no piezīmes"
   },
   "pwa": {
     "updateReady": "Pieejams atjauninājums",

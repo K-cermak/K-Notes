@@ -393,7 +393,8 @@
     "deleted": "Címke törölve",
     "delete": "Címke törlése: {name}",
     "rename": "Címke átnevezése: {name}",
-    "remove": "Címke eltávolítása: {name}"
+    "remove": "Címke eltávolítása: {name}",
+    "removed": "Címke eltávolítva a jegyzetről"
   },
   "pwa": {
     "updateReady": "Frissítés érhető el",

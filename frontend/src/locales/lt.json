@@ -393,7 +393,8 @@
     "deleted": "Etiketė ištrinta",
     "delete": "Ištrinti etiketę {name}",
     "rename": "Pervadinti etiketę {name}",
-    "remove": "Pašalinti etiketę {name}"
+    "remove": "Pašalinti etiketę {name}",
+    "removed": "Etiketė pašalinta iš užrašo"
   },
   "pwa": {
     "updateReady": "Yra naujinys",

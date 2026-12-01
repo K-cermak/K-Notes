@@ -393,7 +393,8 @@
     "deleted": "התווית נמחקה",
     "delete": "מחיקת התווית {name}",
     "rename": "שינוי שם התווית {name}",
-    "remove": "הסרת התווית {name}"
+    "remove": "הסרת התווית {name}",
+    "removed": "התווית הוסרה מהפתק"
   },
   "pwa": {
     "updateReady": "יש עדכון זמין",

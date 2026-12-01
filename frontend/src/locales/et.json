@@ -393,7 +393,8 @@
     "deleted": "Silt kustutati",
     "delete": "Kustuta silt {name}",
     "rename": "Nimeta silt {name} ümber",
-    "remove": "Eemalda silt {name}"
+    "remove": "Eemalda silt {name}",
+    "removed": "Silt eemaldati märkmelt"
   },
   "pwa": {
     "updateReady": "Värskendus on saadaval",

@@ -393,7 +393,8 @@
     "deleted": "Etiketten er slettet",
     "delete": "Slett etiketten {name}",
     "rename": "Gi nytt navn til etiketten {name}",
-    "remove": "Fjern etiketten {name}"
+    "remove": "Fjern etiketten {name}",
+    "removed": "Etiketten er fjernet fra notatet"
   },
   "pwa": {
     "updateReady": "Oppdatering tilgjengelig",

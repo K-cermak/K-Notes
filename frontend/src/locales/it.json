@@ -393,7 +393,8 @@
     "deleted": "Etichetta eliminata",
     "delete": "Elimina etichetta {name}",
     "rename": "Rinomina etichetta {name}",
-    "remove": "Rimuovi etichetta {name}"
+    "remove": "Rimuovi etichetta {name}",
+    "removed": "Etichetta rimossa dalla nota"
   },
   "pwa": {
     "updateReady": "Aggiornamento disponibile",

@@ -393,7 +393,8 @@
     "deleted": "標籤已刪除",
     "delete": "刪除標籤「{name}」",
     "rename": "重新命名標籤「{name}」",
-    "remove": "移除標籤「{name}」"
+    "remove": "移除標籤「{name}」",
+    "removed": "已從記事中移除標籤"
   },
   "pwa": {
     "updateReady": "有可用的更新",

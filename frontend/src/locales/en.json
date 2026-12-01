@@ -393,7 +393,8 @@
     "deleted": "Label deleted",
     "delete": "Delete label {name}",
     "rename": "Rename label {name}",
-    "remove": "Remove label {name}"
+    "remove": "Remove label {name}",
+    "removed": "Label removed from the note"
   },
   "pwa": {
     "updateReady": "Update available",

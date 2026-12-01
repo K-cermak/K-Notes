@@ -490,7 +490,7 @@ Times (the "Edited" timestamp, sync status, sessions, tokens) use a 24-hour cloc
 
 - **Search** runs locally over title, body text, checklist items and label names. It ignores case and diacritics (normalise with NFD and strip combining marks). Keep a derived `searchText` field on local notes. Results show in the grid, split into active and archived. Trashed notes are excluded.
 - **Labels**: "Edit labels" dialog to create, rename and delete. A label picker with a filter field and "Create '<text>'" on notes and in bulk actions. Deleting a label removes it from notes and keeps the notes.
-- **Undo**: archiving, trashing and deleting a label show a snackbar at the bottom left with an Undo action for a few seconds.
+- **Undo**: archiving, trashing, removing a label from a note and deleting a label show a snackbar at the bottom left with an Undo action for a few seconds. On phones the snackbar spans the bottom of the screen and the floating buttons move up above it while it shows.
 - **Make a copy** duplicates a note with its items, labels and image references.
 - **Keyboard**: `c` new note, `l` new checklist, `/` focus search, `Esc` close editor or clear selection, `Ctrl/Cmd+Enter` close editor.
 - **Image viewer gestures**: on touch screens a swipe sideways goes to the next or previous photo and a swipe down closes the viewer, with the photo following the finger, but not while the photo is pinched larger, where a finger pans it.

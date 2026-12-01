@@ -393,7 +393,8 @@
     "deleted": "Eticheta a fost ștearsă",
     "delete": "Ștergeți eticheta {name}",
     "rename": "Redenumiți eticheta {name}",
-    "remove": "Eliminați eticheta {name}"
+    "remove": "Eliminați eticheta {name}",
+    "removed": "Eticheta a fost eliminată de pe notă"
   },
   "pwa": {
     "updateReady": "Actualizare disponibilă",

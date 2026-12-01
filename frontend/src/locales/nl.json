@@ -393,7 +393,8 @@
     "deleted": "Label verwijderd",
     "delete": "Label {name} verwijderen",
     "rename": "Label {name} hernoemen",
-    "remove": "Label {name} weghalen"
+    "remove": "Label {name} weghalen",
+    "removed": "Label van notitie weggehaald"
   },
   "pwa": {
     "updateReady": "Update beschikbaar",

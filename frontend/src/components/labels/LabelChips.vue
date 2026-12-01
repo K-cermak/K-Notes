@@ -1,9 +1,11 @@
 <script setup lang="ts">
+import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 import { X } from '@lucide/vue'
 import type { LocalLabel } from '@/db/schema'
 import { setNoteLabel } from '@/db/labels'
 import { noteLine, type NoteColor } from '@/notes'
+import { useSnackbarStore } from '@/stores/snackbar'
 
 const props = defineProps<{
   noteId: string
@@ -18,6 +20,16 @@ const props = defineProps<{
 }>()
 
 const router = useRouter()
+const { t } = useI18n()
+const snackbar = useSnackbarStore()
+
+async function remove(label: LocalLabel): Promise<void> {
+  await setNoteLabel(props.noteId, label.id, false)
+  snackbar.show(t('labels.removed'), {
+    label: t('common.undo'),
+    run: () => setNoteLabel(props.noteId, label.id, true),
+  })
+}
 </script>
 
 <template>
@@ -43,7 +55,7 @@ const router = useRouter()
         :class="removableOnTouch && 'pointer-coarse:grid pointer-coarse:size-8'"
         :aria-label="$t('labels.remove', { name: label.name })"
         data-testid="label-remove"
-        @click.stop="setNoteLabel(props.noteId, label.id, false)"
+        @click.stop="remove(label)"
       >
         <X :size="12" />
       </button>

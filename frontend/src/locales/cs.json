@@ -393,7 +393,8 @@
     "deleted": "Štítek smazán",
     "delete": "Smazat štítek {name}",
     "rename": "Přejmenovat štítek {name}",
-    "remove": "Odebrat štítek {name}"
+    "remove": "Odebrat štítek {name}",
+    "removed": "Štítek odebrán z poznámky"
   },
   "pwa": {
     "updateReady": "K dispozici je aktualizace",

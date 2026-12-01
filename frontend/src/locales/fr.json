@@ -393,7 +393,8 @@
     "deleted": "Libellé supprimé",
     "delete": "Supprimer le libellé {name}",
     "rename": "Renommer le libellé {name}",
-    "remove": "Retirer le libellé {name}"
+    "remove": "Retirer le libellé {name}",
+    "removed": "Libellé retiré de la note"
   },
   "pwa": {
     "updateReady": "Mise à jour disponible",

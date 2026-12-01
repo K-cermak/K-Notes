@@ -393,7 +393,8 @@
     "deleted": "标签已删除",
     "delete": "删除标签 {name}",
     "rename": "重命名标签 {name}",
-    "remove": "移除标签 {name}"
+    "remove": "移除标签 {name}",
+    "removed": "已从笔记中移除标签"
   },
   "pwa": {
     "updateReady": "有可用更新",

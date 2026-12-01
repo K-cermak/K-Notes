@@ -393,7 +393,8 @@
     "deleted": "ラベルを削除しました",
     "delete": "ラベル「{name}」を削除",
     "rename": "ラベル「{name}」の名前を変更",
-    "remove": "ラベル「{name}」を外す"
+    "remove": "ラベル「{name}」を外す",
+    "removed": "メモからラベルを外しました"
   },
   "pwa": {
     "updateReady": "アップデートがあります",

@@ -393,7 +393,8 @@
     "deleted": "Label dihapus",
     "delete": "Hapus label {name}",
     "rename": "Ganti nama label {name}",
-    "remove": "Lepas label {name}"
+    "remove": "Lepas label {name}",
+    "removed": "Label dilepas dari catatan"
   },
   "pwa": {
     "updateReady": "Pembaruan tersedia",

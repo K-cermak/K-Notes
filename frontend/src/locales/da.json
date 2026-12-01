@@ -393,7 +393,8 @@
     "deleted": "Etiketten er slettet",
     "delete": "Slet etiketten {name}",
     "rename": "Omdøb etiketten {name}",
-    "remove": "Fjern etiketten {name}"
+    "remove": "Fjern etiketten {name}",
+    "removed": "Etiketten er fjernet fra noten"
   },
   "pwa": {
     "updateReady": "Opdatering klar",

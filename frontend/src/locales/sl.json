@@ -393,7 +393,8 @@
     "deleted": "Oznaka je izbrisana",
     "delete": "Izbriši oznako {name}",
     "rename": "Preimenuj oznako {name}",
-    "remove": "Odstrani oznako {name}"
+    "remove": "Odstrani oznako {name}",
+    "removed": "Oznaka je odstranjena z zapiska"
   },
   "pwa": {
     "updateReady": "Na voljo je posodobitev",

@@ -393,7 +393,8 @@
     "deleted": "Etiketten har raderats",
     "delete": "Radera etiketten {name}",
     "rename": "Byt namn på etiketten {name}",
-    "remove": "Ta bort etiketten {name}"
+    "remove": "Ta bort etiketten {name}",
+    "removed": "Etiketten har tagits bort från anteckningen"
   },
   "pwa": {
     "updateReady": "Uppdatering tillgänglig",

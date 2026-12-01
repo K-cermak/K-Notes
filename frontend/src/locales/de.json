@@ -393,7 +393,8 @@
     "deleted": "Label gelöscht",
     "delete": "Label {name} löschen",
     "rename": "Label {name} umbenennen",
-    "remove": "Label {name} entfernen"
+    "remove": "Label {name} entfernen",
+    "removed": "Label von der Notiz entfernt"
   },
   "pwa": {
     "updateReady": "Update verfügbar",

@@ -393,7 +393,8 @@
     "deleted": "라벨을 삭제했습니다",
     "delete": "{name} 라벨 삭제",
     "rename": "{name} 라벨 이름 바꾸기",
-    "remove": "{name} 라벨 제거"
+    "remove": "{name} 라벨 제거",
+    "removed": "메모에서 라벨을 제거했습니다"
   },
   "pwa": {
     "updateReady": "업데이트 가능",

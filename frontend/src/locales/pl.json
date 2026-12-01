@@ -393,7 +393,8 @@
     "deleted": "Usunięto etykietę",
     "delete": "Usuń etykietę {name}",
     "rename": "Zmień nazwę etykiety {name}",
-    "remove": "Usuń etykietę {name} z notatki"
+    "remove": "Usuń etykietę {name} z notatki",
+    "removed": "Usunięto etykietę z notatki"
   },
   "pwa": {
     "updateReady": "Dostępna jest aktualizacja",

@@ -393,7 +393,8 @@
     "deleted": "S’ha suprimit l’etiqueta",
     "delete": "Suprimeix l’etiqueta {name}",
     "rename": "Canvia el nom de l’etiqueta {name}",
-    "remove": "Treu l’etiqueta {name}"
+    "remove": "Treu l’etiqueta {name}",
+    "removed": "S’ha tret l’etiqueta de la nota"
   },
   "pwa": {
     "updateReady": "Hi ha una actualització disponible",
