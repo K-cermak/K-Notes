@@ -232,6 +232,14 @@ async function togglePin(): Promise<void> {
 }
 
 const checklist = ref<{ flush: () => Promise<void>; focusAdd: () => void } | null>(null)
+
+// The on-screen keyboard labels Enter in the title "next"; it goes on to the note's text.
+function onTitleEnter(event: KeyboardEvent): void {
+  if (event.isComposing) return
+  event.preventDefault()
+  if (noteType.value === 'checklist') checklist.value?.focusAdd()
+  else focusBodyEnd(true)
+}
 const scroller = ref<HTMLElement | null>(null)
 const content = ref<HTMLElement | null>(null)
 
@@ -361,8 +369,10 @@ defineExpose({ finish, color, loaded })
           :aria-label="$t('note.title')"
           :readonly="trashed || !loaded"
           maxlength="1000"
+          enterkeyhint="next"
           data-testid="editor-title"
           @input="schedule"
+          @keydown.enter="onTitleEnter"
           @focus="focused = true"
           @blur="((focused = false), flush())"
         />

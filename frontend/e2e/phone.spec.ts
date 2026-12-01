@@ -576,6 +576,31 @@ test.describe('under a status bar that lies over the page', () => {
   })
 })
 
+test.describe('with an on-screen keyboard', () => {
+  test.use(phone)
+
+  test('Enter in the title says next and goes on to the text', async ({ browser }) => {
+    const { page } = await signedIn(browser, await newUser(browser))
+    await page.getByTestId('fab').click()
+    const title = page.getByTestId('editor-title')
+    await expect(title).toHaveAttribute('enterkeyhint', 'next')
+    await title.fill('Shopping')
+    await title.press('Enter')
+    await expect(page.getByTestId('editor-body')).toBeFocused()
+    await page.keyboard.type('Bread')
+    await page.getByTestId('editor-back').click()
+    await expect(card(page, 'Shopping').getByTestId('card-body')).toHaveText('Bread')
+
+    await page.getByTestId('fab-list').click()
+    await expect(page.getByTestId('add-item')).toHaveAttribute('enterkeyhint', 'enter')
+    await page.keyboard.type('Milk')
+    await expect(page.getByTestId('item-text')).toHaveAttribute('enterkeyhint', 'next')
+    await page.getByTestId('editor-title').fill('List')
+    await page.getByTestId('editor-title').press('Enter')
+    await expect(page.getByTestId('add-item')).toBeFocused()
+  })
+})
+
 test.describe('on a narrow phone', () => {
   test.use({ ...phone, viewport: { width: 320, height: 640 } })
 

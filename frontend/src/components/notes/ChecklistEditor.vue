@@ -277,6 +277,7 @@ defineExpose({
         class="min-w-0 flex-1 bg-transparent py-1.5 outline-none placeholder:text-muted pointer-coarse:self-stretch pointer-coarse:text-base pointer-coarse:leading-[calc(var(--type)*1.25)]"
         :placeholder="$t('checklist.add')"
         :aria-label="$t('checklist.add')"
+        enterkeyhint="enter"
         data-testid="add-item"
         @input="onAddInput"
         @keydown.enter="onAddEnter"

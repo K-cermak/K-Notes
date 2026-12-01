@@ -126,6 +126,7 @@ defineExpose({
       :class="item.checked && 'text-muted line-through'"
       :readonly="readonly"
       :maxlength="MAX_ITEM_LENGTH"
+      enterkeyhint="next"
       :aria-label="$t('checklist.item')"
       data-testid="item-text"
       @input="onInput"
