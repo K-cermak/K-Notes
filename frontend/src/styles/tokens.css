@@ -63,15 +63,6 @@
   --note-chalk: light-dark(#efeff1, #232427);
 }
 
-/* On a wider screen the card travels much further, to a dialog in the middle, and the phone's
-   timing read as a blink there. */
-@media (min-width: 640px) {
-  :root {
-    --motion-travel-in: 300ms;
-    --motion-travel-out: 250ms;
-  }
-}
-
 :root[data-text-size='s'] {
   --text-scale: 0.875;
 }
