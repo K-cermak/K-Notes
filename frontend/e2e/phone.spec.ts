@@ -613,6 +613,8 @@ test.describe('on a narrow phone', () => {
     const mask = () => tabs.evaluate((el) => getComputedStyle(el).maskImage)
     await page.goto('/settings/profile')
     await expect.poll(mask).toContain('linear-gradient')
+    // A scrollbar would run over the strip's hairline; the faded edges stand in for it.
+    expect(await tabs.evaluate((el) => getComputedStyle(el).scrollbarWidth)).toBe('none')
     await page.goto('/settings/device')
     const device = await box(page.getByTestId('settings-device'))
     expect(device.x).toBeGreaterThanOrEqual(0)

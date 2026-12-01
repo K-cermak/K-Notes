@@ -68,12 +68,13 @@ watch(
     </header>
     <div class="flex flex-col gap-8 sm:flex-row sm:gap-10">
       <!-- The hairline is an inset shadow so the active tab's underline can cover it without
-           overflowing: any overflow would let the strip be dragged up and down on touch. -->
+           overflowing: any overflow would let the strip be dragged up and down on touch. The
+           scrollbar is hidden, as it ran over the hairline; the faded edges show there is more. -->
       <nav
         ref="strip"
         :style="fadeStyle"
         data-testid="settings-tabs"
-        class="-mx-4 flex shrink-0 scroll-px-4 gap-1 overflow-x-auto overflow-y-hidden overscroll-x-contain px-4 shadow-[inset_0_-1px_0_var(--line)] sm:mx-0 sm:w-44 sm:flex-col sm:px-0 sm:shadow-none"
+        class="-mx-4 flex shrink-0 scroll-px-4 [scrollbar-width:none] gap-1 overflow-x-auto overflow-y-hidden overscroll-x-contain px-4 shadow-[inset_0_-1px_0_var(--line)] sm:mx-0 sm:w-44 sm:flex-col sm:px-0 sm:shadow-none [&::-webkit-scrollbar]:hidden"
         :aria-label="$t('settings.title')"
         @scroll.passive="measure"
       >
