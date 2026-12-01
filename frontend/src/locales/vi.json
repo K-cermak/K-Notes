@@ -433,8 +433,16 @@
     "device": {
       "title": "Thiết bị này",
       "intro": "Các cài đặt này chỉ áp dụng cho trình duyệt này.",
+      "textSize": "Cỡ chữ",
+      "textSizeHint": "Trên iPhone hoặc iPad, chữ cũng theo cỡ chữ đặt trong hệ thống.",
       "onDemandHint": "Hình ảnh nằm trên máy chủ cho đến khi bạn nhấn vào. Giúp tiết kiệm dữ liệu và dung lượng trên thiết bị.",
-      "usage": "{size} trên thiết bị này: gồm bản thân ứng dụng cùng các ghi chú và hình ảnh đã tải xuống"
+      "usage": "{size} trên thiết bị này: gồm bản thân ứng dụng cùng các ghi chú và hình ảnh đã tải xuống",
+      "textSizes": {
+        "s": "Nhỏ",
+        "m": "Mặc định",
+        "l": "Lớn",
+        "xl": "Rất lớn"
+      }
     },
     "password": {
       "title": "Mật khẩu",

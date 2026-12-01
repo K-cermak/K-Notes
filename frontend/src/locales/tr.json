@@ -433,8 +433,16 @@
     "device": {
       "title": "Bu cihaz",
       "intro": "Bu ayarlar yalnızca bu tarayıcı için geçerlidir.",
+      "textSize": "Metin boyutu",
+      "textSizeHint": "iPhone veya iPad’de metin, sistemde ayarlanan metin boyutunu da izler.",
       "onDemandHint": "Görseller siz dokunana kadar sunucuda kalır. Cihazda veri ve alan tasarrufu sağlar.",
-      "usage": "Bu cihazda {size}: uygulamanın kendisi ile cihaza indirilen notlar ve görseller"
+      "usage": "Bu cihazda {size}: uygulamanın kendisi ile cihaza indirilen notlar ve görseller",
+      "textSizes": {
+        "s": "Küçük",
+        "m": "Varsayılan",
+        "l": "Büyük",
+        "xl": "Çok büyük"
+      }
     },
     "password": {
       "title": "Şifre",

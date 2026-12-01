@@ -146,14 +146,14 @@ function select(event: MouseEvent): void {
       </p>
       <h3
         v-if="note.title"
-        class="pe-7 text-[15px] leading-snug font-semibold tracking-[-0.01em] break-words"
+        class="pe-7 text-[calc(var(--type)*0.9375)] leading-snug font-semibold tracking-[-0.01em] break-words"
         data-testid="card-title"
       >
         {{ note.title }}
       </h3>
       <div
         ref="body"
-        class="max-h-[22rem] overflow-x-visible overflow-y-clip text-sm break-words"
+        class="max-h-[calc(var(--type)*22)] overflow-x-visible overflow-y-clip text-sm break-words"
         :class="[note.title && 'mt-1.5', clipped && 'mask-b-from-[calc(100%-48px)]']"
         data-testid="card-body"
       >
@@ -210,7 +210,9 @@ function select(event: MouseEvent): void {
         </ul>
         <RichTextView v-else :doc="note.content" />
       </div>
-      <p v-if="empty" class="text-[22px] leading-snug text-muted">{{ $t('note.emptyCard') }}</p>
+      <p v-if="empty" class="text-[calc(var(--type)*1.375)] leading-snug text-muted">
+        {{ $t('note.emptyCard') }}
+      </p>
       <LabelChips :note-id="note.id" :labels="labels" :color="color" :limit="3" class="mt-3" />
     </div>
 

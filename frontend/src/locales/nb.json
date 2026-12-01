@@ -433,8 +433,16 @@
     "device": {
       "title": "Denne enheten",
       "intro": "Disse innstillingene gjelder bare for denne nettleseren.",
+      "textSize": "Tekststørrelse",
+      "textSizeHint": "På iPhone og iPad følger teksten også tekststørrelsen i systemet.",
       "onDemandHint": "Bildene blir liggende på serveren til du trykker på dem. Sparer data og plass på enheten.",
-      "usage": "{size} på denne enheten: selve appen og notatene og bildene som er lastet ned hit"
+      "usage": "{size} på denne enheten: selve appen og notatene og bildene som er lastet ned hit",
+      "textSizes": {
+        "s": "Liten",
+        "m": "Standard",
+        "l": "Stor",
+        "xl": "Ekstra stor"
+      }
     },
     "password": {
       "title": "Passord",

@@ -25,8 +25,8 @@ const router = useRouter()
     <li
       v-for="label in labels.slice(0, limit ?? labels.length)"
       :key="label.id"
-      class="group/chip flex h-6 max-w-full items-center border text-meta text-ink"
-      :class="removableOnTouch && 'pointer-coarse:h-8'"
+      class="group/chip flex min-h-6 max-w-full items-center border text-meta text-ink"
+      :class="removableOnTouch && 'pointer-coarse:min-h-8'"
       :style="{ borderColor: noteLine(color) }"
     >
       <button
@@ -50,7 +50,7 @@ const router = useRouter()
     </li>
     <li
       v-if="limit && labels.length > limit"
-      class="ui-meta flex h-6 items-center border px-1.5"
+      class="ui-meta flex min-h-6 items-center border px-1.5"
       :style="{ borderColor: noteLine(color) }"
     >
       +{{ labels.length - limit }}

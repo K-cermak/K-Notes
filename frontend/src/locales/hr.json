@@ -433,8 +433,16 @@
     "device": {
       "title": "Ovaj uređaj",
       "intro": "Ove postavke vrijede samo za ovaj preglednik.",
+      "textSize": "Veličina teksta",
+      "textSizeHint": "Na iPhone ili iPad uređaju tekst prati i veličinu teksta postavljenu u sustavu.",
       "onDemandHint": "Slike ostaju na poslužitelju dok ih ne dodirnete. Štedi podatkovni promet i prostor na uređaju.",
-      "usage": "{size} na ovom uređaju: sama aplikacija te bilješke i slike preuzete na njega"
+      "usage": "{size} na ovom uređaju: sama aplikacija te bilješke i slike preuzete na njega",
+      "textSizes": {
+        "s": "Mala",
+        "m": "Zadana",
+        "l": "Velika",
+        "xl": "Vrlo velika"
+      }
     },
     "password": {
       "title": "Zaporka",

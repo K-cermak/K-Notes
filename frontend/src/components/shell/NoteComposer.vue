@@ -54,7 +54,7 @@ defineExpose({ start })
   <div ref="root" class="mx-auto w-full max-w-[600px]">
     <div
       v-if="!open"
-      class="flex h-12 w-full items-center border border-line bg-bg pe-1.5 transition-colors duration-150 hover:border-line-hover"
+      class="flex min-h-12 w-full items-center border border-line bg-bg pe-1.5 transition-colors duration-150 hover:border-line-hover"
     >
       <button
         type="button"

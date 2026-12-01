@@ -433,8 +433,16 @@
     "device": {
       "title": "Este dispositivo",
       "intro": "Estas definições aplicam-se apenas a este navegador.",
+      "textSize": "Tamanho do texto",
+      "textSizeHint": "No iPhone ou iPad, o texto também segue o tamanho do texto definido no sistema.",
       "onDemandHint": "As imagens ficam no servidor até lhes tocar. Poupa dados e espaço no dispositivo.",
-      "usage": "{size} neste dispositivo: a própria aplicação e as notas e imagens transferidas para ele"
+      "usage": "{size} neste dispositivo: a própria aplicação e as notas e imagens transferidas para ele",
+      "textSizes": {
+        "s": "Pequeno",
+        "m": "Predefinido",
+        "l": "Grande",
+        "xl": "Muito grande"
+      }
     },
     "password": {
       "title": "Palavra-passe",

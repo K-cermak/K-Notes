@@ -433,8 +433,16 @@
     "device": {
       "title": "Toto zariadenie",
       "intro": "Tieto nastavenia platia iba pre tento prehliadač.",
+      "textSize": "Veľkosť textu",
+      "textSizeHint": "Na iPhone alebo iPade sa text riadi aj veľkosťou textu nastavenou v systéme.",
       "onDemandHint": "Obrázky zostanú na serveri, kým na ne neklepnete. Šetrí to dáta aj miesto v zariadení.",
-      "usage": "{size} v tomto zariadení: samotná aplikácia a poznámky a obrázky, ktoré sú do neho stiahnuté"
+      "usage": "{size} v tomto zariadení: samotná aplikácia a poznámky a obrázky, ktoré sú do neho stiahnuté",
+      "textSizes": {
+        "s": "Malá",
+        "m": "Predvolená",
+        "l": "Veľká",
+        "xl": "Veľmi veľká"
+      }
     },
     "password": {
       "title": "Heslo",

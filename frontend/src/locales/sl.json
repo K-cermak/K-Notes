@@ -433,8 +433,16 @@
     "device": {
       "title": "Ta naprava",
       "intro": "Te nastavitve veljajo samo za ta brskalnik.",
+      "textSize": "Velikost besedila",
+      "textSizeHint": "Na iPhonu ali iPadu besedilo sledi tudi velikosti besedila, nastavljeni v sistemu.",
       "onDemandHint": "Slike ostanejo na strežniku, dokler jih ne tapnete. Tako v napravi prihranite prenos podatkov in prostor.",
-      "usage": "{size} v tej napravi: aplikacija sama ter zapiski in slike, preneseni vanjo"
+      "usage": "{size} v tej napravi: aplikacija sama ter zapiski in slike, preneseni vanjo",
+      "textSizes": {
+        "s": "Majhna",
+        "m": "Privzeta",
+        "l": "Velika",
+        "xl": "Zelo velika"
+      }
     },
     "password": {
       "title": "Geslo",

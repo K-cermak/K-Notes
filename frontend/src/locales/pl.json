@@ -433,8 +433,16 @@
     "device": {
       "title": "To urządzenie",
       "intro": "Te ustawienia dotyczą tylko tej przeglądarki.",
+      "textSize": "Rozmiar tekstu",
+      "textSizeHint": "Na iPhonie lub iPadzie tekst dostosowuje się też do rozmiaru tekstu ustawionego w systemie.",
       "onDemandHint": "Obrazy zostają na serwerze, dopóki ich nie stukniesz. Oszczędza to transfer danych i miejsce na urządzeniu.",
-      "usage": "{size} na tym urządzeniu: sama aplikacja oraz pobrane na nie notatki i obrazy"
+      "usage": "{size} na tym urządzeniu: sama aplikacja oraz pobrane na nie notatki i obrazy",
+      "textSizes": {
+        "s": "Mały",
+        "m": "Domyślny",
+        "l": "Duży",
+        "xl": "Bardzo duży"
+      }
     },
     "password": {
       "title": "Hasło",

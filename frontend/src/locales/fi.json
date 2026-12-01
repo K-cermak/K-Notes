@@ -433,8 +433,16 @@
     "device": {
       "title": "Tämä laite",
       "intro": "Nämä asetukset koskevat vain tätä selainta.",
+      "textSize": "Tekstin koko",
+      "textSizeHint": "iPhonessa ja iPadissa teksti seuraa myös järjestelmän tekstin kokoa.",
       "onDemandHint": "Kuvat pysyvät palvelimella, kunnes napautat niitä. Säästää dataa ja tilaa laitteella.",
-      "usage": "{size} tällä laitteella: itse sovellus sekä siihen ladatut muistiinpanot ja kuvat"
+      "usage": "{size} tällä laitteella: itse sovellus sekä siihen ladatut muistiinpanot ja kuvat",
+      "textSizes": {
+        "s": "Pieni",
+        "m": "Oletus",
+        "l": "Suuri",
+        "xl": "Erittäin suuri"
+      }
     },
     "password": {
       "title": "Salasana",

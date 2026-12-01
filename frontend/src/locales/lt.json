@@ -433,8 +433,16 @@
     "device": {
       "title": "Šis įrenginys",
       "intro": "Šie nustatymai taikomi tik šiai naršyklei.",
+      "textSize": "Teksto dydis",
+      "textSizeHint": "„iPhone“ ar „iPad“ įrenginyje tekstas taip pat prisitaiko prie sistemos teksto dydžio.",
       "onDemandHint": "Vaizdai lieka serveryje, kol jų nepaliesite. Taupomi įrenginio duomenys ir vieta.",
-      "usage": "Šiame įrenginyje užimta {size}: pati programa ir į jį atsisiųsti užrašai bei vaizdai"
+      "usage": "Šiame įrenginyje užimta {size}: pati programa ir į jį atsisiųsti užrašai bei vaizdai",
+      "textSizes": {
+        "s": "Mažas",
+        "m": "Numatytasis",
+        "l": "Didelis",
+        "xl": "Labai didelis"
+      }
     },
     "password": {
       "title": "Slaptažodis",

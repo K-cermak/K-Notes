@@ -39,7 +39,9 @@ const session = useSessionStore()
       class="ms-1 flex w-[200px] shrink-0 items-center gap-2.5 pe-4"
     >
       <AppLogo />
-      <span class="text-[17px] font-semibold tracking-[-0.02em]">{{ branding.name }}</span>
+      <span class="text-[calc(var(--type)*1.0625)] font-semibold tracking-[-0.02em]">{{
+        branding.name
+      }}</span>
     </RouterLink>
     <SearchField ref="search" class="mx-1 sm:mx-4" />
     <div class="hidden flex-1 lg:block" />

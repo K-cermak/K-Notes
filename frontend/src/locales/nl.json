@@ -433,8 +433,16 @@
     "device": {
       "title": "Dit apparaat",
       "intro": "Deze instellingen gelden alleen voor deze browser.",
+      "textSize": "Tekstgrootte",
+      "textSizeHint": "Op een iPhone of iPad volgt de tekst ook de tekstgrootte van het systeem.",
       "onDemandHint": "Afbeeldingen blijven op de server tot je erop tikt. Bespaart data en ruimte op het apparaat.",
-      "usage": "{size} op dit apparaat: de app zelf en de notities en afbeeldingen die erop zijn gedownload"
+      "usage": "{size} op dit apparaat: de app zelf en de notities en afbeeldingen die erop zijn gedownload",
+      "textSizes": {
+        "s": "Klein",
+        "m": "Standaard",
+        "l": "Groot",
+        "xl": "Extra groot"
+      }
     },
     "password": {
       "title": "Wachtwoord",

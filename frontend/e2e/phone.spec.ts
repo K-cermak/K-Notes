@@ -455,6 +455,28 @@ test.describe('on a phone', () => {
   })
 })
 
+test('the text size is a device setting that enlarges the text, not the layout', async ({
+  browser,
+}) => {
+  const { page } = await signedIn(browser, await newUser(browser))
+  const fontSize = () => page.evaluate(() => getComputedStyle(document.body).fontSize)
+  const barHeight = () => page.evaluate(() => document.querySelector('header')!.offsetHeight)
+  expect(await fontSize()).toBe('14px')
+  const bar = await barHeight()
+  await page.goto('/settings/device')
+  await page.getByLabel('Text size').selectOption({ label: 'Extra large' })
+  expect(await fontSize()).toBe('17.5px')
+  // Kept on the device, from the first paint on.
+  await page.goto('/')
+  await expect(page.getByTestId('sync-status')).toBeVisible()
+  expect(await fontSize()).toBe('17.5px')
+  expect(await barHeight()).toBe(bar)
+  await page.goto('/settings/device')
+  await expect(page.getByLabel('Text size')).toHaveValue('xl')
+  await page.getByLabel('Text size').selectOption({ label: 'Default' })
+  expect(await fontSize()).toBe('14px')
+})
+
 test('on a desktop Back goes through the pages, whatever is selected', async ({ browser }) => {
   const { page } = await signedIn(browser, await newUser(browser))
   await page.getByTestId('composer').click()

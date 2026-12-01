@@ -433,8 +433,16 @@
     "device": {
       "title": "See seade",
       "intro": "Need seaded kehtivad ainult selles brauseris.",
+      "textSize": "Teksti suurus",
+      "textSizeHint": "iPhone’is või iPadis järgib tekst ka süsteemi teksti suurust.",
       "onDemandHint": "Pildid jäävad serverisse, kuni neid puudutad. Säästab seadmes andmesidet ja ruumi.",
-      "usage": "Selles seadmes {size}: rakendus ise ning sellesse alla laaditud märkmed ja pildid"
+      "usage": "Selles seadmes {size}: rakendus ise ning sellesse alla laaditud märkmed ja pildid",
+      "textSizes": {
+        "s": "Väike",
+        "m": "Vaikimisi",
+        "l": "Suur",
+        "xl": "Väga suur"
+      }
     },
     "password": {
       "title": "Parool",

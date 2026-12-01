@@ -433,8 +433,16 @@
     "device": {
       "title": "Aquest dispositiu",
       "intro": "Aquesta configuració només s’aplica a aquest navegador.",
+      "textSize": "Mida del text",
+      "textSizeHint": "A l’iPhone o l’iPad, el text també segueix la mida del text del sistema.",
       "onDemandHint": "Les imatges es queden al servidor fins que les toques. Estalvia dades i espai al dispositiu.",
-      "usage": "{size} en aquest dispositiu: l’aplicació i les notes i imatges que s’hi han baixat"
+      "usage": "{size} en aquest dispositiu: l’aplicació i les notes i imatges que s’hi han baixat",
+      "textSizes": {
+        "s": "Petita",
+        "m": "Per defecte",
+        "l": "Gran",
+        "xl": "Molt gran"
+      }
     },
     "password": {
       "title": "Contrasenya",

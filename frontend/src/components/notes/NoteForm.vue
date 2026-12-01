@@ -463,7 +463,7 @@ defineExpose({ finish, color, loaded })
       <span class="ms-auto sm:hidden" />
       <button
         type="button"
-        class="ui-button ui-button--ghost h-9 text-ink pointer-coarse:h-11"
+        class="ui-button ui-button--ghost min-h-9 text-ink pointer-coarse:min-h-11"
         data-testid="close-note"
         @click="emit('close')"
       >
