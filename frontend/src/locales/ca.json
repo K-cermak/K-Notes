@@ -305,6 +305,7 @@
     "archived": "S’ha arxivat la nota",
     "unarchived": "S’ha desarxivat la nota",
     "trashed": "S’ha mogut la nota a la paperera",
+    "discarded": "S’ha descartat la nota buida",
     "restored": "S’ha restaurat la nota",
     "copied": "S’ha creat una còpia",
     "edited": "Modificada: {time}",

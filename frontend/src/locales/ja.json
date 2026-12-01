@@ -305,6 +305,7 @@
     "archived": "メモをアーカイブしました",
     "unarchived": "メモのアーカイブを解除しました",
     "trashed": "メモをゴミ箱に移動しました",
+    "discarded": "空のメモを破棄しました",
     "restored": "メモを復元しました",
     "copied": "コピーを作成しました",
     "edited": "{time}に編集",

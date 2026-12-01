@@ -305,6 +305,7 @@
     "archived": "Nota a fost arhivată",
     "unarchived": "Nota a fost dezarhivată",
     "trashed": "Nota a fost mutată în coșul de gunoi",
+    "discarded": "Nota goală a fost eliminată",
     "restored": "Nota a fost restabilită",
     "copied": "Copia a fost creată",
     "edited": "Editată: {time}",

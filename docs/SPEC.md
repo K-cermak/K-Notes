@@ -404,7 +404,7 @@ Build with Vue components styled with Tailwind. Dialogs, popovers, menus, select
 - The open note has its own route (`/note/:id`), so the browser back button and the Android back gesture close it.
 - Title field, then the Tiptap body or the checklist. A new note starts with the cursor in the body or the checklist, as in Keep; the title is a click or Shift+Tab away. An existing note opens the same way, with the cursor at the end of its text or in the checklist's new item field, but only with a mouse (`pointer: fine`): on a touch screen the keyboard would rise over the note each time it is opened just to be read, so there it opens with no field focused and the keyboard comes with a tap. Tapping the empty space below a note's content puts the cursor at its end (in a checklist, in the new item field); a note in the trash stays read-only. A formatting control offers H1, H2, normal text, bold, italic, underline and clear formatting. Standard shortcuts work (Ctrl/Cmd+B, I, U).
 - Bottom toolbar: formatting, color, image, archive, more menu, "Edited" timestamp, Close.
-- There is no save button. Changes are written continuously. A note left empty (no title, content, items or images) is discarded when the editor closes.
+- There is no save button. Changes are written continuously. A note left empty (no title, content, items or images) is discarded when the editor closes, with a short "Empty note discarded" snackbar, as in Keep, so it does not seem to have vanished; a new note closed before anything was written leaves nothing and says nothing.
 - Notes in the trash open read-only.
 
 ### Checklists

@@ -305,6 +305,7 @@
     "archived": "Muistiinpano arkistoitu",
     "unarchived": "Muistiinpano palautettu arkistosta",
     "trashed": "Muistiinpano siirretty roskakoriin",
+    "discarded": "Tyhjä muistiinpano hylättiin",
     "restored": "Muistiinpano palautettu",
     "copied": "Kopio luotu",
     "edited": "Muokattu {time}",

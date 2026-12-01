@@ -305,6 +305,7 @@
     "archived": "Anteckningen har arkiverats",
     "unarchived": "Anteckningen har avarkiverats",
     "trashed": "Anteckningen har flyttats till papperskorgen",
+    "discarded": "Tom anteckning togs bort",
     "restored": "Anteckningen har återställts",
     "copied": "Kopian har skapats",
     "edited": "Redigerad {time}",

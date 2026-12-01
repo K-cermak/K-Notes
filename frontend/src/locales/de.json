@@ -305,6 +305,7 @@
     "archived": "Notiz archiviert",
     "unarchived": "Archivierung aufgehoben",
     "trashed": "Notiz in den Papierkorb verschoben",
+    "discarded": "Leere Notiz verworfen",
     "restored": "Notiz wiederhergestellt",
     "copied": "Kopie erstellt",
     "edited": "Bearbeitet: {time}",

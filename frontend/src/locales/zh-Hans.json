@@ -305,6 +305,7 @@
     "archived": "笔记已归档",
     "unarchived": "笔记已取消归档",
     "trashed": "笔记已移至回收站",
+    "discarded": "已舍弃空笔记",
     "restored": "笔记已恢复",
     "copied": "已创建副本",
     "edited": "编辑于 {time}",

@@ -305,6 +305,7 @@
     "archived": "Đã lưu trữ ghi chú",
     "unarchived": "Đã hủy lưu trữ ghi chú",
     "trashed": "Đã chuyển ghi chú vào thùng rác",
+    "discarded": "Đã bỏ ghi chú trống",
     "restored": "Đã khôi phục ghi chú",
     "copied": "Đã tạo bản sao",
     "edited": "Đã chỉnh sửa {time}",

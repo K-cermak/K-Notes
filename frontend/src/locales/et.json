@@ -305,6 +305,7 @@
     "archived": "Märge arhiveeriti",
     "unarchived": "Märge eemaldati arhiivist",
     "trashed": "Märge teisaldati prügikasti",
+    "discarded": "Tühi märge visati ära",
     "restored": "Märge taastati",
     "copied": "Koopia loodi",
     "edited": "Muudetud {time}",

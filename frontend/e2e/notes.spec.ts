@@ -88,6 +88,17 @@ test('an empty new note is discarded when closed', async ({ browser }) => {
   await page.keyboard.press('Escape')
   await expect(page.getByTestId('note-card')).toHaveCount(0)
   await expect(page.getByTestId('empty-state')).toBeVisible()
+  // Nothing was written, so there is nothing to say.
+  await expect(page.getByTestId('snackbar')).toHaveCount(0)
+
+  // A note written and then emptied again goes too, and the snackbar says where it went.
+  await page.keyboard.press('c')
+  await page.getByTestId('editor-title').fill('Never mind')
+  await expect(page.getByTestId('note-card')).toHaveCount(1)
+  await page.getByTestId('editor-title').fill('')
+  await page.getByTestId('close-note').click()
+  await expect(page.getByTestId('snackbar')).toContainText('Empty note discarded')
+  await expect(page.getByTestId('note-card')).toHaveCount(0)
 })
 
 test('the theme is saved in the profile and follows the user', async ({ browser }) => {

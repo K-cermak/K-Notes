@@ -305,6 +305,7 @@
     "archived": "Piezīme arhivēta",
     "unarchived": "Piezīme izņemta no arhīva",
     "trashed": "Piezīme pārvietota uz miskasti",
+    "discarded": "Tukšā piezīme izmesta",
     "restored": "Piezīme atjaunota",
     "copied": "Kopija izveidota",
     "edited": "Rediģēta {time}",

@@ -305,6 +305,7 @@
     "archived": "Bilješka je arhivirana",
     "unarchived": "Bilješka je vraćena iz arhive",
     "trashed": "Bilješka je premještena u otpad",
+    "discarded": "Prazna bilješka je odbačena",
     "restored": "Bilješka je vraćena",
     "copied": "Kopija je izrađena",
     "edited": "Uređeno {time}",

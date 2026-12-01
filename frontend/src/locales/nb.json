@@ -305,6 +305,7 @@
     "archived": "Notatet er arkivert",
     "unarchived": "Notatet er fjernet fra arkivet",
     "trashed": "Notatet er flyttet til papirkurven",
+    "discarded": "Tomt notat forkastet",
     "restored": "Notatet er gjenopprettet",
     "copied": "Kopien er opprettet",
     "edited": "Redigert {time}",

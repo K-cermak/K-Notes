@@ -305,6 +305,7 @@
     "archived": "메모를 보관처리했습니다",
     "unarchived": "메모 보관처리를 취소했습니다",
     "trashed": "메모를 휴지통으로 이동했습니다",
+    "discarded": "빈 메모를 삭제했습니다",
     "restored": "메모를 복원했습니다",
     "copied": "사본을 만들었습니다",
     "edited": "{time}에 수정됨",

@@ -305,6 +305,7 @@
     "archived": "Poznámka bola archivovaná",
     "unarchived": "Archivácia poznámky bola zrušená",
     "trashed": "Poznámka bola presunutá do koša",
+    "discarded": "Prázdna poznámka bola zahodená",
     "restored": "Poznámka bola obnovená",
     "copied": "Kópia bola vytvorená",
     "edited": "Upravené {time}",

@@ -305,6 +305,7 @@
     "archived": "Nota archivada",
     "unarchived": "Nota desarchivada",
     "trashed": "Nota movida a la papelera",
+    "discarded": "Nota vacía descartada",
     "restored": "Nota restaurada",
     "copied": "Copia creada",
     "edited": "Editada: {time}",

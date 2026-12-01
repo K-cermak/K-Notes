@@ -305,6 +305,7 @@
     "archived": "Poznámka archivována",
     "unarchived": "Archivace poznámky zrušena",
     "trashed": "Poznámka přesunuta do koše",
+    "discarded": "Prázdná poznámka zahozena",
     "restored": "Poznámka obnovena",
     "copied": "Kopie vytvořena",
     "edited": "Upraveno {time}",

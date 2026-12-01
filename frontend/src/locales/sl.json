@@ -305,6 +305,7 @@
     "archived": "Zapisek je arhiviran",
     "unarchived": "Zapisek je odstranjen iz arhiva",
     "trashed": "Zapisek je premaknjen v koš",
+    "discarded": "Prazen zapisek je zavržen",
     "restored": "Zapisek je obnovljen",
     "copied": "Kopija je ustvarjena",
     "edited": "Urejeno {time}",

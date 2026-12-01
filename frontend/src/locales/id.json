@@ -305,6 +305,7 @@
     "archived": "Catatan diarsipkan",
     "unarchived": "Pengarsipan catatan dibatalkan",
     "trashed": "Catatan dipindahkan ke sampah",
+    "discarded": "Catatan kosong dibuang",
     "restored": "Catatan dipulihkan",
     "copied": "Salinan dibuat",
     "edited": "Diedit {time}",

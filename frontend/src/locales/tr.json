@@ -305,6 +305,7 @@
     "archived": "Not arşivlendi",
     "unarchived": "Not arşivden çıkarıldı",
     "trashed": "Not çöp kutusuna taşındı",
+    "discarded": "Boş not silindi",
     "restored": "Not geri yüklendi",
     "copied": "Kopya oluşturuldu",
     "edited": "Düzenlenme: {time}",

@@ -305,6 +305,7 @@
     "archived": "Notatka zarchiwizowana",
     "unarchived": "Cofnięto archiwizację notatki",
     "trashed": "Notatka przeniesiona do kosza",
+    "discarded": "Pusta notatka odrzucona",
     "restored": "Notatka przywrócona",
     "copied": "Utworzono kopię",
     "edited": "Edytowano {time}",

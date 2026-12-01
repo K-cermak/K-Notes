@@ -305,6 +305,7 @@
     "archived": "Jegyzet archiválva",
     "unarchived": "Jegyzet archiválása visszavonva",
     "trashed": "Jegyzet a kukába helyezve",
+    "discarded": "Üres jegyzet elvetve",
     "restored": "Jegyzet visszaállítva",
     "copied": "Másolat létrehozva",
     "edited": "Szerkesztve: {time}",

@@ -17,6 +17,7 @@ import { useDebouncedSave } from '@/composables/useDebouncedSave'
 import { useLiveQuery } from '@/composables/useLiveQuery'
 import { useImageAttach } from '@/composables/useImageAttach'
 import { useNoteActions } from '@/composables/useNoteActions'
+import { useSnackbarStore } from '@/stores/snackbar'
 import { useSyncStore } from '@/stores/sync'
 import ImageCollage from '@/components/images/ImageCollage.vue'
 import ImageViewer from '@/components/images/ImageViewer.vue'
@@ -57,6 +58,7 @@ const attachments = useLiveQuery(() => (id.value ? noteAttachments(id.value) : [
 const viewing = ref<number | null>(null)
 const images = useImageAttach()
 const sync = useSyncStore()
+const snackbar = useSnackbarStore()
 const labels = useLiveQuery(
   async () => {
     if (!id.value) return []
@@ -257,12 +259,18 @@ function onBlankClick(event: MouseEvent): void {
   else focusBodyEnd(true)
 }
 
-/** Saves what is pending and discards the note if it is empty (SPEC 9, Editor). */
+/**
+ * Saves what is pending and discards the note if it is empty, saying so, as the note would
+ * otherwise just be gone (SPEC 9, Editor).
+ */
 async function finish(): Promise<void> {
   flush()
   await save()
   await checklist.value?.flush()
-  if (id.value && !trashed.value && (await isNoteEmpty(id.value))) await purgeNote(id.value)
+  if (id.value && !trashed.value && (await isNoteEmpty(id.value))) {
+    await purgeNote(id.value)
+    snackbar.show(t('note.discarded'))
+  }
 }
 
 async function convert(to: LocalNote['type']): Promise<void> {

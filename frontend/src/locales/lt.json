@@ -305,6 +305,7 @@
     "archived": "Užrašas suarchyvuotas",
     "unarchived": "Užrašas išarchyvuotas",
     "trashed": "Užrašas perkeltas į šiukšliadėžę",
+    "discarded": "Tuščias užrašas atmestas",
     "restored": "Užrašas atkurtas",
     "copied": "Kopija sukurta",
     "edited": "Redaguota {time}",

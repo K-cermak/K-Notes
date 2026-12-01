@@ -305,6 +305,7 @@
     "archived": "Note archived",
     "unarchived": "Note unarchived",
     "trashed": "Note moved to trash",
+    "discarded": "Empty note discarded",
     "restored": "Note restored",
     "copied": "Copy created",
     "edited": "Edited {time}",

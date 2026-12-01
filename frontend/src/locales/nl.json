@@ -305,6 +305,7 @@
     "archived": "Notitie gearchiveerd",
     "unarchived": "Notitie uit archief gehaald",
     "trashed": "Notitie naar prullenbak verplaatst",
+    "discarded": "Lege notitie verwijderd",
     "restored": "Notitie hersteld",
     "copied": "Kopie gemaakt",
     "edited": "Bewerkt: {time}",

@@ -305,6 +305,7 @@
     "archived": "記事已封存",
     "unarchived": "記事已取消封存",
     "trashed": "記事已移至垃圾桶",
+    "discarded": "已捨棄空白記事",
     "restored": "記事已還原",
     "copied": "已建立副本",
     "edited": "編輯時間：{time}",
