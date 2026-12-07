@@ -35,7 +35,19 @@ beforeAll(async () => {
       { path: '/other', component: page },
     ],
   })
+  // A browser runs the microtasks queued by each popstate listener before calling the next, so the
+  // router's navigation can be over before the layers' own listener runs; jsdom calls them back to
+  // back. Delaying that listener gives the browser's order.
+  const add = window.addEventListener.bind(window)
+  const spy = vi
+    .spyOn(window, 'addEventListener')
+    .mockImplementation((type: string, listener: EventListenerOrEventListenerObject | null) => {
+      const call = (event: Event) =>
+        typeof listener === 'function' ? listener(event) : listener?.handleEvent(event)
+      add(type, type === 'popstate' ? (event) => setTimeout(() => call(event)) : call)
+    })
   installLayers(router)
+  spy.mockRestore()
   await router.push('/')
   await router.isReady()
 })

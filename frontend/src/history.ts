@@ -132,6 +132,10 @@ export function installLayers(target: Router): void {
     if (moving) await moving
   })
   target.afterEach(() => {
+    // Back onto an entry a navigation left behind: the router's own popstate listener comes first
+    // and can finish before onPopState runs, which then needs the entry Back came from to tell
+    // Back from Forward. Remembering the left-behind entry here made Back look like Forward.
+    if (depth() > stack.length) return
     remember()
     if (stack.length > 0) schedule()
   })
