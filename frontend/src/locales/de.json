@@ -434,7 +434,7 @@
     },
     "device": {
       "title": "Dieses Gerät",
-      "intro": "Diese Einstellungen gelten nur für diesen Browser.",
+      "intro": "Diese Einstellungen gelten nur für dieses Gerät.",
       "textSize": "Textgröße",
       "textSizeHint": "Auf iPhone und iPad richtet sich der Text auch nach der Textgröße des Systems.",
       "onDemandHint": "Bilder bleiben auf dem Server, bis du darauf tippst. Spart Daten und Speicherplatz auf dem Gerät.",

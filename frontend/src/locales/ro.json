@@ -434,7 +434,7 @@
     },
     "device": {
       "title": "Acest dispozitiv",
-      "intro": "Aceste setări se aplică doar acestui browser.",
+      "intro": "Aceste setări se aplică doar acestui dispozitiv.",
       "textSize": "Dimensiunea textului",
       "textSizeHint": "Pe iPhone sau iPad, textul urmează și dimensiunea textului setată în sistem.",
       "onDemandHint": "Imaginile rămân pe server până când le atingeți. Economisește date și spațiu pe dispozitiv.",

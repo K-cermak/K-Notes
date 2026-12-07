@@ -434,7 +434,7 @@
     },
     "device": {
       "title": "Ez az eszköz",
-      "intro": "Ezek a beállítások csak erre a böngészőre vonatkoznak.",
+      "intro": "Ezek a beállítások csak erre az eszközre vonatkoznak.",
       "textSize": "Szövegméret",
       "textSizeHint": "iPhone-on és iPaden a szöveg a rendszerben beállított szövegmérethez is igazodik.",
       "onDemandHint": "A képek a szerveren maradnak, amíg rájuk nem koppintasz. Adatforgalmat és tárhelyet takarít meg az eszközön.",

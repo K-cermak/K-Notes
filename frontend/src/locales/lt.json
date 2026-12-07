@@ -434,7 +434,7 @@
     },
     "device": {
       "title": "Šis įrenginys",
-      "intro": "Šie nustatymai taikomi tik šiai naršyklei.",
+      "intro": "Šie nustatymai taikomi tik šiam įrenginiui.",
       "textSize": "Teksto dydis",
       "textSizeHint": "„iPhone“ ar „iPad“ įrenginyje tekstas taip pat prisitaiko prie sistemos teksto dydžio.",
       "onDemandHint": "Vaizdai lieka serveryje, kol jų nepaliesite. Taupomi įrenginio duomenys ir vieta.",

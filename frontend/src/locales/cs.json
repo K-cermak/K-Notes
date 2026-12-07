@@ -434,7 +434,7 @@
     },
     "device": {
       "title": "Toto zařízení",
-      "intro": "Tato nastavení platí jen pro tento prohlížeč.",
+      "intro": "Tato nastavení platí jen pro toto zařízení.",
       "textSize": "Velikost textu",
       "textSizeHint": "Na iPhonu nebo iPadu se text řídí i velikostí textu nastavenou v systému.",
       "onDemandHint": "Obrázky zůstanou na serveru, dokud na ně neklepnete. Šetří to data i místo v zařízení.",

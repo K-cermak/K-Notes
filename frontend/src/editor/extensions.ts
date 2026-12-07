@@ -8,6 +8,7 @@ import Paragraph from '@tiptap/extension-paragraph'
 import Text from '@tiptap/extension-text'
 import Underline from '@tiptap/extension-underline'
 import { Placeholder, UndoRedo } from '@tiptap/extensions'
+import { DashList } from './dashList'
 
 /**
  * Exactly the schema the server accepts (SPEC 4.1). Pasted content outside it, such as lists,
@@ -24,6 +25,7 @@ export function noteExtensions(placeholder: string): Extensions {
     Italic,
     Underline,
     UndoRedo,
+    DashList,
     Placeholder.configure({ placeholder }),
   ]
 }

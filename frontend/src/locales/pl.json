@@ -434,7 +434,7 @@
     },
     "device": {
       "title": "To urządzenie",
-      "intro": "Te ustawienia dotyczą tylko tej przeglądarki.",
+      "intro": "Te ustawienia dotyczą tylko tego urządzenia.",
       "textSize": "Rozmiar tekstu",
       "textSizeHint": "Na iPhonie lub iPadzie tekst dostosowuje się też do rozmiaru tekstu ustawionego w systemie.",
       "onDemandHint": "Obrazy zostają na serwerze, dopóki ich nie stukniesz. Oszczędza to transfer danych i miejsce na urządzeniu.",

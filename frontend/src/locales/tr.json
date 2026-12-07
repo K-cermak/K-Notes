@@ -434,7 +434,7 @@
     },
     "device": {
       "title": "Bu cihaz",
-      "intro": "Bu ayarlar yalnızca bu tarayıcı için geçerlidir.",
+      "intro": "Bu ayarlar yalnızca bu cihaz için geçerlidir.",
       "textSize": "Metin boyutu",
       "textSizeHint": "iPhone veya iPad’de metin, sistemde ayarlanan metin boyutunu da izler.",
       "onDemandHint": "Görseller siz dokunana kadar sunucuda kalır. Cihazda veri ve alan tasarrufu sağlar.",
