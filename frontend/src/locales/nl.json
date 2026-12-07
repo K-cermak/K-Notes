@@ -434,7 +434,7 @@
     },
     "device": {
       "title": "Dit apparaat",
-      "intro": "Deze instellingen gelden alleen voor deze browser.",
+      "intro": "Deze instellingen gelden alleen voor dit apparaat.",
       "textSize": "Tekstgrootte",
       "textSizeHint": "Op een iPhone of iPad volgt de tekst ook de tekstgrootte van het systeem.",
       "onDemandHint": "Afbeeldingen blijven op de server tot je erop tikt. Bespaart data en ruimte op het apparaat.",

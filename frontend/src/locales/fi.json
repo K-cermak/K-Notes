@@ -434,7 +434,7 @@
     },
     "device": {
       "title": "Tämä laite",
-      "intro": "Nämä asetukset koskevat vain tätä selainta.",
+      "intro": "Nämä asetukset koskevat vain tätä laitetta.",
       "textSize": "Tekstin koko",
       "textSizeHint": "iPhonessa ja iPadissa teksti seuraa myös järjestelmän tekstin kokoa.",
       "onDemandHint": "Kuvat pysyvät palvelimella, kunnes napautat niitä. Säästää dataa ja tilaa laitteella.",

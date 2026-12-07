@@ -434,7 +434,7 @@
     },
     "device": {
       "title": "Perangkat ini",
-      "intro": "Setelan ini hanya berlaku untuk browser ini.",
+      "intro": "Setelan ini hanya berlaku untuk perangkat ini.",
       "textSize": "Ukuran teks",
       "textSizeHint": "Di iPhone atau iPad, teks juga mengikuti ukuran teks sistem.",
       "onDemandHint": "Gambar tetap di server hingga Anda mengetuknya. Menghemat kuota data dan ruang penyimpanan di perangkat.",

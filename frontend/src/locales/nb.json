@@ -434,7 +434,7 @@
     },
     "device": {
       "title": "Denne enheten",
-      "intro": "Disse innstillingene gjelder bare for denne nettleseren.",
+      "intro": "Disse innstillingene gjelder bare for denne enheten.",
       "textSize": "Tekststørrelse",
       "textSizeHint": "På iPhone og iPad følger teksten også tekststørrelsen i systemet.",
       "onDemandHint": "Bildene blir liggende på serveren til du trykker på dem. Sparer data og plass på enheten.",

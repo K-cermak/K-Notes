@@ -434,7 +434,7 @@
     },
     "device": {
       "title": "Cet appareil",
-      "intro": "Ces paramètres s’appliquent uniquement à ce navigateur.",
+      "intro": "Ces paramètres s’appliquent uniquement à cet appareil.",
       "textSize": "Taille du texte",
       "textSizeHint": "Sur iPhone ou iPad, le texte suit aussi la taille du texte du système.",
       "onDemandHint": "Les images restent sur le serveur jusqu’à ce que vous les touchiez. Économise des données et de l’espace sur l’appareil.",

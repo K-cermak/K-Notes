@@ -434,7 +434,7 @@
     },
     "device": {
       "title": "See seade",
-      "intro": "Need seaded kehtivad ainult selles brauseris.",
+      "intro": "Need seaded kehtivad ainult selles seadmes.",
       "textSize": "Teksti suurus",
       "textSizeHint": "iPhone’is või iPadis järgib tekst ka süsteemi teksti suurust.",
       "onDemandHint": "Pildid jäävad serverisse, kuni neid puudutad. Säästab seadmes andmesidet ja ruumi.",

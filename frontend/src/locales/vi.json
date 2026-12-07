@@ -434,7 +434,7 @@
     },
     "device": {
       "title": "Thiết bị này",
-      "intro": "Các cài đặt này chỉ áp dụng cho trình duyệt này.",
+      "intro": "Các cài đặt này chỉ áp dụng cho thiết bị này.",
       "textSize": "Cỡ chữ",
       "textSizeHint": "Trên iPhone hoặc iPad, chữ cũng theo cỡ chữ đặt trong hệ thống.",
       "onDemandHint": "Hình ảnh nằm trên máy chủ cho đến khi bạn nhấn vào. Giúp tiết kiệm dữ liệu và dung lượng trên thiết bị.",

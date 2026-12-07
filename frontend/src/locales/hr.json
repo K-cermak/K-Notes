@@ -434,7 +434,7 @@
     },
     "device": {
       "title": "Ovaj uređaj",
-      "intro": "Ove postavke vrijede samo za ovaj preglednik.",
+      "intro": "Ove postavke vrijede samo za ovaj uređaj.",
       "textSize": "Veličina teksta",
       "textSizeHint": "Na iPhone ili iPad uređaju tekst prati i veličinu teksta postavljenu u sustavu.",
       "onDemandHint": "Slike ostaju na poslužitelju dok ih ne dodirnete. Štedi podatkovni promet i prostor na uređaju.",

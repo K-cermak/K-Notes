@@ -434,7 +434,7 @@
     },
     "device": {
       "title": "Ta naprava",
-      "intro": "Te nastavitve veljajo samo za ta brskalnik.",
+      "intro": "Te nastavitve veljajo samo za to napravo.",
       "textSize": "Velikost besedila",
       "textSizeHint": "Na iPhonu ali iPadu besedilo sledi tudi velikosti besedila, nastavljeni v sistemu.",
       "onDemandHint": "Slike ostanejo na strežniku, dokler jih ne tapnete. Tako v napravi prihranite prenos podatkov in prostor.",

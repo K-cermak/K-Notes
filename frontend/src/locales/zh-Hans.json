@@ -434,7 +434,7 @@
     },
     "device": {
       "title": "此设备",
-      "intro": "这些设置仅适用于此浏览器。",
+      "intro": "这些设置仅适用于此设备。",
       "textSize": "文字大小",
       "textSizeHint": "在 iPhone 或 iPad 上，文字还会跟随系统设置的文字大小。",
       "onDemandHint": "图片会保留在服务器上，直到你轻点它们。可为设备节省流量和空间。",

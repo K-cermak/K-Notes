@@ -434,7 +434,7 @@
     },
     "device": {
       "title": "Este dispositivo",
-      "intro": "Estos ajustes solo se aplican a este navegador.",
+      "intro": "Estos ajustes solo se aplican a este dispositivo.",
       "textSize": "Tamaño del texto",
       "textSizeHint": "En un iPhone o iPad, el texto también sigue el tamaño de texto del sistema.",
       "onDemandHint": "Las imágenes se quedan en el servidor hasta que las tocas. Ahorra datos y espacio en el dispositivo.",
