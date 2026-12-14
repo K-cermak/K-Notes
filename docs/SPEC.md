@@ -19,6 +19,7 @@ The app is a web app. On phones it is used as a PWA added to the home screen, wi
 - An optional captcha on sign-in and registration (section 7, added after 0.1.0).
 - Personal API tokens and a small REST API for scripts.
 - Offline-first sync across devices, near-instant when online.
+- Note history: earlier versions of a note's text to look at and restore (section 5.8, added after 0.4.1).
 
 ### Out of scope
 
@@ -80,6 +81,7 @@ The main resources, as a guide to the shape rather than a complete list:
 | Auth | `POST /auth/setup`, `/auth/login`, `/auth/login/totp`, `/auth/logout`, `/auth/register`, `/auth/invite/*`, `/auth/password-reset/*`, `GET /auth/oidc/login`, `GET /auth/oidc/callback`, `GET /auth/captcha/challenge` |
 | Account | `GET` and `PATCH /me`, `/me/password`, `/me/totp/*`, `/me/sessions`, `/me/tokens`, `/me/oidc` |
 | Sync | `POST /sync/push`, `GET /sync/pull`, `GET /sync/events` (section 5.3) |
+| History | `GET /history/{note_id}`, `GET /history/{note_id}/{version_id}`, `POST /history/{note_id}/{version_id}/restore` (section 5.8) |
 | Blobs | `HEAD`, `PUT` and `GET /blobs/{hash}` (section 6) |
 | Notes for tokens | `/notes`, `/labels` (section 8) |
 | Admin | `/admin/users`, `/admin/invites`, `/admin/settings`, `/admin/captcha`, `/admin/status` |
@@ -102,17 +104,18 @@ All settings are environment variables with the neutral prefix `APP_`, so a rena
 
 If `APP_SECRET_KEY` is unset, a random key is generated on first start and stored in `APP_DATA_DIR/secret.key`, so self-hosters do not have to invent one. TOTP secrets are encrypted with a key derived from it, and it signs OIDC state.
 
-Three limits are not environment variables but instance settings an admin changes in the administration, stored in the `settings` table, with these defaults until changed (moved there from environment variables by the owner before 0.1.0):
+Four limits are not environment variables but instance settings an admin changes in the administration, stored in the `settings` table, with these defaults until changed (moved there from environment variables by the owner before 0.1.0):
 
 | Setting | Default | Range | Meaning |
 |---|---|---|---|
 | Delete notes from the trash after | `7` days | 0 to 3650 | Days before trashed notes are purged. `0` disables automatic purging. Shortening it asks for confirmation, as older notes are purged within the hour |
 | Maximum image size | `10` MB | 1 to 100 | Largest accepted image upload. The reverse proxy's body size limit must allow it |
 | Sign people out after inactivity | `180` days | 1 to 3650 | Sliding session lifetime. Long because an offline app should not log people out. A change applies to new sessions and to existing ones the next time they slide forward |
+| Note history | the last `30` versions | off; 1 to 1000 versions; 1 to 3650 days; unlimited | How many earlier versions of each note are kept (section 5.8): the last N versions of each note, versions from the last N days, all of them, or none. Turning it off or keeping fewer asks for confirmation, as the versions beyond the new limit are deleted at once. (Added after 0.4.1.) |
 
 The app must start and be usable with nothing set except `APP_BASE_URL`. Validate configuration at startup and fail with a message that names the variable and the problem.
 
-`GET /api/v1/config` is public and returns what the client needs before login: app name, version, whether first-run setup is still needed, whether registration is open, whether password login and OIDC are enabled, the OIDC button label, trash retention days, the image size limit, and the captcha: its provider, site key and whether sign-in and registration ask for it, or `null` when it is off.
+`GET /api/v1/config` is public and returns what the client needs before login: app name, version, whether first-run setup is still needed, whether registration is open, whether password login and OIDC are enabled, the OIDC button label, trash retention days, the image size limit, whether note history is on, and the captcha: its provider, site key and whether sign-in and registration ask for it, or `null` when it is off.
 
 ## 4. Data model
 
@@ -160,7 +163,8 @@ Every synced row has these bookkeeping columns in addition to its own fields:
 - **recovery_codes**: `user_id`, `code_hash`, `used_at`.
 - **blobs**: (`user_id`, `hash`) primary key, `size`, `mime`, `created_at`.
 - **applied_ops**: (`user_id`, `op_id`) primary key, `result`, `created_at`. Makes pushes idempotent. Rows older than 30 days are pruned.
-- **settings**: key and value. Holds `registration_enabled`, `default_storage_limit_bytes`, the instance limits `trash_retention_days`, `max_image_mb` and `session_days`, and `captcha` (JSON with the provider, where it applies, the site key and the secret key); a missing key means the default.
+- **note_versions**: `id`, `user_id`, `note_id`, `saved_at` (when the version was recorded, which is when the state was replaced), `edited_at` (the note's `updated_at` in that state), `device` (the device whose change replaced it), `data` (JSON: `type`, `title`, `content`, and `items` as text and checked flag in order). Section 5.8.
+- **settings**: key and value. Holds `registration_enabled`, `default_storage_limit_bytes`, the instance limits `trash_retention_days`, `max_image_mb`, `session_days`, `history_mode` (`off`, `versions`, `days` or `unlimited`) and `history_limit`, and `captcha` (JSON with the provider, where it applies, the site key and the secret key); a missing key means the default.
 
 ### 4.1 Rich text
 
@@ -307,6 +311,29 @@ Local Dexie tables: `notes`, `checklistItems`, `labels`, `noteLabels`, `attachme
 A background task runs hourly and purges notes whose `trashed_at` is older than the trash period set by an admin (section 3; never when it is `0`). Purging goes through the merge service like a client `purge` op, so other devices learn about it through a normal pull. "Delete forever" and "Empty trash" in the UI are `purge` ops.
 
 After purging, delete blob files that no live attachment of that user references any more.
+
+### 5.8 Note history
+
+Added after 0.4.1 at the owner's request, to bring back text that was overwritten by mistake.
+
+**What a version holds.** The note's type, title, rich text and checklist items (text and checked flag, in order) as they were at one moment. Images, labels, colour, pin, archive and trash state are not part of it, and restoring a version leaves them as they are. Images are left out because blob files are deleted once no live attachment references them (5.7). Versions do not count towards the storage quota.
+
+**When a version is recorded.** On the server, in the merge service, as part of a push batch (or any other batch). The batch already snapshots every note it touches before the change (5.5). After the batch, for each such note whose type, title, text or checklist items (text, checked, order, added or removed) changed, the snapshot becomes a version when either holds:
+
+- the device of this batch is not the device that recorded the note's newest version, or, when the note has no version yet, not the device of the newest edit to its title, text or type; this always keeps the text a device is about to overwrite on another device's behalf;
+- the newest version is older than 10 minutes, or, without a version, the newest edit to the title, text or type is.
+
+So a stretch of typing on one device produces one version every 10 minutes at most, not one per autosave. A snapshot equal to the newest version is not recorded again. Conflict copies (5.5) are new notes and start without history. Nothing is recorded while history is off.
+
+**Keeping.** After a version is recorded, the note's versions beyond the limit are deleted: past the newest N, or older than N days. The hourly task (5.7) applies the day limit to all notes, and so does a change of the setting, which also deletes every version when history is turned off. Purging a note deletes its versions. Versions live only on the server; they are not synced.
+
+**Endpoints** (signed-in session only, not reachable with an API token; a note or version of another user is 404; while history is off they answer 404 `history_off`):
+
+- `GET /history/{note_id}`: the note's versions, newest first: `id`, `edited_at`, `saved_at`, `type`, `title` and a short plain-text preview.
+- `GET /history/{note_id}/{version_id}`: one version in full.
+- `POST /history/{note_id}/{version_id}/restore` with `{ "device_id": "uuid" }`: makes the version the note's current text. It runs in the merge service as one batch under the caller's device ID: it first records the current state as a version (whatever the 10-minute rule says, unless it equals the newest version), then sets the type, title and text with ops based on the note's current `seq`, and for a checklist replaces the items (the current ones are purged and the version's are created with new IDs, as a tombstone cannot be revived). Other devices learn about it through a normal pull. Restoring a note in the trash is refused with `note_trashed`.
+
+**Client.** The editor's more menu has "Version history" while history is on (from `/config`) and the note has reached the server. It opens a dialog that lists the versions with their edit time, newest first, and shows the chosen one read-only; "Restore" asks for confirmation, writes what the editor holds, syncs, restores and syncs again. It needs a connection, as versions are not stored on the device; offline the dialog says so. Restoring needs the note's changes to have reached the server first, so that the restore is not overwritten by them; if they cannot be sent, restoring is refused with a message.
 
 ## 6. Images
 
@@ -494,12 +521,13 @@ Times (the "Edited" timestamp, sync status, sessions, tokens) use a 24-hour cloc
 - **Labels**: "Edit labels" dialog to create, rename and delete. A label picker with a filter field and "Create '<text>'" on notes and in bulk actions. Deleting a label removes it from notes and keeps the notes.
 - **Undo**: archiving, trashing, removing a label from a note and deleting a label show a snackbar at the bottom left with an Undo action for a few seconds. On phones the snackbar spans the bottom of the screen and the floating buttons move up above it while it shows.
 - **Make a copy** duplicates a note with its items, labels and image references.
+- **Version history** of a note, from the editor's more menu (section 5.8).
 - **Keyboard**: `c` new note, `l` new checklist, `/` focus search, `Esc` close editor or clear selection, `Ctrl/Cmd+Enter` close editor.
 - **Image viewer gestures**: on touch screens a swipe sideways goes to the next or previous photo and a swipe down closes the viewer, with the photo following the finger, but not while the photo is pinched larger, where a finger pans it.
 - **Back swipe in the iOS Home Screen app**: that app has no system back gesture, so a swipe from the left edge (the right one in right-to-left languages) closes the editor and leaves settings and the administration, as their own back arrows do. The in-app back controls stay.
 - **Back on phones**: on touch screens the system Back gesture closes the topmost transient layer (drawer, selection, sheet, dialog, image viewer) before it navigates. Each open layer has a history entry with the same URL; a layer closed another way removes its entry again, so the next Back goes straight to the previous page. A desktop's Back goes through the pages as before.
 - **Trash view**: a notice saying notes are deleted after N days (from `/config`; hidden when purging is off) and an "Empty trash" button. Cards offer restore and delete forever.
-- **Settings**: theme, language, default view, time format, text size, download images on demand and the space the app takes on this device, account storage use, display name, password change, TOTP, OIDC link and unlink, sessions, API tokens. Admins also see user management with storage quotas, the registration toggle, the captcha, the default storage quota, the instance limits from section 3 and instance status.
+- **Settings**: theme, language, default view, time format, text size, download images on demand and the space the app takes on this device, account storage use, display name, password change, TOTP, OIDC link and unlink, sessions, API tokens. Admins also see user management with storage quotas, the registration toggle, the captcha, the default storage quota, the instance limits from section 3 (including note history) and instance status.
 - **Internationalisation**: all UI text is written in `frontend/src/locales/en.json` and used through vue-i18n; English is the source and the fallback. The app ships every language listed in `frontend/src/locales/index.ts`, each as a JSON file with the same keys as `en.json`. Adding a language must need nothing more than a new JSON file and one entry in that list, which gives the code, the English and the native name, the plural categories and, for right-to-left scripts, the direction. (Many languages added by the owner in 0.3.)
   - **Choosing.** The chosen language is saved in the profile as `locale`. Its default, `system`, follows the device: the first of the browser's preferred languages the app has, matched exactly, then by script and region (`zh-TW` gives Traditional Chinese, `pt` Brazilian Portuguese), then by base language, else English. The sign-in pages, which have no profile yet, follow the device the same way. The language picker offers "Same as the device" first, then the languages sorted by English name and shown as the English name and the native one ("Czech - čeština"); English is shown once.
   - **Plurals.** Plural messages have one form per plural category the language uses for whole numbers, in CLDR order (zero, one, two, few, many, other), as listed for the language. The form is picked with `Intl.PluralRules`; a category the list leaves out falls back to `other`.
@@ -535,6 +563,6 @@ Times (the "Edited" timestamp, sync status, sessions, tokens) use a 24-hour cloc
 
 ## 12. Testing
 
-- **pytest**: every merge rule in 5.4 and 5.5 as separate cases (clean apply, concurrent content edit with each side winning, same-device follow-up op, non-content field, tombstones, idempotent replay, one copy per note per batch, label name collision); pull windowing; trash purge and blob cleanup; auth flows including first-run setup, invites, reset links, the admin guards, TOTP, OIDC against a fake provider, the captcha against fake verification endpoints and with real ALTCHA solutions, and token scopes; user isolation (one user can never read or write another's rows or blobs, and gets 404 for them).
+- **pytest**: every merge rule in 5.4 and 5.5 as separate cases (clean apply, concurrent content edit with each side winning, same-device follow-up op, non-content field, tombstones, idempotent replay, one copy per note per batch, label name collision); pull windowing; trash purge and blob cleanup; note history (when a version is recorded, each way of keeping versions, restore); auth flows including first-run setup, invites, reset links, the admin guards, TOTP, OIDC against a fake provider, the captcha against fake verification endpoints and with real ALTCHA solutions, and token scopes; user isolation (one user can never read or write another's rows or blobs, and gets 404 for them).
 - **Vitest** with `fake-indexeddb`: outbox coalescing, applying pulled rows under pending ops, the sync cycle order, retry and `401` handling, image processing decisions, search normalisation.
 - **Playwright**: first-run setup and first note; two browser contexts where a change in one appears in the other; an offline edit that syncs after reconnecting (`context.setOffline`); a concurrent offline edit of the same note that produces a conflict copy; attaching an image offline; reload while offline; signing in with ALTCHA turned on.
