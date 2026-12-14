@@ -29,4 +29,5 @@ class PublicConfig(BaseModel):
     oidc_provider_name: str
     trash_retention_days: int
     max_image_mb: int
+    history_enabled: bool = Field(description="Whether notes keep earlier versions (SPEC 5.8)")
     captcha: PublicCaptcha | None = Field(description="None when no captcha is configured")

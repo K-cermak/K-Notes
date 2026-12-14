@@ -7,7 +7,7 @@ from pathlib import Path
 
 from fastapi import FastAPI
 
-from app.api import admin, auth, blobs, me, notes, oidc, public, sync
+from app.api import admin, auth, blobs, history, me, notes, oidc, public, sync
 from app.branding import REPO_ROOT, get_branding
 from app.config import Settings, load_settings
 from app.db import Database
@@ -42,6 +42,7 @@ def run_maintenance(app: FastAPI, *, clean_up: bool) -> None:
     settings: Settings = app.state.settings
     with db.writer() as session:
         changed = maintenance.purge_expired_trash(session)
+        maintenance.prune_history(session)
         blob_store.clean_up(session, settings)
         if clean_up:
             maintenance.clean_up(session)
@@ -103,6 +104,7 @@ def create_app(settings: Settings | None = None, static_dir: Path | None = None)
         me.router,
         admin.router,
         sync.router,
+        history.router,
         blobs.router,
         notes.router,
         oidc.router,

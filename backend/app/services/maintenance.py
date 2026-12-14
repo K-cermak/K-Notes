@@ -4,7 +4,7 @@ from sqlalchemy import delete, or_, select
 from sqlalchemy.orm import Session
 
 from app.models import AppliedOp, AuthSession, Invite, Note, User
-from app.services import clock, limits, merge
+from app.services import clock, history, limits, merge
 from app.services.clock import DAY_MS
 
 logger = logging.getLogger(__name__)
@@ -39,6 +39,12 @@ def purge_expired_trash(db: Session) -> dict[str, int]:
     if expired:
         logger.info("Purged %d notes from the trash", len(expired))
     return changed
+
+
+def prune_history(db: Session) -> None:
+    """Hourly: versions past the day limit of note history (SPEC 5.8)."""
+    history.prune_all(db)
+    db.commit()
 
 
 def clean_up(db: Session) -> None:
