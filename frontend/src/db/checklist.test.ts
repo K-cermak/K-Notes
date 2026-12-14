@@ -51,6 +51,18 @@ describe('checklist repository', () => {
     expect(ops[0]!.fields).toEqual({ position: 'Zz', checked: true, text: 'Oat milk' })
   })
 
+  it('sends the version typed text was based on', async () => {
+    const db = testDatabase()
+    const id = await createNote({ type: 'checklist' }, db)
+    const [item] = await addItems(id, ['Milk'], null, db)
+    await db.checklistItems.update(item!, { serverSeq: 12 })
+    await db.outbox.clear()
+    await updateItem(item!, { text: 'Oat milk' }, db, 4)
+    expect(await db.outbox.where('entity').equals('checklist_item').toArray()).toEqual([
+      expect.objectContaining({ baseSeq: 4, fields: { text: 'Oat milk' } }),
+    ])
+  })
+
   it('forgets a removed item the server never saw', async () => {
     const db = testDatabase()
     const id = await createNote({ type: 'checklist' }, db)

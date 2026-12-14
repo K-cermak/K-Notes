@@ -101,10 +101,12 @@ export async function addItems(
   })
 }
 
+/** Writes the changed fields of an item; `basedOn` works as in updateNote(). */
 export async function updateItem(
   id: string,
   patch: ItemPatch,
   db: NotesDatabase = defaultDb,
+  basedOn?: number,
 ): Promise<void> {
   await db.transaction('rw', tables(db), async () => {
     const item = await db.checklistItems.get(id)
@@ -116,7 +118,7 @@ export async function updateItem(
     ) as ItemPatch
     if (Object.keys(changed).length === 0) return
     await db.checklistItems.update(id, changed)
-    await enqueueUpsert(db, 'checklist_item', id, changed, item.serverSeq)
+    await enqueueUpsert(db, 'checklist_item', id, changed, basedOn ?? item.serverSeq)
     if ('text' in changed || 'checked' in changed) await touch(db, item.note_id)
   })
 }

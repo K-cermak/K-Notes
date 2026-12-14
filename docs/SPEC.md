@@ -278,7 +278,9 @@ The result: the original note holds the winning values and the copy holds the st
 
 Local Dexie tables: `notes`, `checklistItems`, `labels`, `noteLabels`, `attachments`, `blobs`, `outbox`, `meta` (cursor, device ID, user ID, device settings such as images on demand and the text size, a cached copy of the profile settings).
 
-**Writing.** A repository function applies the change to the local row and appends an op to `outbox` in one transaction. If an unsent op for the same entity already exists, merge the new fields into it and keep its original `base_seq`, instead of appending. Text input is debounced (about 800 ms) before it reaches the repository, and flushed immediately when the editor closes or the page is hidden.
+**Writing.** A repository function applies the change to the local row and appends an op to `outbox` in one transaction. If an unsent op for the same entity already exists, merge the new fields into it and keep the older of the two `base_seq` values, instead of appending. Text input is debounced (about 800 ms) before it reaches the repository, and flushed immediately when the editor closes or the page is hidden.
+
+**Editors.** An open editor writes only what the user typed: closing or leaving it writes nothing when nothing was typed. Changes pulled from other devices show up in an open editor whenever it holds no unwritten typing, including while the cursor is in it. The editor remembers the server version (`seq`) of the text it shows and sends that as the `base_seq` of what is typed into it, not the version the local row holds by the time the text is written; typing into a text that another device has changed in the meantime is then settled as a concurrent write with a conflict copy (5.4, 5.5) instead of silently replacing that change. (Fixed after 0.4.1: an editor left open on a device that was asleep wrote its old text back when it was closed.)
 
 **Sync cycle.** One cycle at a time, never in parallel:
 

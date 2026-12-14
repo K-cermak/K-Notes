@@ -82,18 +82,19 @@ function enqueue(task: () => Promise<unknown>): Promise<void> {
   return queue
 }
 
-const drafts = reactive(new Map<string, string>())
+/** Typed text not written yet, with the server version of the item it was typed into. */
+const drafts = reactive(new Map<string, { text: string; basedOn: number }>())
 async function writeDrafts(): Promise<void> {
   const entries = [...drafts]
   drafts.clear()
-  for (const [id, text] of entries) await updateItem(id, { text })
+  for (const [id, { text, basedOn }] of entries) await updateItem(id, { text }, undefined, basedOn)
 }
 const { schedule, flush: flushTimer } = useDebouncedSave(() => enqueue(writeDrafts))
 
-function takeDraft(id: string): { text?: string } {
-  const text = drafts.get(id)
+function takeDraft(id: string): { text?: string; basedOn?: number } {
+  const draft = drafts.get(id)
   drafts.delete(id)
-  return text === undefined ? {} : { text }
+  return draft ?? {}
 }
 
 const rows = new Map<string, Row>()
@@ -130,14 +131,15 @@ function insert(noteId: string, afterId: string | null, texts: string[], caret: 
   void focusItem(last.id, caret)
 }
 
-function onText(id: string, text: string): void {
-  drafts.set(id, text)
+function onText(id: string, text: string, basedOn: number): void {
+  drafts.set(id, { text, basedOn: drafts.get(id)?.basedOn ?? basedOn })
   schedule()
 }
 
 function change(item: LocalChecklistItem, patch: ItemPatch): void {
-  const fields = { ...patch, ...takeDraft(item.id) }
-  void enqueue(() => updateItem(item.id, fields))
+  const { text, basedOn } = takeDraft(item.id)
+  const fields = text === undefined ? patch : { ...patch, text }
+  void enqueue(() => updateItem(item.id, fields, undefined, basedOn))
 }
 
 function onRemove(item: LocalChecklistItem): void {
@@ -164,7 +166,7 @@ function onSplit(
   rest: string[],
   caret: 'start' | 'end',
 ): void {
-  onText(item.id, first)
+  onText(item.id, first, item.serverSeq)
   insert(item.note_id, item.id, rest, caret)
 }
 
@@ -256,7 +258,7 @@ defineExpose({
         :item="item"
         :readonly="readonly"
         :dirty="drafts.has(item.id)"
-        @text="(text) => onText(item.id, text)"
+        @text="(text, basedOn) => onText(item.id, text, basedOn)"
         @check="(value) => change(item, { checked: value })"
         @remove="onRemove(item)"
         @remove-back="onRemoveBack(item, unchecked)"
@@ -313,7 +315,7 @@ defineExpose({
           :item="item"
           :readonly="readonly"
           :dirty="drafts.has(item.id)"
-          @text="(text) => onText(item.id, text)"
+          @text="(text, basedOn) => onText(item.id, text, basedOn)"
           @check="(value) => change(item, { checked: value })"
           @remove="onRemove(item)"
           @remove-back="onRemoveBack(item, checked)"

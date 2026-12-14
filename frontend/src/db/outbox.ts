@@ -24,8 +24,11 @@ export async function enqueueUpsert(
   if (last?.kind === 'upsert') {
     // A new op_id: the old one may already have been applied, and a replay of it would be answered
     // from the server's record of that op without applying the fields merged in since.
+    // The older base is kept: an edit based on an older version than the op it joins must still be
+    // seen as concurrent with what other devices wrote since.
     await db.outbox.update(last.seq, {
       fields: { ...last.fields, ...fields },
+      baseSeq: Math.min(last.baseSeq, baseSeq),
       editedAt: now,
       opId: crypto.randomUUID(),
     })

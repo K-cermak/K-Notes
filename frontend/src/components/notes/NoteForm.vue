@@ -82,7 +82,6 @@ const draft = ref<{ type: LocalNote['type']; color: NoteColor; pinned: boolean }
   pinned: false,
 })
 const title = ref('')
-let focused = false
 
 const noteType = computed(() => note.value?.type ?? draft.value.type)
 const color = computed(() => note.value?.color ?? draft.value.color)
@@ -112,12 +111,8 @@ function createEditor(content: JSONContent, editable: boolean): void {
     editable,
     // Tiptap would add a <style> element, which the Content Security Policy blocks; main.css has the rules.
     injectCSS: false,
-    onUpdate: () => schedule(),
-    onFocus: () => (focused = true),
-    onBlur: () => {
-      focused = false
-      flush()
-    },
+    onUpdate: onEdit,
+    onBlur: () => flush(),
     editorProps: { attributes: { 'aria-label': t('note.body'), 'data-testid': 'editor-body' } },
   })
   if (props.autofocus && noteType.value === 'text') focusBodyEnd()
@@ -147,6 +142,21 @@ function focusBodyEnd(force = false): void {
 // mistaken for changes from another device.
 let lastSaved = { title: '', content: '' }
 
+// Only typing is written: a form that wrote whatever it showed would, on closing, put back the text
+// it had shown before another device changed the note.
+let dirty = false
+let writing = false
+
+// The server version of the note that the title and text shown here come from. A write sends it as
+// its base_seq, so typing into a text that another device has changed in the meantime is settled as
+// a conflict on the server (SPEC 5.4, 5.5) rather than silently replacing that change.
+let basedOn = 0
+
+function onEdit(): void {
+  dirty = true
+  schedule()
+}
+
 // An existing note is read-only until it has loaded: saving before that would overwrite it with
 // the empty form.
 const loaded = ref(props.noteId === null)
@@ -158,16 +168,27 @@ function bodyContent(): RichDoc {
 }
 
 async function write(): Promise<void> {
-  if (!loaded.value) return
-  const content = bodyContent()
-  lastSaved = { title: title.value, content: JSON.stringify(content) }
-  if (id.value) {
-    await updateNote(
-      id.value,
-      noteType.value === 'checklist' ? { title: title.value } : { title: title.value, content },
-    )
-  } else if (title.value.trim() || (noteType.value === 'text' && editor.value?.getText().trim())) {
-    await create(content)
+  if (!loaded.value || !dirty) return
+  dirty = false
+  writing = true
+  try {
+    const content = bodyContent()
+    lastSaved = { title: title.value, content: JSON.stringify(content) }
+    if (id.value) {
+      await updateNote(
+        id.value,
+        noteType.value === 'checklist' ? { title: title.value } : { title: title.value, content },
+        undefined,
+        basedOn,
+      )
+    } else if (
+      title.value.trim() ||
+      (noteType.value === 'text' && editor.value?.getText().trim())
+    ) {
+      await create(content)
+    }
+  } finally {
+    writing = false
   }
 }
 
@@ -192,12 +213,12 @@ function save(): Promise<void> {
   return queue
 }
 
-const { schedule, flush, pending } = useDebouncedSave(save)
+const { schedule, flush } = useDebouncedSave(save)
 
 if (props.noteId === null) createEditor(editorContent(emptyDoc()), true)
 
-// Loads the note into a new editor; after that, changes from other devices show up unless the user
-// is typing here.
+// Loads the note into a new editor; after that, changes from other devices show up unless there is
+// typing here that has not been written yet, even while the cursor is in the note.
 watch(
   note,
   (value) => {
@@ -207,19 +228,23 @@ watch(
     if (!instance) {
       title.value = value.title
       lastSaved = { title: value.title, content }
+      basedOn = value.serverSeq
       loaded.value = true
       createEditor(editorContent(value.content), value.trashed_at == null)
       return
     }
     instance.setEditable(value.trashed_at == null, false)
-    if (pending() || focused) return
+    if (dirty || writing) return
     if (value.title !== lastSaved.title) title.value = value.title
     if (content !== lastSaved.content && content !== JSON.stringify(instance.getJSON())) {
+      const { from, to } = instance.state.selection
       instance.commands.setContent(editorContent(value.content), { emitUpdate: false })
       // setContent leaves the whole document selected, so the next keystroke would replace it.
-      instance.commands.setTextSelection(0)
+      const end = instance.state.doc.content.size
+      instance.commands.setTextSelection({ from: Math.min(from, end), to: Math.min(to, end) })
     }
     lastSaved = { title: value.title, content }
+    basedOn = value.serverSeq
   },
   { immediate: true },
 )
@@ -384,10 +409,9 @@ defineExpose({ finish, color, loaded })
           maxlength="1000"
           enterkeyhint="next"
           data-testid="editor-title"
-          @input="schedule"
+          @input="onEdit"
           @keydown.enter="onTitleEnter"
-          @focus="focused = true"
-          @blur="((focused = false), flush())"
+          @blur="flush()"
         />
         <!-- v-show: the editor keeps its instance while the note is a checklist. -->
         <EditorContent v-show="noteType === 'text'" :editor="editor" class="col-span-2 pb-2" />
