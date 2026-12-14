@@ -32,6 +32,7 @@ Self-hosted notes with the layout and habits of Google Keep: quick notes, checkl
 - Labels, twelve note colours, pinning, archive, trash, and search that ignores case and accents.
 - Grid and list view, drag to reorder, select several notes for bulk actions.
 - Works offline: create, edit, reorder and delete without a connection; changes sync when it comes back. Edits of the same note on two offline devices never overwrite each other silently: the losing version is kept as a conflict copy.
+- Version history: earlier versions of a note's text are kept on the server and can be restored, for example after overwriting a note by mistake.
 - Several accounts, each with private notes: invite people by link, or open registration.
 - Password login with optional two-step verification (TOTP), optional single sign-on through any OIDC provider.
 - An optional captcha on sign-in, registration or both: Google reCAPTCHA v2, Cloudflare Turnstile, hCaptcha, or ALTCHA, which runs on your own server.
@@ -93,7 +94,7 @@ All settings are environment variables. Only `APP_BASE_URL` is required. The ser
 | `APP_TRUSTED_PROXIES` | | Comma-separated addresses or networks of reverse proxies whose `X-Forwarded-For` is believed, for the client address in logs and sign-in throttling |
 | `APP_LOG_LEVEL` | `info` | `debug`, `info`, `warning`, `error` or `critical` |
 
-Open registration, the captcha, storage limits per user, how long notes stay in the trash (7 days at first), the largest image (10 MB) and how long a sign-in lasts without use (180 days) are set by an administrator in the app, not here.
+Open registration, the captcha, storage limits per user, how long notes stay in the trash (7 days at first), the largest image (10 MB), how long a sign-in lasts without use (180 days) and how many earlier versions of each note are kept (the last 30) are set by an administrator in the app, not here.
 
 ### Single sign-on (OIDC)
 

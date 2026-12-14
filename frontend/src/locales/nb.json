@@ -210,6 +210,22 @@
       "mb": "Grense i MB",
       "defaultLabel": "Standardgrense per bruker (MB)",
       "defaultHint": "La stå tomt for ubegrenset. Administratorer har aldri noen grense."
+    },
+    "history": {
+      "title": "Notatlogg",
+      "description": "Tidligere versjoner av notater lagres på serveren, slik at tekst som er overskrevet ved en feil, kan hentes tilbake. Bilder er ikke en del av en versjon.",
+      "mode": "Behold",
+      "modes": {
+        "off": "Ingen versjoner (loggen er av)",
+        "versions": "Et antall versjoner av hvert notat",
+        "days": "Versjoner fra et antall dager",
+        "unlimited": "Alle versjoner"
+      },
+      "versionsLabel": "Versjoner av hvert notat",
+      "daysLabel": "Dager",
+      "deleteTitle": "Vil du slette tidligere versjoner av notater?",
+      "deleteOff": "Alle lagrede versjoner av alle notater slettes.",
+      "deleteFewer": "Versjoner utover den nye grensen slettes med en gang."
     }
   },
   "errors": {
@@ -313,7 +329,8 @@
     "openOriginal": "Åpne originalen",
     "dismissConflict": "Ignorer",
     "showCheckboxes": "Vis avmerkingsbokser",
-    "hideCheckboxes": "Skjul avmerkingsbokser"
+    "hideCheckboxes": "Skjul avmerkingsbokser",
+    "history": "Versjonslogg"
   },
   "checklist": {
     "item": "Listepunkt",
@@ -551,5 +568,16 @@
     "title": "Captcha",
     "failed": "Kunne ikke laste inn captchaen.",
     "retry": "Prøv igjen"
+  },
+  "history": {
+    "title": "Versjonslogg",
+    "allVersions": "Alle versjoner",
+    "empty": "Ingen tidligere versjoner ennå. En versjon lagres når notatet endres på en annen enhet, eller etter en pause i redigeringen.",
+    "offline": "Versjonsloggen trenger tilkobling til serveren.",
+    "restore": "Gjenopprett",
+    "restoreTitle": "Vil du gjenopprette denne versjonen?",
+    "restoreMessage": "Teksten i notatet erstattes med denne versjonen. Den nåværende teksten blir i loggen.",
+    "restored": "Versjonen er gjenopprettet",
+    "unsent": "Endringer i dette notatet har ikke nådd serveren ennå. Prøv igjen når de er synkronisert."
   }
 }

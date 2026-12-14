@@ -210,6 +210,22 @@
       "mb": "Limite em MB",
       "defaultLabel": "Limite predefinido por utilizador (MB)",
       "defaultHint": "Deixe vazio para ilimitado. Os administradores nunca têm limite."
+    },
+    "history": {
+      "title": "Histórico de notas",
+      "description": "As versões anteriores das notas são guardadas no servidor, para que um texto substituído por engano possa ser recuperado. As imagens não fazem parte de uma versão.",
+      "mode": "Guardar",
+      "modes": {
+        "off": "Nenhuma versão (histórico desativado)",
+        "versions": "Um número de versões de cada nota",
+        "days": "Versões de um número de dias",
+        "unlimited": "Todas as versões"
+      },
+      "versionsLabel": "Versões de cada nota",
+      "daysLabel": "Dias",
+      "deleteTitle": "Eliminar versões anteriores das notas?",
+      "deleteOff": "Todas as versões guardadas de todas as notas serão eliminadas.",
+      "deleteFewer": "As versões acima do novo limite serão eliminadas de imediato."
     }
   },
   "errors": {
@@ -313,7 +329,8 @@
     "openOriginal": "Abrir original",
     "dismissConflict": "Ignorar",
     "showCheckboxes": "Mostrar caixas de verificação",
-    "hideCheckboxes": "Ocultar caixas de verificação"
+    "hideCheckboxes": "Ocultar caixas de verificação",
+    "history": "Histórico de versões"
   },
   "checklist": {
     "item": "Item da lista",
@@ -551,5 +568,16 @@
     "title": "Captcha",
     "failed": "Não foi possível carregar o captcha.",
     "retry": "Tentar novamente"
+  },
+  "history": {
+    "title": "Histórico de versões",
+    "allVersions": "Todas as versões",
+    "empty": "Ainda não há versões anteriores. É guardada uma versão quando a nota é alterada noutro dispositivo ou após uma pausa na edição.",
+    "offline": "O histórico de versões precisa de ligação ao servidor.",
+    "restore": "Restaurar",
+    "restoreTitle": "Restaurar esta versão?",
+    "restoreMessage": "O texto da nota será substituído por esta versão. O texto atual fica no histórico.",
+    "restored": "Versão restaurada",
+    "unsent": "As alterações a esta nota ainda não chegaram ao servidor. Tente novamente quando estiverem sincronizadas."
   }
 }

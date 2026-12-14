@@ -18,6 +18,7 @@ import { useDebouncedSave } from '@/composables/useDebouncedSave'
 import { useLiveQuery } from '@/composables/useLiveQuery'
 import { useImageAttach } from '@/composables/useImageAttach'
 import { useNoteActions } from '@/composables/useNoteActions'
+import { useInstanceStore } from '@/stores/instance'
 import { useSnackbarStore } from '@/stores/snackbar'
 import { useSyncStore } from '@/stores/sync'
 import ImageCollage from '@/components/images/ImageCollage.vue'
@@ -26,6 +27,7 @@ import { iconButton } from '@/components/ui/menu'
 import ChecklistEditor from './ChecklistEditor.vue'
 import ColorPicker from './ColorPicker.vue'
 import FormatMenu from './FormatMenu.vue'
+import NoteHistoryDialog from './NoteHistoryDialog.vue'
 import NoteMenu from './NoteMenu.vue'
 import LabelChips from '@/components/labels/LabelChips.vue'
 import LabelPicker from '@/components/labels/LabelPicker.vue'
@@ -71,6 +73,12 @@ const labels = useLiveQuery(
   id,
 )
 const picking = ref(false)
+const instance = useInstanceStore()
+const historyOpen = ref(false)
+// Versions are kept on the server, so a note that has not reached it has none yet.
+const hasHistory = computed(
+  () => !!instance.config?.history_enabled && (note.value?.serverSeq ?? 0) > 0,
+)
 
 // The menu closes first and hands focus back to its button; the picker opens after that.
 function pickLabels(): void {
@@ -294,19 +302,21 @@ function onBlankClick(event: MouseEvent): void {
  * otherwise just be gone (SPEC 9, Editor).
  */
 async function finish(): Promise<void> {
-  flush()
-  await save()
-  await checklist.value?.flush()
+  await writePending()
   if (id.value && !trashed.value && (await isNoteEmpty(id.value))) {
     await purgeNote(id.value)
     snackbar.show(t('note.discarded'))
   }
 }
 
-async function convert(to: LocalNote['type']): Promise<void> {
+async function writePending(): Promise<void> {
   flush()
   await save()
   await checklist.value?.flush()
+}
+
+async function convert(to: LocalNote['type']): Promise<void> {
+  await writePending()
   if (id.value) await convertNote(id.value, to)
   else draft.value.type = to
 }
@@ -496,7 +506,9 @@ defineExpose({ finish, color, loaded })
         <NoteMenu
           :trashed="false"
           :checklist="noteType === 'checklist'"
+          :history="hasHistory"
           @convert="convert"
+          @history="historyOpen = true"
           @trash="run(actions.trash)"
           @copy="run(actions.copy)"
           @labels="pickLabels"
@@ -507,6 +519,12 @@ defineExpose({ finish, color, loaded })
         :trashed="true"
         @restore="run(actions.restore)"
         @purge="note && actions.purge(note.id).then((done) => done && emit('close'))"
+      />
+      <NoteHistoryDialog
+        v-if="id && hasHistory"
+        v-model:open="historyOpen"
+        :note-id="id"
+        :prepare="writePending"
       />
       <!-- Phones have no room for it next to the buttons; it sits under the content there. -->
       <span class="ui-meta ms-auto hidden px-2 sm:inline" data-testid="edited">{{ edited }}</span>

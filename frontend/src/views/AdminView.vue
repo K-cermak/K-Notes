@@ -82,6 +82,60 @@ function showLimits(s: InstanceSettings): void {
     session_days: String(s.session_days),
   }
   savedRetention.value = s.trash_retention_days
+  showHistory(s)
+}
+
+type HistoryMode = InstanceSettings['history_mode']
+const HISTORY_MODES: HistoryMode[] = ['off', 'versions', 'days', 'unlimited']
+const HISTORY_MAX = { versions: 1000, days: 3650 } as const
+const historyForm = ref<{ mode: HistoryMode; limit: string }>({ mode: 'versions', limit: '' })
+const savedHistory = ref<{ mode: HistoryMode; limit: number } | null>(null)
+const historyError = ref<string | null>(null)
+const historySave = useSubmit()
+
+function showHistory(s: InstanceSettings): void {
+  historyForm.value = { mode: s.history_mode, limit: String(s.history_limit) }
+  savedHistory.value = { mode: s.history_mode, limit: s.history_limit }
+}
+
+/** The confirmation message when the new setting deletes kept versions, or null when it does not. */
+function historyLoss(mode: HistoryMode, limit: number): string | null {
+  const saved = savedHistory.value
+  if (!saved || saved.mode === 'off' || mode === 'unlimited') return null
+  if (mode === 'off') return i18n.t('admin.history.deleteOff')
+  if (saved.mode === mode && limit >= saved.limit) return null
+  return i18n.t('admin.history.deleteFewer')
+}
+
+async function saveHistory(): Promise<void> {
+  const { mode } = historyForm.value
+  historyError.value = null
+  let limit = savedHistory.value?.limit ?? 30
+  if (mode === 'versions' || mode === 'days') {
+    const text = historyForm.value.limit.trim()
+    limit = Number(text)
+    const max = HISTORY_MAX[mode]
+    if (!text || !Number.isInteger(limit) || limit < 1 || limit > max) {
+      historyError.value = i18n.t('admin.limits.range', { min: 1, max })
+      return
+    }
+  }
+  const loss = historyLoss(mode, limit)
+  if (loss) {
+    const sure = await confirm.ask({
+      title: i18n.t('admin.history.deleteTitle'),
+      message: loss,
+      confirmLabel: i18n.t('admin.limits.shortenConfirm'),
+      danger: true,
+    })
+    if (!sure) return
+  }
+  await historySave.run(async () => {
+    const body = { history_mode: mode, history_limit: limit }
+    showHistory(await call(() => api.PATCH('/api/v1/admin/settings', { body })))
+    await instance.load()
+  })
+  if (!historySave.error.value) snackbar.show(i18n.t('common.saved'))
 }
 
 type CaptchaSettings = components['schemas']['CaptchaSettings']
@@ -696,6 +750,44 @@ onMounted(refresh)
         </UiField>
         <UiNotice v-if="limitsSave.error.value" tone="error">{{ limitsSave.error.value }}</UiNotice>
         <UiButton type="submit" class="self-start" :disabled="limitsSave.pending.value">
+          {{ $t('common.save') }}
+        </UiButton>
+      </form>
+    </section>
+
+    <section class="flex flex-col gap-3" data-testid="history-settings">
+      <h2 class="ui-section-title">{{ $t('admin.history.title') }}</h2>
+      <p class="text-muted">{{ $t('admin.history.description') }}</p>
+      <form
+        v-if="savedHistory"
+        class="flex flex-col gap-4 sm:w-80"
+        novalidate
+        @submit.prevent="saveHistory"
+      >
+        <UiField :label="$t('admin.history.mode')" for="history-mode">
+          <select id="history-mode" v-model="historyForm.mode" class="ui-select">
+            <option v-for="mode in HISTORY_MODES" :key="mode" :value="mode">
+              {{ $t(`admin.history.modes.${mode}`) }}
+            </option>
+          </select>
+        </UiField>
+        <UiField
+          v-if="historyForm.mode === 'versions' || historyForm.mode === 'days'"
+          :label="$t(`admin.history.${historyForm.mode}Label`)"
+          for="history-limit"
+          :error="historyError ?? undefined"
+        >
+          <UiInput
+            id="history-limit"
+            v-model="historyForm.limit"
+            inputmode="numeric"
+            :invalid="!!historyError"
+          />
+        </UiField>
+        <UiNotice v-if="historySave.error.value" tone="error">
+          {{ historySave.error.value }}
+        </UiNotice>
+        <UiButton type="submit" class="self-start" :disabled="historySave.pending.value">
           {{ $t('common.save') }}
         </UiButton>
       </form>

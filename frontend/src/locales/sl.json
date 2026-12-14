@@ -210,6 +210,22 @@
       "mb": "Omejitev v MB",
       "defaultLabel": "Privzeta omejitev na uporabnika (MB)",
       "defaultHint": "Za neomejeno pustite prazno. Skrbniki niso nikoli omejeni."
+    },
+    "history": {
+      "title": "Zgodovina zapiskov",
+      "description": "Starejše različice zapiskov se hranijo na strežniku, da je mogoče priklicati pomotoma prepisano besedilo. Slike niso del različice.",
+      "mode": "Hrani",
+      "modes": {
+        "off": "Nobene različice (zgodovina je izklopljena)",
+        "versions": "Določeno število različic vsakega zapiska",
+        "days": "Različice iz določenega števila dni",
+        "unlimited": "Vse različice"
+      },
+      "versionsLabel": "Število različic vsakega zapiska",
+      "daysLabel": "Število dni",
+      "deleteTitle": "Želite izbrisati starejše različice zapiskov?",
+      "deleteOff": "Vse shranjene različice vseh zapiskov bodo izbrisane.",
+      "deleteFewer": "Različice nad novo omejitvijo bodo takoj izbrisane."
     }
   },
   "errors": {
@@ -313,7 +329,8 @@
     "openOriginal": "Odpri izvirnik",
     "dismissConflict": "Opusti",
     "showCheckboxes": "Pokaži potrditvena polja",
-    "hideCheckboxes": "Skrij potrditvena polja"
+    "hideCheckboxes": "Skrij potrditvena polja",
+    "history": "Zgodovina različic"
   },
   "checklist": {
     "item": "Element seznama",
@@ -551,5 +568,16 @@
     "title": "Captcha",
     "failed": "Captche ni bilo mogoče naložiti.",
     "retry": "Poskusi znova"
+  },
+  "history": {
+    "title": "Zgodovina različic",
+    "allVersions": "Vse različice",
+    "empty": "Starejših različic še ni. Različica se shrani, ko se zapisek spremeni v drugi napravi ali po premoru pri urejanju.",
+    "offline": "Zgodovina različic potrebuje povezavo s strežnikom.",
+    "restore": "Obnovi",
+    "restoreTitle": "Želite obnoviti to različico?",
+    "restoreMessage": "Besedilo zapiska bo zamenjano s to različico. Trenutno besedilo ostane v zgodovini.",
+    "restored": "Različica obnovljena",
+    "unsent": "Spremembe tega zapiska še niso prispele na strežnik. Poskusite znova, ko bodo sinhronizirane."
   }
 }

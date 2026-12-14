@@ -210,6 +210,22 @@
       "mb": "Korlát (MB)",
       "defaultLabel": "Alapértelmezett korlát felhasználónként (MB)",
       "defaultHint": "Hagyd üresen a korlátlan tárhelyhez. Az adminokra soha nem vonatkozik korlát."
+    },
+    "history": {
+      "title": "Jegyzetelőzmények",
+      "description": "A jegyzetek korábbi verziói a szerveren maradnak, így a véletlenül felülírt szöveg visszahozható. A képek nem részei a verziónak.",
+      "mode": "Megőrzés",
+      "modes": {
+        "off": "Egy verzió sem (az előzmények ki vannak kapcsolva)",
+        "versions": "Jegyzetenként adott számú verzió",
+        "days": "Adott számú nap verziói",
+        "unlimited": "Minden verzió"
+      },
+      "versionsLabel": "Verziók jegyzetenként",
+      "daysLabel": "Napok",
+      "deleteTitle": "Törlöd a jegyzetek korábbi verzióit?",
+      "deleteOff": "Minden jegyzet összes megőrzött verziója törlődik.",
+      "deleteFewer": "Az új korlát feletti verziók azonnal törlődnek."
     }
   },
   "errors": {
@@ -313,7 +329,8 @@
     "openOriginal": "Eredeti megnyitása",
     "dismissConflict": "Elvetés",
     "showCheckboxes": "Jelölőnégyzetek megjelenítése",
-    "hideCheckboxes": "Jelölőnégyzetek elrejtése"
+    "hideCheckboxes": "Jelölőnégyzetek elrejtése",
+    "history": "Verzióelőzmények"
   },
   "checklist": {
     "item": "Listaelem",
@@ -551,5 +568,16 @@
     "title": "Captcha",
     "failed": "A captchát nem sikerült betölteni.",
     "retry": "Újrapróbálás"
+  },
+  "history": {
+    "title": "Verzióelőzmények",
+    "allVersions": "Minden verzió",
+    "empty": "Még nincsenek korábbi verziók. Verzió akkor készül, ha a jegyzetet egy másik eszközön módosítják, vagy szünet után a szerkesztésben.",
+    "offline": "A verzióelőzményekhez kapcsolat kell a szerverrel.",
+    "restore": "Visszaállítás",
+    "restoreTitle": "Visszaállítod ezt a verziót?",
+    "restoreMessage": "A jegyzet szövegét ez a verzió váltja fel. A jelenlegi szöveg megmarad az előzményekben.",
+    "restored": "Verzió visszaállítva",
+    "unsent": "A jegyzet módosításai még nem érték el a szervert. Próbáld újra, ha szinkronizálódtak."
   }
 }

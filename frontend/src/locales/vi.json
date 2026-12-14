@@ -210,6 +210,22 @@
       "mb": "Giới hạn (MB)",
       "defaultLabel": "Giới hạn mặc định cho mỗi người dùng (MB)",
       "defaultHint": "Để trống nếu không muốn giới hạn. Quản trị viên không bao giờ bị giới hạn."
+    },
+    "history": {
+      "title": "Lịch sử ghi chú",
+      "description": "Các phiên bản trước của ghi chú được giữ trên máy chủ để có thể lấy lại nội dung bị ghi đè do nhầm lẫn. Hình ảnh không thuộc về phiên bản.",
+      "mode": "Giữ lại",
+      "modes": {
+        "off": "Không giữ phiên bản nào (lịch sử tắt)",
+        "versions": "Một số phiên bản của mỗi ghi chú",
+        "days": "Các phiên bản trong một số ngày",
+        "unlimited": "Tất cả phiên bản"
+      },
+      "versionsLabel": "Số phiên bản của mỗi ghi chú",
+      "daysLabel": "Số ngày",
+      "deleteTitle": "Xóa các phiên bản trước của ghi chú?",
+      "deleteOff": "Mọi phiên bản đã lưu của mọi ghi chú sẽ bị xóa.",
+      "deleteFewer": "Các phiên bản vượt giới hạn mới sẽ bị xóa ngay."
     }
   },
   "errors": {
@@ -313,7 +329,8 @@
     "openOriginal": "Mở bản gốc",
     "dismissConflict": "Bỏ qua",
     "showCheckboxes": "Hiện hộp kiểm",
-    "hideCheckboxes": "Ẩn hộp kiểm"
+    "hideCheckboxes": "Ẩn hộp kiểm",
+    "history": "Lịch sử phiên bản"
   },
   "checklist": {
     "item": "Mục danh sách",
@@ -551,5 +568,16 @@
     "title": "Captcha",
     "failed": "Không thể tải captcha.",
     "retry": "Thử lại"
+  },
+  "history": {
+    "title": "Lịch sử phiên bản",
+    "allVersions": "Tất cả phiên bản",
+    "empty": "Chưa có phiên bản trước nào. Một phiên bản được lưu khi ghi chú bị thay đổi trên thiết bị khác, hoặc sau một quãng nghỉ khi chỉnh sửa.",
+    "offline": "Lịch sử phiên bản cần kết nối với máy chủ.",
+    "restore": "Khôi phục",
+    "restoreTitle": "Khôi phục phiên bản này?",
+    "restoreMessage": "Nội dung ghi chú sẽ được thay bằng phiên bản này. Nội dung hiện tại vẫn nằm trong lịch sử.",
+    "restored": "Đã khôi phục phiên bản",
+    "unsent": "Các thay đổi của ghi chú này chưa đến máy chủ. Hãy thử lại khi chúng đã được đồng bộ."
   }
 }

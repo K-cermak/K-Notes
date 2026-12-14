@@ -210,6 +210,22 @@
       "mb": "Sınır (MB)",
       "defaultLabel": "Kullanıcı başına varsayılan sınır (MB)",
       "defaultHint": "Sınırsız için boş bırakın. Yöneticiler hiçbir zaman sınırlanmaz."
+    },
+    "history": {
+      "title": "Not geçmişi",
+      "description": "Notların önceki sürümleri sunucuda saklanır, böylece yanlışlıkla üzerine yazılan metin geri getirilebilir. Görseller sürüme dahil değildir.",
+      "mode": "Sakla",
+      "modes": {
+        "off": "Hiç sürüm saklama (geçmiş kapalı)",
+        "versions": "Her notun belirli sayıda sürümü",
+        "days": "Belirli sayıda günün sürümleri",
+        "unlimited": "Tüm sürümler"
+      },
+      "versionsLabel": "Not başına sürüm",
+      "daysLabel": "Gün",
+      "deleteTitle": "Notların önceki sürümleri silinsin mi?",
+      "deleteOff": "Tüm notların saklanan tüm sürümleri silinecek.",
+      "deleteFewer": "Yeni sınırın üzerindeki sürümler hemen silinecek."
     }
   },
   "errors": {
@@ -313,7 +329,8 @@
     "openOriginal": "Orijinali aç",
     "dismissConflict": "Kapat",
     "showCheckboxes": "Onay kutularını göster",
-    "hideCheckboxes": "Onay kutularını gizle"
+    "hideCheckboxes": "Onay kutularını gizle",
+    "history": "Sürüm geçmişi"
   },
   "checklist": {
     "item": "Liste öğesi",
@@ -551,5 +568,16 @@
     "title": "Captcha",
     "failed": "Captcha yüklenemedi.",
     "retry": "Tekrar dene"
+  },
+  "history": {
+    "title": "Sürüm geçmişi",
+    "allVersions": "Tüm sürümler",
+    "empty": "Henüz önceki sürüm yok. Not başka bir cihazda değiştirildiğinde ya da düzenlemeye ara verildikten sonra bir sürüm saklanır.",
+    "offline": "Sürüm geçmişi için sunucuya bağlantı gerekir.",
+    "restore": "Geri yükle",
+    "restoreTitle": "Bu sürüm geri yüklensin mi?",
+    "restoreMessage": "Notun metni bu sürümle değiştirilecek. Geçerli metin geçmişte kalır.",
+    "restored": "Sürüm geri yüklendi",
+    "unsent": "Bu nottaki değişiklikler henüz sunucuya ulaşmadı. Eşitlendikten sonra yeniden deneyin."
   }
 }

@@ -210,6 +210,22 @@
       "mb": "Limite in MB",
       "defaultLabel": "Limite predefinito per utente (MB)",
       "defaultHint": "Lascia vuoto per non impostare limiti. Gli amministratori non hanno mai limiti."
+    },
+    "history": {
+      "title": "Cronologia note",
+      "description": "Le versioni precedenti delle note sono conservate sul server, così un testo sovrascritto per errore può essere recuperato. Le immagini non fanno parte di una versione.",
+      "mode": "Conserva",
+      "modes": {
+        "off": "Nessuna versione (cronologia disattivata)",
+        "versions": "Un numero di versioni per ogni nota",
+        "days": "Le versioni di un numero di giorni",
+        "unlimited": "Tutte le versioni"
+      },
+      "versionsLabel": "Versioni per ogni nota",
+      "daysLabel": "Giorni",
+      "deleteTitle": "Eliminare le versioni precedenti delle note?",
+      "deleteOff": "Tutte le versioni conservate di tutte le note verranno eliminate.",
+      "deleteFewer": "Le versioni oltre il nuovo limite verranno eliminate subito."
     }
   },
   "errors": {
@@ -313,7 +329,8 @@
     "openOriginal": "Apri originale",
     "dismissConflict": "Ignora",
     "showCheckboxes": "Mostra caselle di controllo",
-    "hideCheckboxes": "Nascondi caselle di controllo"
+    "hideCheckboxes": "Nascondi caselle di controllo",
+    "history": "Cronologia versioni"
   },
   "checklist": {
     "item": "Elemento dell’elenco",
@@ -551,5 +568,16 @@
     "title": "Captcha",
     "failed": "Impossibile caricare il captcha.",
     "retry": "Riprova"
+  },
+  "history": {
+    "title": "Cronologia versioni",
+    "allVersions": "Tutte le versioni",
+    "empty": "Ancora nessuna versione precedente. Una versione viene conservata quando la nota viene modificata su un altro dispositivo o dopo una pausa nella modifica.",
+    "offline": "La cronologia versioni richiede una connessione al server.",
+    "restore": "Ripristina",
+    "restoreTitle": "Ripristinare questa versione?",
+    "restoreMessage": "Il testo della nota verrà sostituito da questa versione. Il testo attuale resta nella cronologia.",
+    "restored": "Versione ripristinata",
+    "unsent": "Le modifiche a questa nota non hanno ancora raggiunto il server. Riprova quando saranno sincronizzate."
   }
 }

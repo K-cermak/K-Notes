@@ -210,6 +210,22 @@
       "mb": "Limit v MB",
       "defaultLabel": "Výchozí limit na uživatele (MB)",
       "defaultHint": "Pro neomezené úložiště nechte prázdné. Správci nejsou nikdy omezeni."
+    },
+    "history": {
+      "title": "Historie poznámek",
+      "description": "Starší verze poznámek se ukládají na serveru, aby šlo vrátit omylem přepsaný text. Obrázky součástí verze nejsou.",
+      "mode": "Uchovávat",
+      "modes": {
+        "off": "Žádné verze (historie je vypnutá)",
+        "versions": "Určitý počet verzí každé poznámky",
+        "days": "Verze za určitý počet dní",
+        "unlimited": "Všechny verze"
+      },
+      "versionsLabel": "Počet verzí každé poznámky",
+      "daysLabel": "Počet dní",
+      "deleteTitle": "Smazat starší verze poznámek?",
+      "deleteOff": "Všechny uložené verze všech poznámek budou smazány.",
+      "deleteFewer": "Verze nad nový limit budou ihned smazány."
     }
   },
   "errors": {
@@ -313,7 +329,8 @@
     "openOriginal": "Otevřít originál",
     "dismissConflict": "Zavřít",
     "showCheckboxes": "Zobrazit zaškrtávací políčka",
-    "hideCheckboxes": "Skrýt zaškrtávací políčka"
+    "hideCheckboxes": "Skrýt zaškrtávací políčka",
+    "history": "Historie verzí"
   },
   "checklist": {
     "item": "Položka seznamu",
@@ -551,5 +568,16 @@
     "title": "Captcha",
     "failed": "Captchu se nepodařilo načíst.",
     "retry": "Zkusit znovu"
+  },
+  "history": {
+    "title": "Historie verzí",
+    "allVersions": "Všechny verze",
+    "empty": "Zatím žádné starší verze. Verze se uloží, když poznámku změní jiné zařízení, nebo po přestávce v úpravách.",
+    "offline": "Historie verzí potřebuje připojení k serveru.",
+    "restore": "Obnovit",
+    "restoreTitle": "Obnovit tuto verzi?",
+    "restoreMessage": "Text poznámky se nahradí touto verzí. Současný text zůstane v historii.",
+    "restored": "Verze obnovena",
+    "unsent": "Změny této poznámky se ještě nedostaly na server. Zkuste to znovu, až se synchronizují."
   }
 }

@@ -210,6 +210,22 @@
       "mb": "Limită în MB",
       "defaultLabel": "Limita implicită per utilizator (MB)",
       "defaultHint": "Lăsați gol pentru stocare nelimitată. Administratorii nu sunt niciodată limitați."
+    },
+    "history": {
+      "title": "Istoricul notelor",
+      "description": "Versiunile anterioare ale notelor sunt păstrate pe server, ca un text suprascris din greșeală să poată fi recuperat. Imaginile nu fac parte dintr-o versiune.",
+      "mode": "Păstrează",
+      "modes": {
+        "off": "Nicio versiune (istoricul este oprit)",
+        "versions": "Un număr de versiuni ale fiecărei note",
+        "days": "Versiunile dintr-un număr de zile",
+        "unlimited": "Toate versiunile"
+      },
+      "versionsLabel": "Versiuni ale fiecărei note",
+      "daysLabel": "Zile",
+      "deleteTitle": "Ștergi versiunile anterioare ale notelor?",
+      "deleteOff": "Toate versiunile păstrate ale tuturor notelor vor fi șterse.",
+      "deleteFewer": "Versiunile peste noua limită vor fi șterse imediat."
     }
   },
   "errors": {
@@ -313,7 +329,8 @@
     "openOriginal": "Deschideți originalul",
     "dismissConflict": "Ignorați",
     "showCheckboxes": "Afișați casetele de selectare",
-    "hideCheckboxes": "Ascundeți casetele de selectare"
+    "hideCheckboxes": "Ascundeți casetele de selectare",
+    "history": "Istoricul versiunilor"
   },
   "checklist": {
     "item": "Element din listă",
@@ -551,5 +568,16 @@
     "title": "Captcha",
     "failed": "Captcha nu a putut fi încărcat.",
     "retry": "Încercați din nou"
+  },
+  "history": {
+    "title": "Istoricul versiunilor",
+    "allVersions": "Toate versiunile",
+    "empty": "Încă nu există versiuni anterioare. O versiune se păstrează când nota este modificată pe alt dispozitiv sau după o pauză în editare.",
+    "offline": "Istoricul versiunilor are nevoie de o conexiune la server.",
+    "restore": "Restaurează",
+    "restoreTitle": "Restaurezi această versiune?",
+    "restoreMessage": "Textul notei va fi înlocuit cu această versiune. Textul actual rămâne în istoric.",
+    "restored": "Versiune restaurată",
+    "unsent": "Modificările acestei note nu au ajuns încă pe server. Încearcă din nou după ce se sincronizează."
   }
 }

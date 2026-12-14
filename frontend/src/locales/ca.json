@@ -210,6 +210,22 @@
       "mb": "Límit en MB",
       "defaultLabel": "Límit per defecte per usuari (MB)",
       "defaultHint": "Deixa-ho en blanc per no posar cap límit. Els administradors no tenen mai límit."
+    },
+    "history": {
+      "title": "Historial de notes",
+      "description": "Les versions anteriors de les notes es desen al servidor per poder recuperar un text sobreescrit per error. Les imatges no formen part d’una versió.",
+      "mode": "Conserva",
+      "modes": {
+        "off": "Cap versió (historial desactivat)",
+        "versions": "Un nombre de versions de cada nota",
+        "days": "Versions d’un nombre de dies",
+        "unlimited": "Totes les versions"
+      },
+      "versionsLabel": "Versions de cada nota",
+      "daysLabel": "Dies",
+      "deleteTitle": "Voleu suprimir versions anteriors de les notes?",
+      "deleteOff": "Se suprimiran totes les versions desades de totes les notes.",
+      "deleteFewer": "Les versions que superin el nou límit se suprimiran de seguida."
     }
   },
   "errors": {
@@ -313,7 +329,8 @@
     "openOriginal": "Obre l’original",
     "dismissConflict": "Ignora",
     "showCheckboxes": "Mostra les caselles de selecció",
-    "hideCheckboxes": "Amaga les caselles de selecció"
+    "hideCheckboxes": "Amaga les caselles de selecció",
+    "history": "Historial de versions"
   },
   "checklist": {
     "item": "Element de la llista",
@@ -551,5 +568,16 @@
     "title": "Captcha",
     "failed": "No s’ha pogut carregar el captcha.",
     "retry": "Torna-ho a provar"
+  },
+  "history": {
+    "title": "Historial de versions",
+    "allVersions": "Totes les versions",
+    "empty": "Encara no hi ha versions anteriors. Se’n desa una quan la nota es canvia en un altre dispositiu o després d’una pausa en l’edició.",
+    "offline": "L’historial de versions necessita connexió amb el servidor.",
+    "restore": "Restaura",
+    "restoreTitle": "Voleu restaurar aquesta versió?",
+    "restoreMessage": "El text de la nota se substituirà per aquesta versió. El text actual queda a l’historial.",
+    "restored": "Versió restaurada",
+    "unsent": "Els canvis d’aquesta nota encara no han arribat al servidor. Torneu-ho a provar quan s’hagin sincronitzat."
   }
 }

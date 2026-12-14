@@ -210,6 +210,22 @@
       "mb": "Limiet in MB",
       "defaultLabel": "Standaardlimiet per gebruiker (MB)",
       "defaultHint": "Laat leeg voor onbeperkt. Voor beheerders geldt nooit een limiet."
+    },
+    "history": {
+      "title": "Notitiegeschiedenis",
+      "description": "Eerdere versies van notities worden op de server bewaard, zodat per ongeluk overschreven tekst kan worden teruggehaald. Afbeeldingen maken geen deel uit van een versie.",
+      "mode": "Bewaren",
+      "modes": {
+        "off": "Geen versies (geschiedenis staat uit)",
+        "versions": "Een aantal versies van elke notitie",
+        "days": "Versies van een aantal dagen",
+        "unlimited": "Alle versies"
+      },
+      "versionsLabel": "Versies per notitie",
+      "daysLabel": "Dagen",
+      "deleteTitle": "Eerdere versies van notities verwijderen?",
+      "deleteOff": "Alle bewaarde versies van alle notities worden verwijderd.",
+      "deleteFewer": "Versies boven de nieuwe limiet worden meteen verwijderd."
     }
   },
   "errors": {
@@ -313,7 +329,8 @@
     "openOriginal": "Origineel openen",
     "dismissConflict": "Verbergen",
     "showCheckboxes": "Selectievakjes tonen",
-    "hideCheckboxes": "Selectievakjes verbergen"
+    "hideCheckboxes": "Selectievakjes verbergen",
+    "history": "Versiegeschiedenis"
   },
   "checklist": {
     "item": "Lijstitem",
@@ -551,5 +568,16 @@
     "title": "Captcha",
     "failed": "De captcha kan niet worden geladen.",
     "retry": "Opnieuw proberen"
+  },
+  "history": {
+    "title": "Versiegeschiedenis",
+    "allVersions": "Alle versies",
+    "empty": "Nog geen eerdere versies. Een versie wordt bewaard wanneer de notitie op een ander apparaat wordt gewijzigd, of na een pauze in het bewerken.",
+    "offline": "Versiegeschiedenis heeft een verbinding met de server nodig.",
+    "restore": "Herstellen",
+    "restoreTitle": "Deze versie herstellen?",
+    "restoreMessage": "De tekst van de notitie wordt vervangen door deze versie. De huidige tekst blijft in de geschiedenis.",
+    "restored": "Versie hersteld",
+    "unsent": "Wijzigingen in deze notitie hebben de server nog niet bereikt. Probeer het opnieuw zodra ze zijn gesynchroniseerd."
   }
 }

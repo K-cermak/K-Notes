@@ -210,6 +210,22 @@
       "mb": "Gräns i MB",
       "defaultLabel": "Standardgräns per användare (MB)",
       "defaultHint": "Lämna tomt för obegränsat. Administratörer begränsas aldrig."
+    },
+    "history": {
+      "title": "Anteckningshistorik",
+      "description": "Tidigare versioner av anteckningar sparas på servern, så att text som skrivits över av misstag kan hämtas tillbaka. Bilder ingår inte i en version.",
+      "mode": "Behåll",
+      "modes": {
+        "off": "Inga versioner (historiken är av)",
+        "versions": "Ett antal versioner av varje anteckning",
+        "days": "Versioner från ett antal dagar",
+        "unlimited": "Alla versioner"
+      },
+      "versionsLabel": "Versioner av varje anteckning",
+      "daysLabel": "Dagar",
+      "deleteTitle": "Vill du radera tidigare versioner av anteckningar?",
+      "deleteOff": "Alla sparade versioner av alla anteckningar raderas.",
+      "deleteFewer": "Versioner utöver den nya gränsen raderas direkt."
     }
   },
   "errors": {
@@ -313,7 +329,8 @@
     "openOriginal": "Öppna originalet",
     "dismissConflict": "Ignorera",
     "showCheckboxes": "Visa kryssrutor",
-    "hideCheckboxes": "Dölj kryssrutor"
+    "hideCheckboxes": "Dölj kryssrutor",
+    "history": "Versionshistorik"
   },
   "checklist": {
     "item": "Listobjekt",
@@ -551,5 +568,16 @@
     "title": "Captcha",
     "failed": "Det gick inte att läsa in captchan.",
     "retry": "Försök igen"
+  },
+  "history": {
+    "title": "Versionshistorik",
+    "allVersions": "Alla versioner",
+    "empty": "Inga tidigare versioner ännu. En version sparas när anteckningen ändras på en annan enhet, eller efter en paus i redigeringen.",
+    "offline": "Versionshistoriken behöver anslutning till servern.",
+    "restore": "Återställ",
+    "restoreTitle": "Vill du återställa den här versionen?",
+    "restoreMessage": "Anteckningens text ersätts med den här versionen. Den nuvarande texten finns kvar i historiken.",
+    "restored": "Versionen har återställts",
+    "unsent": "Ändringar i den här anteckningen har inte nått servern ännu. Försök igen när de har synkroniserats."
   }
 }

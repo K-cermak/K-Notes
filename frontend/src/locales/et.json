@@ -210,6 +210,22 @@
       "mb": "Piirang (MB)",
       "defaultLabel": "Vaikepiirang kasutaja kohta (MB)",
       "defaultHint": "Piiramatu ruumi jaoks jäta tühjaks. Administraatoritele piirang ei kehti."
+    },
+    "history": {
+      "title": "Märkmete ajalugu",
+      "description": "Märkmete varasemaid versioone hoitakse serveris, et ekslikult üle kirjutatud teksti saaks tagasi tuua. Pildid ei kuulu versiooni.",
+      "mode": "Hoia",
+      "modes": {
+        "off": "Mitte ühtegi versiooni (ajalugu on väljas)",
+        "versions": "Teatud arv iga märkme versioone",
+        "days": "Teatud arvu päevade versioonid",
+        "unlimited": "Kõik versioonid"
+      },
+      "versionsLabel": "Iga märkme versioonide arv",
+      "daysLabel": "Päevade arv",
+      "deleteTitle": "Kas kustutada märkmete varasemad versioonid?",
+      "deleteOff": "Kõigi märkmete kõik hoitud versioonid kustutatakse.",
+      "deleteFewer": "Uut piiri ületavad versioonid kustutatakse kohe."
     }
   },
   "errors": {
@@ -313,7 +329,8 @@
     "openOriginal": "Ava originaal",
     "dismissConflict": "Ignoreeri",
     "showCheckboxes": "Näita märkeruute",
-    "hideCheckboxes": "Peida märkeruudud"
+    "hideCheckboxes": "Peida märkeruudud",
+    "history": "Versioonide ajalugu"
   },
   "checklist": {
     "item": "Loendi üksus",
@@ -551,5 +568,16 @@
     "title": "Captcha",
     "failed": "Captchat ei õnnestunud laadida.",
     "retry": "Proovi uuesti"
+  },
+  "history": {
+    "title": "Versioonide ajalugu",
+    "allVersions": "Kõik versioonid",
+    "empty": "Varasemaid versioone veel pole. Versioon salvestatakse, kui märget muudetakse teises seadmes või pärast pausi muutmises.",
+    "offline": "Versioonide ajalugu vajab ühendust serveriga.",
+    "restore": "Taasta",
+    "restoreTitle": "Kas taastada see versioon?",
+    "restoreMessage": "Märkme tekst asendatakse selle versiooniga. Praegune tekst jääb ajalukku.",
+    "restored": "Versioon taastatud",
+    "unsent": "Selle märkme muudatused pole veel serverisse jõudnud. Proovi uuesti, kui need on sünkroonitud."
   }
 }

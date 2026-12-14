@@ -210,6 +210,22 @@
       "mb": "Limit v MB",
       "defaultLabel": "Predvolený limit na používateľa (MB)",
       "defaultHint": "Pre neobmedzené úložisko nechajte prázdne. Správcovia nie sú nikdy obmedzení."
+    },
+    "history": {
+      "title": "História poznámok",
+      "description": "Staršie verzie poznámok sa ukladajú na serveri, aby sa dal vrátiť omylom prepísaný text. Obrázky nie sú súčasťou verzie.",
+      "mode": "Uchovávať",
+      "modes": {
+        "off": "Žiadne verzie (história je vypnutá)",
+        "versions": "Určitý počet verzií každej poznámky",
+        "days": "Verzie za určitý počet dní",
+        "unlimited": "Všetky verzie"
+      },
+      "versionsLabel": "Počet verzií každej poznámky",
+      "daysLabel": "Počet dní",
+      "deleteTitle": "Odstrániť staršie verzie poznámok?",
+      "deleteOff": "Všetky uložené verzie všetkých poznámok budú odstránené.",
+      "deleteFewer": "Verzie nad nový limit budú ihneď odstránené."
     }
   },
   "errors": {
@@ -313,7 +329,8 @@
     "openOriginal": "Otvoriť originál",
     "dismissConflict": "Zavrieť",
     "showCheckboxes": "Zobraziť začiarkavacie políčka",
-    "hideCheckboxes": "Skryť začiarkavacie políčka"
+    "hideCheckboxes": "Skryť začiarkavacie políčka",
+    "history": "História verzií"
   },
   "checklist": {
     "item": "Položka zoznamu",
@@ -551,5 +568,16 @@
     "title": "Captcha",
     "failed": "Captchu sa nepodarilo načítať.",
     "retry": "Skúsiť znova"
+  },
+  "history": {
+    "title": "História verzií",
+    "allVersions": "Všetky verzie",
+    "empty": "Zatiaľ žiadne staršie verzie. Verzia sa uloží, keď poznámku zmení iné zariadenie, alebo po prestávke v úpravách.",
+    "offline": "História verzií potrebuje pripojenie k serveru.",
+    "restore": "Obnoviť",
+    "restoreTitle": "Obnoviť túto verziu?",
+    "restoreMessage": "Text poznámky sa nahradí touto verziou. Súčasný text zostane v histórii.",
+    "restored": "Verzia obnovená",
+    "unsent": "Zmeny tejto poznámky sa ešte nedostali na server. Skúste to znova, keď sa synchronizujú."
   }
 }
