@@ -333,7 +333,7 @@ So a stretch of typing on one device produces one version every 10 minutes at mo
 - `GET /history/{note_id}/{version_id}`: one version in full.
 - `POST /history/{note_id}/{version_id}/restore` with `{ "device_id": "uuid" }`: makes the version the note's current text. It runs in the merge service as one batch under the caller's device ID: it first records the current state as a version (whatever the 10-minute rule says, unless it equals the newest version), then sets the type, title and text with ops based on the note's current `seq`, and for a checklist replaces the items (the current ones are purged and the version's are created with new IDs, as a tombstone cannot be revived). Other devices learn about it through a normal pull. Restoring a note in the trash is refused with `note_trashed`.
 
-**Client.** The editor's more menu has "Version history" while history is on (from `/config`) and the note has reached the server. It opens a dialog that lists the versions with their edit time, newest first, and shows the chosen one read-only; "Restore" asks for confirmation, writes what the editor holds, syncs, restores and syncs again. It needs a connection, as versions are not stored on the device; offline the dialog says so. Restoring needs the note's changes to have reached the server first, so that the restore is not overwritten by them; if they cannot be sent, restoring is refused with a message.
+**Client.** The more menu of the editor and of a note's card has "Version history" while history is on (from `/config`) and the note has reached the server. It opens a dialog that lists the versions with their edit time, newest first, and shows the chosen one read-only; "Restore" asks for confirmation, writes what an open editor holds, syncs, restores and syncs again. It needs a connection, as versions are not stored on the device; offline the dialog says so. Restoring needs the note's changes to have reached the server first, so that the restore is not overwritten by them; if they cannot be sent, restoring is refused with a message.
 
 ## 6. Images
 
@@ -424,7 +424,7 @@ Build with Vue components styled with Tailwind. Dialogs, popovers, menus, select
 - Square corners, a 1 px hairline border, the note's color as background. Hover darkens the border; there is no shadow.
 - Content order: images at the top edge to edge (a collage when there are several), title, body or checklist preview, label chips.
 - Long content is cut off with a fade. Checklists show unchecked items and then "N checked items", which opens the checked items right on the card, as in Keep; whether a note shows them is remembered on the device, and is the same on its card and in the editor.
-- On hover (desktop): a select checkbox at the top left, a pin button at the top right, and a bottom toolbar with color, add image, archive and a "more" menu (delete, add label, make a copy, show or hide checkboxes).
+- On hover (desktop): a select checkbox at the top left, a pin button at the top right, and a bottom toolbar with color, add image, archive and a "more" menu (delete, add label, make a copy, show or hide checkboxes, version history).
 - On touch devices there is no hover: tap opens the note, long-press starts selection, and the same actions live in the editor's toolbar.
 
 ### Editor
@@ -521,7 +521,7 @@ Times (the "Edited" timestamp, sync status, sessions, tokens) use a 24-hour cloc
 - **Labels**: "Edit labels" dialog to create, rename and delete. A label picker with a filter field and "Create '<text>'" on notes and in bulk actions. Deleting a label removes it from notes and keeps the notes.
 - **Undo**: archiving, trashing, removing a label from a note and deleting a label show a snackbar at the bottom left with an Undo action for a few seconds. On phones the snackbar spans the bottom of the screen and the floating buttons move up above it while it shows.
 - **Make a copy** duplicates a note with its items, labels and image references.
-- **Version history** of a note, from the editor's more menu (section 5.8).
+- **Version history** of a note, from the more menu of the editor or of the note's card (section 5.8).
 - **Keyboard**: `c` new note, `l` new checklist, `/` focus search, `Esc` close editor or clear selection, `Ctrl/Cmd+Enter` close editor.
 - **Image viewer gestures**: on touch screens a swipe sideways goes to the next or previous photo and a swipe down closes the viewer, with the photo following the finger, but not while the photo is pinched larger, where a finger pans it.
 - **Back swipe in the iOS Home Screen app**: that app has no system back gesture, so a swipe from the left edge (the right one in right-to-left languages) closes the editor and leaves settings and the administration, as their own back arrows do. The in-app back controls stay.

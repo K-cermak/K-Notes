@@ -40,6 +40,33 @@ test('text overwritten on another device is restored from the version history', 
   ).toHaveCount(1)
 })
 
+test('a closed note restores a version from its card menu', async ({ browser }) => {
+  const user = await newUser(browser)
+  const a = await signedIn(browser, user)
+  const b = await signedIn(browser, user)
+  await addNote(a.page, 'Groceries', 'Apples and pears')
+  await expect(card(b.page, 'Groceries')).toContainText('Apples')
+  await openNote(b.page, 'Groceries')
+  await b.page.getByTestId('editor-body').click()
+  await b.page.keyboard.press('ControlOrMeta+a')
+  await b.page.keyboard.type('Nothing left')
+  await b.page.getByTestId('close-note').click()
+  await expect(card(a.page, 'Groceries')).toContainText('Nothing left')
+
+  await card(a.page, 'Groceries').hover()
+  await card(a.page, 'Groceries').getByRole('button', { name: 'More' }).click()
+  await a.page.getByRole('menuitem', { name: 'Version history' }).click()
+  const history = a.page.getByTestId('note-history')
+  await history.getByTestId('history-version').filter({ hasText: 'Apples and pears' }).click()
+  await history.getByTestId('history-restore').click()
+  await a.page.getByRole('alertdialog').getByRole('button', { name: 'Restore' }).click()
+  await expect(a.page.getByTestId('snackbar')).toContainText('Version restored')
+  await expect(history).toHaveCount(0)
+  await expect(a.page.getByTestId('editor')).toHaveCount(0)
+  await expect(card(a.page, 'Groceries')).toContainText('Apples and pears')
+  await expect(card(b.page, 'Groceries')).toContainText('Apples and pears')
+})
+
 test('a note that has not reached the server offers no history', async ({ browser }) => {
   const user = await newUser(browser)
   const a = await signedIn(browser, user)

@@ -31,8 +31,8 @@ type Version = components['schemas']['HistoryVersion']
 /** Earlier versions of a note, kept on the server, to look at and restore (SPEC 5.8). */
 const props = defineProps<{
   noteId: string
-  /** Writes what the editor holds, before the restore replaces it. */
-  prepare: () => Promise<void>
+  /** Writes what an open editor holds, before the restore replaces it. */
+  prepare?: () => Promise<void>
 }>()
 const open = defineModel<boolean>('open', { required: true })
 useBackDismiss(
@@ -84,7 +84,7 @@ async function restore(version: Version): Promise<void> {
   })
   if (!sure) return
   const done = await restoring.run(async () => {
-    await props.prepare()
+    await props.prepare?.()
     // Changes still on their way to the server would land after the restore and undo it.
     await sync.syncAndWait()
     if ((await db.outbox.count()) > 0) throw new Failure(null, 'unsent', 'Unsent changes')
