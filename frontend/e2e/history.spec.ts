@@ -1,5 +1,21 @@
-import { expect, test } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
 import { addNote, adminPage, card, newUser, openNote, signedIn } from './helpers'
+
+/**
+ * Confirms a restore, checking first that the confirmation is drawn above the history dialog: the
+ * dialog below turns off its pointer events, so a click would reach a hidden confirmation too.
+ */
+async function confirmRestore(page: Page): Promise<void> {
+  const confirmation = page.getByRole('alertdialog')
+  await expect(confirmation).toBeVisible()
+  const [above, below] = await page.evaluate(() =>
+    ['[role="alertdialog"]', '[data-testid="note-history"]'].map((selector) =>
+      Number(getComputedStyle(document.querySelector(selector)!).zIndex),
+    ),
+  )
+  expect(above).toBeGreaterThan(below)
+  await confirmation.getByRole('button', { name: 'Restore' }).click()
+}
 
 test('text overwritten on another device is restored from the version history', async ({
   browser,
@@ -25,7 +41,7 @@ test('text overwritten on another device is restored from the version history', 
   await history.getByTestId('history-version').filter({ hasText: 'Two eggs and flour' }).click()
   await expect(history.getByTestId('history-content')).toHaveText('Two eggs and flour')
   await history.getByTestId('history-restore').click()
-  await a.page.getByRole('alertdialog').getByRole('button', { name: 'Restore' }).click()
+  await confirmRestore(a.page)
   await expect(a.page.getByTestId('snackbar')).toContainText('Version restored')
   await expect(history).toHaveCount(0)
   await expect(a.page.getByTestId('editor-body')).toHaveText('Two eggs and flour')
@@ -59,7 +75,7 @@ test('a closed note restores a version from its card menu', async ({ browser }) 
   const history = a.page.getByTestId('note-history')
   await history.getByTestId('history-version').filter({ hasText: 'Apples and pears' }).click()
   await history.getByTestId('history-restore').click()
-  await a.page.getByRole('alertdialog').getByRole('button', { name: 'Restore' }).click()
+  await confirmRestore(a.page)
   await expect(a.page.getByTestId('snackbar')).toContainText('Version restored')
   await expect(history).toHaveCount(0)
   await expect(a.page.getByTestId('editor')).toHaveCount(0)
