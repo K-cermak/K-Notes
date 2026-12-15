@@ -24,9 +24,11 @@ import UiCheckbox from '@/components/ui/UiCheckbox.vue'
 import ImageCollage from '@/components/images/ImageCollage.vue'
 import { useImageAttach } from '@/composables/useImageAttach'
 import { useExpandedChecklistsStore } from '@/stores/expandedChecklists'
+import { useInstanceStore } from '@/stores/instance'
 import { useSelectionStore } from '@/stores/selection'
 import { useSyncStore } from '@/stores/sync'
 import ColorPicker from './ColorPicker.vue'
+import NoteHistoryDialog from './NoteHistoryDialog.vue'
 import NoteMenu from './NoteMenu.vue'
 import RichTextView from './RichTextView'
 
@@ -51,6 +53,17 @@ const picking = ref(false)
 // The menu closes first and hands focus back to its button; the picker opens after that.
 function pickLabels(): void {
   setTimeout(() => (picking.value = true))
+}
+
+const instance = useInstanceStore()
+// As in the editor: versions are kept on the server, so a note that has not reached it has none.
+const hasHistory = computed(() => !!instance.config?.history_enabled && props.note.serverSeq > 0)
+const historyOpen = ref(false)
+// The dialog is created on first use only, rather than once for every card in the grid.
+const historyUsed = ref(false)
+function openHistory(): void {
+  historyUsed.value = true
+  historyOpen.value = true
 }
 
 const color = computed(() => props.note.color)
@@ -286,12 +299,15 @@ function select(event: MouseEvent): void {
           <NoteMenu
             :trashed="false"
             :checklist="checklist"
+            :history="hasHistory"
             @convert="(to) => convertNote(note.id, to)"
+            @history="openHistory"
             @trash="actions.trash(note.id)"
             @copy="actions.copy(note.id)"
             @labels="pickLabels"
           />
         </LabelPicker>
+        <NoteHistoryDialog v-if="historyUsed" v-model:open="historyOpen" :note-id="note.id" />
       </template>
     </div>
   </article>

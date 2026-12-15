@@ -18,6 +18,7 @@ import { useDebouncedSave } from '@/composables/useDebouncedSave'
 import { useLiveQuery } from '@/composables/useLiveQuery'
 import { useImageAttach } from '@/composables/useImageAttach'
 import { useNoteActions } from '@/composables/useNoteActions'
+import { useInstanceStore } from '@/stores/instance'
 import { useSnackbarStore } from '@/stores/snackbar'
 import { useSyncStore } from '@/stores/sync'
 import ImageCollage from '@/components/images/ImageCollage.vue'
@@ -26,6 +27,7 @@ import { iconButton } from '@/components/ui/menu'
 import ChecklistEditor from './ChecklistEditor.vue'
 import ColorPicker from './ColorPicker.vue'
 import FormatMenu from './FormatMenu.vue'
+import NoteHistoryDialog from './NoteHistoryDialog.vue'
 import NoteMenu from './NoteMenu.vue'
 import LabelChips from '@/components/labels/LabelChips.vue'
 import LabelPicker from '@/components/labels/LabelPicker.vue'
@@ -71,6 +73,12 @@ const labels = useLiveQuery(
   id,
 )
 const picking = ref(false)
+const instance = useInstanceStore()
+const historyOpen = ref(false)
+// Versions are kept on the server, so a note that has not reached it has none yet.
+const hasHistory = computed(
+  () => !!instance.config?.history_enabled && (note.value?.serverSeq ?? 0) > 0,
+)
 
 // The menu closes first and hands focus back to its button; the picker opens after that.
 function pickLabels(): void {
@@ -82,7 +90,6 @@ const draft = ref<{ type: LocalNote['type']; color: NoteColor; pinned: boolean }
   pinned: false,
 })
 const title = ref('')
-let focused = false
 
 const noteType = computed(() => note.value?.type ?? draft.value.type)
 const color = computed(() => note.value?.color ?? draft.value.color)
@@ -112,12 +119,8 @@ function createEditor(content: JSONContent, editable: boolean): void {
     editable,
     // Tiptap would add a <style> element, which the Content Security Policy blocks; main.css has the rules.
     injectCSS: false,
-    onUpdate: () => schedule(),
-    onFocus: () => (focused = true),
-    onBlur: () => {
-      focused = false
-      flush()
-    },
+    onUpdate: onEdit,
+    onBlur: () => flush(),
     editorProps: { attributes: { 'aria-label': t('note.body'), 'data-testid': 'editor-body' } },
   })
   if (props.autofocus && noteType.value === 'text') focusBodyEnd()
@@ -147,6 +150,21 @@ function focusBodyEnd(force = false): void {
 // mistaken for changes from another device.
 let lastSaved = { title: '', content: '' }
 
+// Only typing is written: a form that wrote whatever it showed would, on closing, put back the text
+// it had shown before another device changed the note.
+let dirty = false
+let writing = false
+
+// The server version of the note that the title and text shown here come from. A write sends it as
+// its base_seq, so typing into a text that another device has changed in the meantime is settled as
+// a conflict on the server (SPEC 5.4, 5.5) rather than silently replacing that change.
+let basedOn = 0
+
+function onEdit(): void {
+  dirty = true
+  schedule()
+}
+
 // An existing note is read-only until it has loaded: saving before that would overwrite it with
 // the empty form.
 const loaded = ref(props.noteId === null)
@@ -158,16 +176,27 @@ function bodyContent(): RichDoc {
 }
 
 async function write(): Promise<void> {
-  if (!loaded.value) return
-  const content = bodyContent()
-  lastSaved = { title: title.value, content: JSON.stringify(content) }
-  if (id.value) {
-    await updateNote(
-      id.value,
-      noteType.value === 'checklist' ? { title: title.value } : { title: title.value, content },
-    )
-  } else if (title.value.trim() || (noteType.value === 'text' && editor.value?.getText().trim())) {
-    await create(content)
+  if (!loaded.value || !dirty) return
+  dirty = false
+  writing = true
+  try {
+    const content = bodyContent()
+    lastSaved = { title: title.value, content: JSON.stringify(content) }
+    if (id.value) {
+      await updateNote(
+        id.value,
+        noteType.value === 'checklist' ? { title: title.value } : { title: title.value, content },
+        undefined,
+        basedOn,
+      )
+    } else if (
+      title.value.trim() ||
+      (noteType.value === 'text' && editor.value?.getText().trim())
+    ) {
+      await create(content)
+    }
+  } finally {
+    writing = false
   }
 }
 
@@ -192,12 +221,12 @@ function save(): Promise<void> {
   return queue
 }
 
-const { schedule, flush, pending } = useDebouncedSave(save)
+const { schedule, flush } = useDebouncedSave(save)
 
 if (props.noteId === null) createEditor(editorContent(emptyDoc()), true)
 
-// Loads the note into a new editor; after that, changes from other devices show up unless the user
-// is typing here.
+// Loads the note into a new editor; after that, changes from other devices show up unless there is
+// typing here that has not been written yet, even while the cursor is in the note.
 watch(
   note,
   (value) => {
@@ -207,19 +236,23 @@ watch(
     if (!instance) {
       title.value = value.title
       lastSaved = { title: value.title, content }
+      basedOn = value.serverSeq
       loaded.value = true
       createEditor(editorContent(value.content), value.trashed_at == null)
       return
     }
     instance.setEditable(value.trashed_at == null, false)
-    if (pending() || focused) return
+    if (dirty || writing) return
     if (value.title !== lastSaved.title) title.value = value.title
     if (content !== lastSaved.content && content !== JSON.stringify(instance.getJSON())) {
+      const { from, to } = instance.state.selection
       instance.commands.setContent(editorContent(value.content), { emitUpdate: false })
       // setContent leaves the whole document selected, so the next keystroke would replace it.
-      instance.commands.setTextSelection(0)
+      const end = instance.state.doc.content.size
+      instance.commands.setTextSelection({ from: Math.min(from, end), to: Math.min(to, end) })
     }
     lastSaved = { title: value.title, content }
+    basedOn = value.serverSeq
   },
   { immediate: true },
 )
@@ -269,19 +302,21 @@ function onBlankClick(event: MouseEvent): void {
  * otherwise just be gone (SPEC 9, Editor).
  */
 async function finish(): Promise<void> {
-  flush()
-  await save()
-  await checklist.value?.flush()
+  await writePending()
   if (id.value && !trashed.value && (await isNoteEmpty(id.value))) {
     await purgeNote(id.value)
     snackbar.show(t('note.discarded'))
   }
 }
 
-async function convert(to: LocalNote['type']): Promise<void> {
+async function writePending(): Promise<void> {
   flush()
   await save()
   await checklist.value?.flush()
+}
+
+async function convert(to: LocalNote['type']): Promise<void> {
+  await writePending()
   if (id.value) await convertNote(id.value, to)
   else draft.value.type = to
 }
@@ -384,10 +419,9 @@ defineExpose({ finish, color, loaded })
           maxlength="1000"
           enterkeyhint="next"
           data-testid="editor-title"
-          @input="schedule"
+          @input="onEdit"
           @keydown.enter="onTitleEnter"
-          @focus="focused = true"
-          @blur="((focused = false), flush())"
+          @blur="flush()"
         />
         <!-- v-show: the editor keeps its instance while the note is a checklist. -->
         <EditorContent v-show="noteType === 'text'" :editor="editor" class="col-span-2 pb-2" />
@@ -472,7 +506,9 @@ defineExpose({ finish, color, loaded })
         <NoteMenu
           :trashed="false"
           :checklist="noteType === 'checklist'"
+          :history="hasHistory"
           @convert="convert"
+          @history="historyOpen = true"
           @trash="run(actions.trash)"
           @copy="run(actions.copy)"
           @labels="pickLabels"
@@ -483,6 +519,12 @@ defineExpose({ finish, color, loaded })
         :trashed="true"
         @restore="run(actions.restore)"
         @purge="note && actions.purge(note.id).then((done) => done && emit('close'))"
+      />
+      <NoteHistoryDialog
+        v-if="id && hasHistory"
+        v-model:open="historyOpen"
+        :note-id="id"
+        :prepare="writePending"
       />
       <!-- Phones have no room for it next to the buttons; it sits under the content there. -->
       <span class="ui-meta ms-auto hidden px-2 sm:inline" data-testid="edited">{{ edited }}</span>

@@ -210,6 +210,22 @@
       "mb": "Limit w MB",
       "defaultLabel": "Domyślny limit na użytkownika (MB)",
       "defaultHint": "Zostaw puste, aby nie ustawiać limitu. Administratorzy nigdy nie mają limitu."
+    },
+    "history": {
+      "title": "Historia notatek",
+      "description": "Wcześniejsze wersje notatek są przechowywane na serwerze, aby można było odzyskać tekst nadpisany przez pomyłkę. Obrazy nie są częścią wersji.",
+      "mode": "Przechowuj",
+      "modes": {
+        "off": "Żadnych wersji (historia wyłączona)",
+        "versions": "Określoną liczbę wersji każdej notatki",
+        "days": "Wersje z określonej liczby dni",
+        "unlimited": "Wszystkie wersje"
+      },
+      "versionsLabel": "Liczba wersji każdej notatki",
+      "daysLabel": "Liczba dni",
+      "deleteTitle": "Usunąć wcześniejsze wersje notatek?",
+      "deleteOff": "Wszystkie przechowywane wersje wszystkich notatek zostaną usunięte.",
+      "deleteFewer": "Wersje ponad nowy limit zostaną od razu usunięte."
     }
   },
   "errors": {
@@ -313,7 +329,8 @@
     "openOriginal": "Otwórz oryginał",
     "dismissConflict": "Zamknij",
     "showCheckboxes": "Pokaż pola wyboru",
-    "hideCheckboxes": "Ukryj pola wyboru"
+    "hideCheckboxes": "Ukryj pola wyboru",
+    "history": "Historia wersji"
   },
   "checklist": {
     "item": "Element listy",
@@ -551,5 +568,16 @@
     "title": "Captcha",
     "failed": "Nie udało się wczytać captchy.",
     "retry": "Spróbuj ponownie"
+  },
+  "history": {
+    "title": "Historia wersji",
+    "allVersions": "Wszystkie wersje",
+    "empty": "Brak wcześniejszych wersji. Wersja jest zachowywana, gdy notatka zostanie zmieniona na innym urządzeniu lub po przerwie w edycji.",
+    "offline": "Historia wersji wymaga połączenia z serwerem.",
+    "restore": "Przywróć",
+    "restoreTitle": "Przywrócić tę wersję?",
+    "restoreMessage": "Tekst notatki zostanie zastąpiony tą wersją. Obecny tekst pozostanie w historii.",
+    "restored": "Wersja przywrócona",
+    "unsent": "Zmiany w tej notatce nie dotarły jeszcze na serwer. Spróbuj ponownie po ich synchronizacji."
   }
 }

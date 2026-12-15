@@ -2,6 +2,8 @@ from typing import Annotated, Literal
 
 from pydantic import BaseModel, Field
 
+from app.services.limits import MAX_HISTORY_DAYS, MAX_HISTORY_VERSIONS, HistoryMode
+
 # A user's quota: the instance default, unlimited, or a size in bytes.
 StorageLimit = Literal["default", "unlimited"] | int
 
@@ -54,6 +56,8 @@ class InstanceSettings(BaseModel):
     trash_retention_days: int = Field(description="0 when notes stay in the trash until deleted by hand")
     max_image_mb: int
     session_days: int
+    history_mode: HistoryMode = Field(description="How note versions are kept (SPEC 5.8)")
+    history_limit: int = Field(description="Versions per note, or days, depending on history_mode")
 
 
 class InstanceSettingsUpdate(BaseModel):
@@ -63,6 +67,10 @@ class InstanceSettingsUpdate(BaseModel):
     trash_retention_days: Annotated[int, Field(ge=0, le=3650)] | None = None
     max_image_mb: Annotated[int, Field(ge=1, le=100)] | None = None
     session_days: Annotated[int, Field(ge=1, le=3650)] | None = None
+    history_mode: HistoryMode | None = None
+    history_limit: Annotated[int, Field(ge=1, le=MAX_HISTORY_DAYS)] | None = Field(
+        default=None, description=f"At most {MAX_HISTORY_VERSIONS} when keeping a number of versions"
+    )
 
 
 CaptchaProvider = Literal["none", "recaptcha", "turnstile", "hcaptcha", "altcha"]

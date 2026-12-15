@@ -70,6 +70,37 @@ test('concurrent offline edits of the same note leave a conflict copy', async ({
   await expect(b.page.getByTestId('card-conflict')).toHaveCount(0)
 })
 
+test('closing a note left open while another device edited it keeps that edit', async ({
+  browser,
+}) => {
+  const user = await newUser(browser)
+  const a = await signedIn(browser, user)
+  const b = await signedIn(browser, user)
+  await addNote(a.page, 'Diary', 'Old text')
+  await expect(card(b.page, 'Diary')).toContainText('Old text')
+
+  // A leaves the note open with the cursor in it, and is away (asleep) while B edits it.
+  await openNote(a.page, 'Diary')
+  await a.page.getByTestId('editor-body').click()
+  await a.context.setOffline(true)
+  await openNote(b.page, 'Diary')
+  await b.page.getByTestId('editor-body').click()
+  await b.page.keyboard.press('ControlOrMeta+a')
+  await b.page.keyboard.type('New text from B')
+  await b.page.getByTestId('close-note').click()
+  await expect(card(b.page, 'Diary')).toContainText('New text from B')
+  await expect(b.page.getByTestId('unsent')).toHaveCount(0)
+
+  await a.context.setOffline(false)
+  await expect(a.page.getByTestId('editor-body')).toContainText('New text from B')
+  await a.page.getByTestId('close-note').click()
+  await expect(a.page.getByTestId('unsent')).toHaveCount(0)
+  await expect(card(a.page, 'Diary')).toContainText('New text from B')
+  await b.page.waitForTimeout(1500)
+  await expect(card(b.page, 'Diary')).toContainText('New text from B')
+  await expect(b.page.getByTestId('note-card')).toHaveCount(1)
+})
+
 test('signing out wipes the notes from this browser', async ({ browser }) => {
   const user = await newUser(browser)
   const a = await signedIn(browser, user)

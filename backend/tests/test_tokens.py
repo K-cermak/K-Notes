@@ -70,6 +70,7 @@ def test_a_read_token_reads_notes_and_cannot_write(
         ("POST", "/api/v1/admin/invites"),
         ("GET", "/api/v1/sync/pull"),
         ("POST", "/api/v1/sync/push"),
+        ("GET", "/api/v1/history/00000000-0000-4000-8000-000000000000"),
         ("POST", "/api/v1/auth/logout"),
     ],
 )

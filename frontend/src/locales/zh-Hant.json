@@ -210,6 +210,22 @@
       "mb": "上限（MB）",
       "defaultLabel": "每位使用者的預設上限（MB）",
       "defaultHint": "留空表示無限制。管理員一律不受限制。"
+    },
+    "history": {
+      "title": "記事記錄",
+      "description": "記事的較早版本會保存在伺服器上，以便找回被誤覆寫的文字。圖片不包含在版本中。",
+      "mode": "保留",
+      "modes": {
+        "off": "不保留版本（記錄已關閉）",
+        "versions": "每則記事保留一定數量的版本",
+        "days": "保留一定天數內的版本",
+        "unlimited": "所有版本"
+      },
+      "versionsLabel": "每則記事的版本數",
+      "daysLabel": "天數",
+      "deleteTitle": "要刪除記事的較早版本嗎？",
+      "deleteOff": "所有記事的全部已保存版本都將被刪除。",
+      "deleteFewer": "超出新限制的版本將立即刪除。"
     }
   },
   "errors": {
@@ -313,7 +329,8 @@
     "openOriginal": "開啟原始記事",
     "dismissConflict": "關閉",
     "showCheckboxes": "顯示核取方塊",
-    "hideCheckboxes": "隱藏核取方塊"
+    "hideCheckboxes": "隱藏核取方塊",
+    "history": "版本記錄"
   },
   "checklist": {
     "item": "清單項目",
@@ -551,5 +568,16 @@
     "title": "人機驗證",
     "failed": "無法載入人機驗證。",
     "retry": "再試一次"
+  },
+  "history": {
+    "title": "版本記錄",
+    "allVersions": "所有版本",
+    "empty": "還沒有較早的版本。當記事在其他裝置上被修改，或編輯停頓一段時間後，會保存一個版本。",
+    "offline": "版本記錄需要連線到伺服器。",
+    "restore": "還原",
+    "restoreTitle": "要還原此版本嗎？",
+    "restoreMessage": "記事的文字將被取代為此版本。目前的文字會保留在記錄中。",
+    "restored": "已還原版本",
+    "unsent": "此記事的變更尚未送達伺服器。請在同步完成後再試一次。"
   }
 }

@@ -210,6 +210,22 @@
       "mb": "Grænse i MB",
       "defaultLabel": "Standardgrænse pr. bruger (MB)",
       "defaultHint": "Lad feltet være tomt for ubegrænset. Administratorer er aldrig begrænset."
+    },
+    "history": {
+      "title": "Notehistorik",
+      "description": "Tidligere versioner af noter gemmes på serveren, så tekst, der er overskrevet ved en fejl, kan hentes tilbage. Billeder er ikke en del af en version.",
+      "mode": "Behold",
+      "modes": {
+        "off": "Ingen versioner (historik er slået fra)",
+        "versions": "Et antal versioner af hver note",
+        "days": "Versioner fra et antal dage",
+        "unlimited": "Alle versioner"
+      },
+      "versionsLabel": "Versioner af hver note",
+      "daysLabel": "Dage",
+      "deleteTitle": "Slet tidligere versioner af noter?",
+      "deleteOff": "Alle gemte versioner af alle noter slettes.",
+      "deleteFewer": "Versioner ud over den nye grænse slettes med det samme."
     }
   },
   "errors": {
@@ -313,7 +329,8 @@
     "openOriginal": "Åbn originalen",
     "dismissConflict": "Skjul",
     "showCheckboxes": "Vis afkrydsningsfelter",
-    "hideCheckboxes": "Skjul afkrydsningsfelter"
+    "hideCheckboxes": "Skjul afkrydsningsfelter",
+    "history": "Versionshistorik"
   },
   "checklist": {
     "item": "Listeelement",
@@ -551,5 +568,16 @@
     "title": "Captcha",
     "failed": "Captchaen kunne ikke indlæses.",
     "retry": "Prøv igen"
+  },
+  "history": {
+    "title": "Versionshistorik",
+    "allVersions": "Alle versioner",
+    "empty": "Ingen tidligere versioner endnu. En version gemmes, når noten ændres på en anden enhed, eller efter en pause i redigeringen.",
+    "offline": "Versionshistorikken kræver forbindelse til serveren.",
+    "restore": "Gendan",
+    "restoreTitle": "Vil du gendanne denne version?",
+    "restoreMessage": "Notens tekst erstattes med denne version. Den nuværende tekst bliver i historikken.",
+    "restored": "Version gendannet",
+    "unsent": "Ændringer i denne note er endnu ikke nået frem til serveren. Prøv igen, når de er synkroniseret."
   }
 }

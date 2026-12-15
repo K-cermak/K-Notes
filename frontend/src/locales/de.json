@@ -210,6 +210,22 @@
       "mb": "Limit in MB",
       "defaultLabel": "Standardlimit pro Nutzer (MB)",
       "defaultHint": "Leer lassen für unbegrenzt. Admins sind nie begrenzt."
+    },
+    "history": {
+      "title": "Notizverlauf",
+      "description": "Frühere Versionen von Notizen werden auf dem Server aufbewahrt, damit versehentlich überschriebener Text zurückgeholt werden kann. Bilder sind nicht Teil einer Version.",
+      "mode": "Aufbewahren",
+      "modes": {
+        "off": "Keine Versionen (Verlauf ist aus)",
+        "versions": "Eine Anzahl Versionen jeder Notiz",
+        "days": "Versionen einer Anzahl Tage",
+        "unlimited": "Alle Versionen"
+      },
+      "versionsLabel": "Versionen je Notiz",
+      "daysLabel": "Tage",
+      "deleteTitle": "Frühere Versionen von Notizen löschen?",
+      "deleteOff": "Alle aufbewahrten Versionen aller Notizen werden gelöscht.",
+      "deleteFewer": "Versionen über dem neuen Limit werden sofort gelöscht."
     }
   },
   "errors": {
@@ -313,7 +329,8 @@
     "openOriginal": "Original öffnen",
     "dismissConflict": "Ausblenden",
     "showCheckboxes": "Kontrollkästchen anzeigen",
-    "hideCheckboxes": "Kontrollkästchen ausblenden"
+    "hideCheckboxes": "Kontrollkästchen ausblenden",
+    "history": "Versionsverlauf"
   },
   "checklist": {
     "item": "Listenelement",
@@ -551,5 +568,16 @@
     "title": "Captcha",
     "failed": "Das Captcha konnte nicht geladen werden.",
     "retry": "Noch einmal versuchen"
+  },
+  "history": {
+    "title": "Versionsverlauf",
+    "allVersions": "Alle Versionen",
+    "empty": "Noch keine früheren Versionen. Eine Version wird gespeichert, wenn die Notiz auf einem anderen Gerät geändert wird oder nach einer Bearbeitungspause.",
+    "offline": "Der Versionsverlauf braucht eine Verbindung zum Server.",
+    "restore": "Wiederherstellen",
+    "restoreTitle": "Diese Version wiederherstellen?",
+    "restoreMessage": "Der Text der Notiz wird durch diese Version ersetzt. Der aktuelle Text bleibt im Verlauf.",
+    "restored": "Version wiederhergestellt",
+    "unsent": "Änderungen an dieser Notiz haben den Server noch nicht erreicht. Versuche es erneut, sobald sie synchronisiert sind."
   }
 }

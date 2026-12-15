@@ -210,6 +210,22 @@
       "mb": "Ierobežojums (MB)",
       "defaultLabel": "Noklusējuma ierobežojums vienam lietotājam (MB)",
       "defaultHint": "Atstājiet tukšu, lai krātuve būtu neierobežota. Administratoriem ierobežojumu nav."
+    },
+    "history": {
+      "title": "Piezīmju vēsture",
+      "description": "Piezīmju iepriekšējās versijas tiek glabātas serverī, lai varētu atgūt kļūdas dēļ pārrakstītu tekstu. Attēli nav versijas daļa.",
+      "mode": "Glabāt",
+      "modes": {
+        "off": "Nevienu versiju (vēsture izslēgta)",
+        "versions": "Noteiktu skaitu katras piezīmes versiju",
+        "days": "Versijas no noteikta dienu skaita",
+        "unlimited": "Visas versijas"
+      },
+      "versionsLabel": "Katras piezīmes versiju skaits",
+      "daysLabel": "Dienu skaits",
+      "deleteTitle": "Vai dzēst piezīmju iepriekšējās versijas?",
+      "deleteOff": "Visas saglabātās visu piezīmju versijas tiks dzēstas.",
+      "deleteFewer": "Versijas virs jaunā ierobežojuma tiks dzēstas uzreiz."
     }
   },
   "errors": {
@@ -313,7 +329,8 @@
     "openOriginal": "Atvērt oriģinālu",
     "dismissConflict": "Nerādīt",
     "showCheckboxes": "Rādīt izvēles rūtiņas",
-    "hideCheckboxes": "Paslēpt izvēles rūtiņas"
+    "hideCheckboxes": "Paslēpt izvēles rūtiņas",
+    "history": "Versiju vēsture"
   },
   "checklist": {
     "item": "Saraksta vienums",
@@ -551,5 +568,16 @@
     "title": "Captcha",
     "failed": "Neizdevās ielādēt captcha.",
     "retry": "Mēģināt vēlreiz"
+  },
+  "history": {
+    "title": "Versiju vēsture",
+    "allVersions": "Visas versijas",
+    "empty": "Iepriekšēju versiju vēl nav. Versija tiek saglabāta, kad piezīme tiek mainīta citā ierīcē vai pēc pārtraukuma rediģēšanā.",
+    "offline": "Versiju vēsturei nepieciešams savienojums ar serveri.",
+    "restore": "Atjaunot",
+    "restoreTitle": "Vai atjaunot šo versiju?",
+    "restoreMessage": "Piezīmes teksts tiks aizstāts ar šo versiju. Pašreizējais teksts paliks vēsturē.",
+    "restored": "Versija atjaunota",
+    "unsent": "Šīs piezīmes izmaiņas vēl nav sasniegušas serveri. Mēģiniet vēlreiz, kad tās būs sinhronizētas."
   }
 }

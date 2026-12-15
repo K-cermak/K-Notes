@@ -210,6 +210,22 @@
       "mb": "Limit in MB",
       "defaultLabel": "Default limit per user (MB)",
       "defaultHint": "Leave empty for unlimited. Admins are never limited."
+    },
+    "history": {
+      "title": "Note history",
+      "description": "Earlier versions of notes are kept on the server, so text overwritten by mistake can be brought back. Images are not part of a version.",
+      "mode": "Keep",
+      "modes": {
+        "off": "No versions (history is off)",
+        "versions": "A number of versions of each note",
+        "days": "Versions from a number of days",
+        "unlimited": "All versions"
+      },
+      "versionsLabel": "Versions of each note",
+      "daysLabel": "Days",
+      "deleteTitle": "Delete earlier versions of notes?",
+      "deleteOff": "Every kept version of every note will be deleted.",
+      "deleteFewer": "Versions beyond the new limit will be deleted at once."
     }
   },
   "errors": {
@@ -313,7 +329,8 @@
     "openOriginal": "Open original",
     "dismissConflict": "Dismiss",
     "showCheckboxes": "Show checkboxes",
-    "hideCheckboxes": "Hide checkboxes"
+    "hideCheckboxes": "Hide checkboxes",
+    "history": "Version history"
   },
   "checklist": {
     "item": "List item",
@@ -551,5 +568,16 @@
     "title": "Captcha",
     "failed": "The captcha could not be loaded.",
     "retry": "Try again"
+  },
+  "history": {
+    "title": "Version history",
+    "allVersions": "All versions",
+    "empty": "No earlier versions yet. One is kept when the note is changed on another device, or after a pause in editing.",
+    "offline": "Version history needs a connection to the server.",
+    "restore": "Restore",
+    "restoreTitle": "Restore this version?",
+    "restoreMessage": "The note's text will be replaced with this version. The current text stays in the history.",
+    "restored": "Version restored",
+    "unsent": "Changes to this note have not reached the server yet. Try again once they are synced."
   }
 }

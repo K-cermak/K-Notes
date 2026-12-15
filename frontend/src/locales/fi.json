@@ -210,6 +210,22 @@
       "mb": "Raja (MB)",
       "defaultLabel": "Oletusraja käyttäjää kohden (MB)",
       "defaultHint": "Tyhjä tarkoittaa rajatonta. Ylläpitäjiä ei koskaan rajoiteta."
+    },
+    "history": {
+      "title": "Muistiinpanojen historia",
+      "description": "Muistiinpanojen aiemmat versiot säilytetään palvelimella, jotta vahingossa korvatun tekstin voi palauttaa. Kuvat eivät kuulu versioon.",
+      "mode": "Säilytä",
+      "modes": {
+        "off": "Ei versioita (historia on pois päältä)",
+        "versions": "Tietty määrä kunkin muistiinpanon versioita",
+        "days": "Versiot viimeisiltä päiviltä",
+        "unlimited": "Kaikki versiot"
+      },
+      "versionsLabel": "Versioita muistiinpanoa kohden",
+      "daysLabel": "Päiviä",
+      "deleteTitle": "Poistetaanko muistiinpanojen aiemmat versiot?",
+      "deleteOff": "Kaikkien muistiinpanojen kaikki säilytetyt versiot poistetaan.",
+      "deleteFewer": "Uuden rajan ylittävät versiot poistetaan heti."
     }
   },
   "errors": {
@@ -313,7 +329,8 @@
     "openOriginal": "Avaa alkuperäinen",
     "dismissConflict": "Ohita",
     "showCheckboxes": "Näytä valintaruudut",
-    "hideCheckboxes": "Piilota valintaruudut"
+    "hideCheckboxes": "Piilota valintaruudut",
+    "history": "Versiohistoria"
   },
   "checklist": {
     "item": "Luettelon kohde",
@@ -551,5 +568,16 @@
     "title": "Captcha",
     "failed": "Captchaa ei voitu ladata.",
     "retry": "Yritä uudelleen"
+  },
+  "history": {
+    "title": "Versiohistoria",
+    "allVersions": "Kaikki versiot",
+    "empty": "Aiempia versioita ei vielä ole. Versio tallennetaan, kun muistiinpanoa muutetaan toisella laitteella tai muokkauksen tauon jälkeen.",
+    "offline": "Versiohistoria tarvitsee yhteyden palvelimeen.",
+    "restore": "Palauta",
+    "restoreTitle": "Palautetaanko tämä versio?",
+    "restoreMessage": "Muistiinpanon teksti korvataan tällä versiolla. Nykyinen teksti jää historiaan.",
+    "restored": "Versio palautettu",
+    "unsent": "Tämän muistiinpanon muutokset eivät ole vielä ehtineet palvelimelle. Yritä uudelleen, kun ne on synkronoitu."
   }
 }

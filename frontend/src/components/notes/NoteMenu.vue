@@ -7,13 +7,18 @@ import {
   DropdownMenuTrigger,
 } from 'reka-ui'
 import { ref } from 'vue'
-import { Copy, EllipsisVertical, ListChecks, Tag, Trash2, Type, Undo2 } from '@lucide/vue'
+import { Copy, EllipsisVertical, History, ListChecks, Tag, Trash2, Type, Undo2 } from '@lucide/vue'
 import { useSheet } from '@/composables/useSheet'
 import { iconButton, menuItem, menuPanel } from '@/components/ui/menu'
 import SheetBackdrop from '@/components/ui/SheetBackdrop.vue'
 import SheetHandle from '@/components/ui/SheetHandle.vue'
 
-defineProps<{ trashed: boolean; checklist?: boolean }>()
+defineProps<{
+  trashed: boolean
+  checklist?: boolean
+  /** Offers the note's version history (SPEC 5.8). */
+  history?: boolean
+}>()
 
 const emit = defineEmits<{
   trash: []
@@ -22,6 +27,7 @@ const emit = defineEmits<{
   purge: []
   labels: []
   convert: [to: 'text' | 'checklist']
+  history: []
 }>()
 
 const open = ref(false)
@@ -81,6 +87,9 @@ function onCloseAutoFocus(event: Event): void {
               <Type :size="16" /> {{ $t('note.hideCheckboxes') }}
             </template>
             <template v-else> <ListChecks :size="16" /> {{ $t('note.showCheckboxes') }} </template>
+          </DropdownMenuItem>
+          <DropdownMenuItem v-if="history" :class="menuItem" @select="emit('history')">
+            <History :size="16" /> {{ $t('note.history') }}
           </DropdownMenuItem>
         </template>
       </DropdownMenuContent>

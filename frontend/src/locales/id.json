@@ -210,6 +210,22 @@
       "mb": "Batas dalam MB",
       "defaultLabel": "Batas default per pengguna (MB)",
       "defaultHint": "Kosongkan untuk tanpa batas. Admin tidak pernah dibatasi."
+    },
+    "history": {
+      "title": "Riwayat catatan",
+      "description": "Versi catatan sebelumnya disimpan di server, sehingga teks yang tertimpa secara tidak sengaja dapat dikembalikan. Gambar tidak termasuk dalam versi.",
+      "mode": "Simpan",
+      "modes": {
+        "off": "Tidak ada versi (riwayat nonaktif)",
+        "versions": "Sejumlah versi tiap catatan",
+        "days": "Versi dari sejumlah hari",
+        "unlimited": "Semua versi"
+      },
+      "versionsLabel": "Versi per catatan",
+      "daysLabel": "Hari",
+      "deleteTitle": "Hapus versi catatan sebelumnya?",
+      "deleteOff": "Semua versi tersimpan dari semua catatan akan dihapus.",
+      "deleteFewer": "Versi di atas batas baru akan langsung dihapus."
     }
   },
   "errors": {
@@ -313,7 +329,8 @@
     "openOriginal": "Buka yang asli",
     "dismissConflict": "Tutup",
     "showCheckboxes": "Tampilkan kotak centang",
-    "hideCheckboxes": "Sembunyikan kotak centang"
+    "hideCheckboxes": "Sembunyikan kotak centang",
+    "history": "Riwayat versi"
   },
   "checklist": {
     "item": "Item daftar",
@@ -551,5 +568,16 @@
     "title": "Captcha",
     "failed": "Captcha tidak dapat dimuat.",
     "retry": "Coba lagi"
+  },
+  "history": {
+    "title": "Riwayat versi",
+    "allVersions": "Semua versi",
+    "empty": "Belum ada versi sebelumnya. Satu versi disimpan saat catatan diubah di perangkat lain, atau setelah jeda dalam mengedit.",
+    "offline": "Riwayat versi memerlukan koneksi ke server.",
+    "restore": "Pulihkan",
+    "restoreTitle": "Pulihkan versi ini?",
+    "restoreMessage": "Teks catatan akan diganti dengan versi ini. Teks saat ini tetap ada di riwayat.",
+    "restored": "Versi dipulihkan",
+    "unsent": "Perubahan pada catatan ini belum sampai ke server. Coba lagi setelah disinkronkan."
   }
 }

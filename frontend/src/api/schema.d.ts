@@ -680,6 +680,63 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/history/{note_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Versions
+         * @description Earlier versions of a note, newest first (SPEC 5.8).
+         */
+        get: operations["list_versions"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/history/{note_id}/{version_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Version */
+        get: operations["get_version"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/history/{note_id}/{version_id}/restore": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Restore Version
+         * @description Makes the version the note's text; the text it replaces is kept as a version too.
+         */
+        post: operations["restore_version"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/blobs/{blob_hash}": {
         parameters: {
             query?: never;
@@ -1213,6 +1270,59 @@ export interface components {
              */
             status: "ok";
         };
+        /** HistoryItem */
+        HistoryItem: {
+            /** Text */
+            text: string;
+            /** Checked */
+            checked: boolean;
+        };
+        /** HistoryVersion */
+        HistoryVersion: {
+            /** Id */
+            id: string;
+            /** Edited At */
+            edited_at: number;
+            /** Saved At */
+            saved_at: number;
+            /**
+             * Type
+             * @enum {string}
+             */
+            type: "text" | "checklist";
+            /** Title */
+            title: string;
+            content: components["schemas"]["RichDoc"];
+            /** Items */
+            items: components["schemas"]["HistoryItem"][];
+        };
+        /** HistoryVersionSummary */
+        HistoryVersionSummary: {
+            /** Id */
+            id: string;
+            /**
+             * Edited At
+             * @description When the note was last edited in this state
+             */
+            edited_at: number;
+            /**
+             * Saved At
+             * @description When this state was replaced and kept
+             */
+            saved_at: number;
+            /**
+             * Type
+             * @enum {string}
+             */
+            type: "text" | "checklist";
+            /** Title */
+            title: string;
+            /**
+             * Preview
+             * @description The start of the text or items as plain text
+             */
+            preview: string;
+        };
         /** InstanceSettings */
         InstanceSettings: {
             /** Registration Enabled */
@@ -1231,6 +1341,17 @@ export interface components {
             max_image_mb: number;
             /** Session Days */
             session_days: number;
+            /**
+             * History Mode
+             * @description How note versions are kept (SPEC 5.8)
+             * @enum {string}
+             */
+            history_mode: "off" | "versions" | "days" | "unlimited";
+            /**
+             * History Limit
+             * @description Versions per note, or days, depending on history_mode
+             */
+            history_limit: number;
         };
         /** InstanceSettingsUpdate */
         InstanceSettingsUpdate: {
@@ -1244,6 +1365,13 @@ export interface components {
             max_image_mb?: number | null;
             /** Session Days */
             session_days?: number | null;
+            /** History Mode */
+            history_mode?: ("off" | "versions" | "days" | "unlimited") | null;
+            /**
+             * History Limit
+             * @description At most 1000 when keeping a number of versions
+             */
+            history_limit?: number | null;
         };
         /** InstanceStatus */
         InstanceStatus: {
@@ -1514,6 +1642,11 @@ export interface components {
             trash_retention_days: number;
             /** Max Image Mb */
             max_image_mb: number;
+            /**
+             * History Enabled
+             * @description Whether notes keep earlier versions (SPEC 5.8)
+             */
+            history_enabled: boolean;
             /** @description None when no captcha is configured */
             captcha: components["schemas"]["PublicCaptcha"] | null;
         };
@@ -1554,6 +1687,19 @@ export interface components {
             password: string;
             /** Captcha Token */
             captcha_token?: string | null;
+        };
+        /** RestoreRequest */
+        RestoreRequest: {
+            /** Device Id */
+            device_id: string;
+        };
+        /** RestoreResponse */
+        RestoreResponse: {
+            /**
+             * Seq
+             * @description The change counter after the restore; pull up to it
+             */
+            seq: number;
         };
         /** RichDoc */
         RichDoc: {
@@ -3050,6 +3196,105 @@ export interface operations {
                 };
                 content: {
                     "text/event-stream": unknown;
+                };
+            };
+            /** @description Default Response */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    list_versions: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                note_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HistoryVersionSummary"][];
+                };
+            };
+            /** @description Default Response */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    get_version: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                note_id: string;
+                version_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HistoryVersion"];
+                };
+            };
+            /** @description Default Response */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    restore_version: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                note_id: string;
+                version_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RestoreRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RestoreResponse"];
                 };
             };
             /** @description Default Response */

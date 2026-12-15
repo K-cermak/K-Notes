@@ -210,6 +210,22 @@
       "mb": "Ograničenje u MB",
       "defaultLabel": "Zadano ograničenje po korisniku (MB)",
       "defaultHint": "Ostavite prazno za neograničenu pohranu. Administratori nikad nisu ograničeni."
+    },
+    "history": {
+      "title": "Povijest bilježaka",
+      "description": "Ranije verzije bilježaka čuvaju se na poslužitelju kako bi se mogao vratiti tekst prebrisan greškom. Slike nisu dio verzije.",
+      "mode": "Čuvaj",
+      "modes": {
+        "off": "Nijednu verziju (povijest je isključena)",
+        "versions": "Određen broj verzija svake bilješke",
+        "days": "Verzije iz određenog broja dana",
+        "unlimited": "Sve verzije"
+      },
+      "versionsLabel": "Broj verzija svake bilješke",
+      "daysLabel": "Broj dana",
+      "deleteTitle": "Izbrisati ranije verzije bilježaka?",
+      "deleteOff": "Sve spremljene verzije svih bilježaka bit će izbrisane.",
+      "deleteFewer": "Verzije iznad novog ograničenja odmah će se izbrisati."
     }
   },
   "errors": {
@@ -313,7 +329,8 @@
     "openOriginal": "Otvori izvornik",
     "dismissConflict": "Odbaci",
     "showCheckboxes": "Prikaži potvrdne okvire",
-    "hideCheckboxes": "Sakrij potvrdne okvire"
+    "hideCheckboxes": "Sakrij potvrdne okvire",
+    "history": "Povijest verzija"
   },
   "checklist": {
     "item": "Stavka popisa",
@@ -551,5 +568,16 @@
     "title": "Captcha",
     "failed": "Captcha se nije mogla učitati.",
     "retry": "Pokušaj ponovno"
+  },
+  "history": {
+    "title": "Povijest verzija",
+    "allVersions": "Sve verzije",
+    "empty": "Još nema ranijih verzija. Verzija se sprema kad se bilješka promijeni na drugom uređaju ili nakon stanke u uređivanju.",
+    "offline": "Povijest verzija treba vezu s poslužiteljem.",
+    "restore": "Vrati",
+    "restoreTitle": "Vratiti ovu verziju?",
+    "restoreMessage": "Tekst bilješke zamijenit će se ovom verzijom. Trenutačni tekst ostaje u povijesti.",
+    "restored": "Verzija vraćena",
+    "unsent": "Promjene ove bilješke još nisu stigle do poslužitelja. Pokušajte ponovno kad se sinkroniziraju."
   }
 }

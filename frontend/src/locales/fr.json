@@ -210,6 +210,22 @@
       "mb": "Limite en Mo",
       "defaultLabel": "Limite par défaut par utilisateur (Mo)",
       "defaultHint": "Laissez vide pour ne fixer aucune limite. Les administrateurs ne sont jamais limités."
+    },
+    "history": {
+      "title": "Historique des notes",
+      "description": "Les versions antérieures des notes sont conservées sur le serveur, pour pouvoir récupérer un texte écrasé par erreur. Les images ne font pas partie d’une version.",
+      "mode": "Conserver",
+      "modes": {
+        "off": "Aucune version (historique désactivé)",
+        "versions": "Un nombre de versions de chaque note",
+        "days": "Les versions d’un nombre de jours",
+        "unlimited": "Toutes les versions"
+      },
+      "versionsLabel": "Versions de chaque note",
+      "daysLabel": "Jours",
+      "deleteTitle": "Supprimer les versions antérieures des notes ?",
+      "deleteOff": "Toutes les versions conservées de toutes les notes seront supprimées.",
+      "deleteFewer": "Les versions au-delà de la nouvelle limite seront supprimées immédiatement."
     }
   },
   "errors": {
@@ -313,7 +329,8 @@
     "openOriginal": "Ouvrir l’original",
     "dismissConflict": "Ignorer",
     "showCheckboxes": "Afficher les cases à cocher",
-    "hideCheckboxes": "Masquer les cases à cocher"
+    "hideCheckboxes": "Masquer les cases à cocher",
+    "history": "Historique des versions"
   },
   "checklist": {
     "item": "Élément de liste",
@@ -551,5 +568,16 @@
     "title": "Captcha",
     "failed": "Impossible de charger le captcha.",
     "retry": "Réessayer"
+  },
+  "history": {
+    "title": "Historique des versions",
+    "allVersions": "Toutes les versions",
+    "empty": "Aucune version antérieure pour l’instant. Une version est conservée quand la note est modifiée sur un autre appareil, ou après une pause dans l’édition.",
+    "offline": "L’historique des versions nécessite une connexion au serveur.",
+    "restore": "Restaurer",
+    "restoreTitle": "Restaurer cette version ?",
+    "restoreMessage": "Le texte de la note sera remplacé par cette version. Le texte actuel reste dans l’historique.",
+    "restored": "Version restaurée",
+    "unsent": "Les modifications de cette note n’ont pas encore atteint le serveur. Réessayez une fois qu’elles sont synchronisées."
   }
 }

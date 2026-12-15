@@ -210,6 +210,22 @@
       "mb": "上限（MB）",
       "defaultLabel": "每位用户的默认上限（MB）",
       "defaultHint": "留空表示无限制。管理员不受限制。"
+    },
+    "history": {
+      "title": "笔记历史",
+      "description": "笔记的早期版本保存在服务器上，以便找回被误覆盖的文本。图片不包含在版本中。",
+      "mode": "保留",
+      "modes": {
+        "off": "不保留版本（历史已关闭）",
+        "versions": "每条笔记保留一定数量的版本",
+        "days": "保留一定天数内的版本",
+        "unlimited": "所有版本"
+      },
+      "versionsLabel": "每条笔记的版本数",
+      "daysLabel": "天数",
+      "deleteTitle": "要删除笔记的早期版本吗？",
+      "deleteOff": "所有笔记的全部已保存版本都将被删除。",
+      "deleteFewer": "超出新限制的版本将立即删除。"
     }
   },
   "errors": {
@@ -313,7 +329,8 @@
     "openOriginal": "打开原笔记",
     "dismissConflict": "忽略",
     "showCheckboxes": "显示复选框",
-    "hideCheckboxes": "隐藏复选框"
+    "hideCheckboxes": "隐藏复选框",
+    "history": "版本历史"
   },
   "checklist": {
     "item": "列表项",
@@ -551,5 +568,16 @@
     "title": "人机验证",
     "failed": "无法加载人机验证。",
     "retry": "重试"
+  },
+  "history": {
+    "title": "版本历史",
+    "allVersions": "所有版本",
+    "empty": "还没有早期版本。当笔记在其他设备上被修改，或编辑停顿一段时间后，会保存一个版本。",
+    "offline": "版本历史需要连接到服务器。",
+    "restore": "恢复",
+    "restoreTitle": "要恢复此版本吗？",
+    "restoreMessage": "笔记的文本将被替换为此版本。当前文本会保留在历史中。",
+    "restored": "已恢复版本",
+    "unsent": "此笔记的更改尚未到达服务器。请在同步完成后重试。"
   }
 }

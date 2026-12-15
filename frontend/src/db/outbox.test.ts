@@ -26,6 +26,24 @@ describe('outbox coalescing', () => {
     expect(entries[0]!.opId).not.toBe(first!.opId)
   })
 
+  it('sends the version an edit was based on, also when it joins a newer op', async () => {
+    const db = testDatabase()
+    const id = await createNote({ title: 'One' }, db)
+    await db.notes.update(id, { serverSeq: 9 })
+    await db.outbox.clear()
+
+    // The editor still shows version 5 although a pull has brought version 9.
+    await updateNote(id, { title: 'Typed into version 5' }, db, 5)
+    expect((await db.outbox.toArray())[0]!.baseSeq).toBe(5)
+
+    await db.outbox.clear()
+    await updateNote(id, { color: 'mint' }, db)
+    await updateNote(id, { title: 'Again' }, db, 5)
+    const entries = await db.outbox.toArray()
+    expect(entries).toHaveLength(1)
+    expect(entries[0]!.baseSeq).toBe(5)
+  })
+
   it('does not merge into an op that is being pushed', async () => {
     const db = testDatabase()
     const id = await createNote({}, db)

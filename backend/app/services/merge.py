@@ -1,18 +1,20 @@
 """The single write path for note data: applies client ops with the merge rules of SPEC 5.
 
 Every change to a synced row goes through a Batch, which bumps the user's change counter, stamps
-field metadata, settles concurrent edits field by field and creates conflict copies.
+field metadata, settles concurrent edits field by field, creates conflict copies and records note
+history.
 """
 
 import json
 import uuid
 from dataclasses import dataclass, field
-from typing import Any
+from typing import Any, Literal
 
 from pydantic import BaseModel, ValidationError
 from sqlalchemy import func, inspect, select
 from sqlalchemy.orm import Session
 
+from app.errors import ConflictError
 from app.models import AppliedOp, Attachment, Blob, ChecklistItem, Label, Note, NoteLabel, User
 from app.models.sync import FieldMeta
 from app.schemas.richtext import MAX_CONTENT_CHARS, empty_doc
@@ -27,7 +29,7 @@ from app.schemas.sync import (
     PushRequest,
     PushResponse,
 )
-from app.services import clock
+from app.services import clock, history
 from app.services.positions import key_between
 
 SERVER_DEVICE = "server"
@@ -450,15 +452,80 @@ class Batch:
         row.seq = self._bump()
 
     def _purge_note(self, note: Note) -> None:
+        history.forget(self.db, self.user.id, note.id)
         self._tombstone(note)
         for model in (ChecklistItem, Attachment, NoteLabel):
             for child in self._children(model, note.id):
                 self._tombstone(child)
 
-    # Conflict copies
+    # Note history and conflict copies
+
+    def _items_state(self, note_id: str) -> list[dict[str, Any]]:
+        return [_columns(i) for i in self._children(ChecklistItem, note_id)]
+
+    def record_history(self, note: Note, *, force: bool = False) -> None:
+        """Keep the note as it was before this batch, if its text changed since then (SPEC 5.8)."""
+        snapshot = self._snapshots.get(note.id)
+        if snapshot is None:
+            return
+        before = history.state(snapshot.note, snapshot.items)
+        if not force and before == history.state(_columns(note), self._items_state(note.id)):
+            return
+        history.record(self.db, self.user.id, snapshot.note, before, self.device, self.now, force=force)
+
+    def restore(self, note: Note, data: dict[str, Any]) -> None:
+        """Set the note's text to a kept version, keeping the current text as a version first.
+
+        The ops are based on the current state, so they apply rather than being settled as concurrent.
+        """
+        self._snapshot(note.id)
+        self.record_history(note, force=True)
+        self._run(
+            "note", note.id, "upsert", {name: data[name] for name in ("type", "title", "content")}, note.seq
+        )
+        current = sorted(self._children(ChecklistItem, note.id), key=lambda item: (item.position, item.id))
+        if [{"text": i.text, "checked": i.checked} for i in current] == data["items"]:
+            return
+        for item in current:
+            self._run("checklist_item", item.id, "purge", {}, item.seq)
+        position: str | None = None
+        for item in data["items"]:
+            position = key_between(position, None)
+            fields = {
+                "note_id": note.id,
+                "text": item["text"],
+                "checked": item["checked"],
+                "position": position,
+            }
+            self._run("checklist_item", str(uuid.uuid4()), "upsert", fields, 0)
+
+    def _run(
+        self,
+        entity: str,
+        row_id: str,
+        kind: Literal["upsert", "purge"],
+        fields: dict[str, Any],
+        base_seq: int,
+    ) -> None:
+        op = Op(
+            op_id=str(uuid.uuid4()),
+            entity=entity,
+            id=row_id,
+            kind=kind,
+            fields=fields,
+            base_seq=base_seq,
+            edited_at=self.now,
+        )
+        result = self.apply(op)
+        if result.status != "applied":
+            raise ConflictError(result.error or result.status, "The version could not be restored")
 
     def finish(self) -> None:
-        """Create one conflict copy per note that lost a content value in this batch (SPEC 5.5)."""
+        """Record history, and create one conflict copy per note that lost a content value (SPEC 5.5)."""
+        for note_id in sorted(self._snapshots):
+            note = self._get(Note, note_id)
+            if note is not None and not note.deleted:
+                self.record_history(note)
         for note_id in sorted(self._conflicts.notes):
             original = self._get(Note, note_id)
             snapshot = self._snapshots.get(note_id)
@@ -577,3 +644,13 @@ def purge_note(db: Session, user: User, note: Note) -> None:
         edited_at=batch.now,
     )
     batch.apply(op)
+
+
+def restore_version(db: Session, user: User, note: Note, data: dict[str, Any], device_id: str) -> None:
+    """Make a kept version the note's current text, as the given device (SPEC 5.8)."""
+    if note.trashed_at is not None:
+        raise ConflictError("note_trashed", "Restore the note from the trash first")
+    batch = Batch(db, user, device_id)
+    batch.restore(note, data)
+    batch.finish()
+    db.commit()

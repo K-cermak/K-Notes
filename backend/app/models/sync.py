@@ -125,3 +125,22 @@ class Blob(Base):
     size: Mapped[int]
     mime: Mapped[str] = mapped_column(String(32))
     created_at: Mapped[int]
+
+
+class NoteVersion(Base):
+    """An earlier state of a note's text, kept on the server only (SPEC 5.8)."""
+
+    __tablename__ = "note_versions"
+    __table_args__ = (
+        ForeignKeyConstraint(["user_id", "note_id"], ["notes.user_id", "notes.id"], ondelete="CASCADE"),
+        Index("ix_note_versions_note", "user_id", "note_id", "saved_at"),
+        Index("ix_note_versions_saved_at", "saved_at"),
+    )
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    user_id: Mapped[str] = mapped_column(String(36), ForeignKey("users.id", ondelete="CASCADE"))
+    note_id: Mapped[str] = mapped_column(String(36))
+    saved_at: Mapped[int]
+    edited_at: Mapped[int]
+    device: Mapped[str] = mapped_column(String(64))
+    data: Mapped[dict[str, Any]] = mapped_column(JSON)

@@ -80,10 +80,16 @@ export async function createNote(
   return id
 }
 
+/**
+ * Writes the fields of the patch that differ from the local row. `basedOn` is the server version
+ * the edit was made on, when the editor shows an older version than the local row now holds; it
+ * becomes the op's base_seq, so the server settles the edit as concurrent (SPEC 5.4).
+ */
 export async function updateNote(
   id: string,
   patch: NotePatch,
   db: NotesDatabase = defaultDb,
+  basedOn?: number,
 ): Promise<void> {
   await db.transaction('rw', [...searchTables(db), db.outbox], async () => {
     const note = await db.notes.get(id)
@@ -96,7 +102,7 @@ export async function updateNote(
     if (Object.keys(changed).length === 0) return
     const contentEdit = CONTENT_FIELDS.some((key) => key in changed)
     await db.notes.update(id, { ...changed, ...(contentEdit ? { updated_at: Date.now() } : {}) })
-    await enqueueUpsert(db, 'note', id, changed, note.serverSeq)
+    await enqueueUpsert(db, 'note', id, changed, basedOn ?? note.serverSeq)
     if (contentEdit) await refreshSearchText(db, [id])
   })
 }

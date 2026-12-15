@@ -210,6 +210,22 @@
       "mb": "Limitas MB",
       "defaultLabel": "Numatytasis limitas vienam naudotojui (MB)",
       "defaultHint": "Palikite tuščią, jei limito nereikia. Administratoriams limitas niekada netaikomas."
+    },
+    "history": {
+      "title": "Užrašų istorija",
+      "description": "Ankstesnės užrašų versijos saugomos serveryje, kad būtų galima susigrąžinti per klaidą perrašytą tekstą. Paveikslėliai nėra versijos dalis.",
+      "mode": "Saugoti",
+      "modes": {
+        "off": "Jokių versijų (istorija išjungta)",
+        "versions": "Tam tikrą kiekvieno užrašo versijų skaičių",
+        "days": "Tam tikro dienų skaičiaus versijas",
+        "unlimited": "Visas versijas"
+      },
+      "versionsLabel": "Kiekvieno užrašo versijų skaičius",
+      "daysLabel": "Dienų skaičius",
+      "deleteTitle": "Ištrinti ankstesnes užrašų versijas?",
+      "deleteOff": "Visos išsaugotos visų užrašų versijos bus ištrintos.",
+      "deleteFewer": "Versijos, viršijančios naują ribą, bus iškart ištrintos."
     }
   },
   "errors": {
@@ -313,7 +329,8 @@
     "openOriginal": "Atidaryti originalą",
     "dismissConflict": "Uždaryti",
     "showCheckboxes": "Rodyti žymimuosius langelius",
-    "hideCheckboxes": "Slėpti žymimuosius langelius"
+    "hideCheckboxes": "Slėpti žymimuosius langelius",
+    "history": "Versijų istorija"
   },
   "checklist": {
     "item": "Sąrašo elementas",
@@ -551,5 +568,16 @@
     "title": "Captcha",
     "failed": "Nepavyko įkelti captcha.",
     "retry": "Bandyti dar kartą"
+  },
+  "history": {
+    "title": "Versijų istorija",
+    "allVersions": "Visos versijos",
+    "empty": "Ankstesnių versijų dar nėra. Versija išsaugoma, kai užrašas pakeičiamas kitame įrenginyje arba po pertraukos redaguojant.",
+    "offline": "Versijų istorijai reikia ryšio su serveriu.",
+    "restore": "Atkurti",
+    "restoreTitle": "Atkurti šią versiją?",
+    "restoreMessage": "Užrašo tekstas bus pakeistas šia versija. Dabartinis tekstas liks istorijoje.",
+    "restored": "Versija atkurta",
+    "unsent": "Šio užrašo pakeitimai dar nepasiekė serverio. Bandykite dar kartą, kai jie bus sinchronizuoti."
   }
 }

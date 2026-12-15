@@ -12,7 +12,8 @@ const props = defineProps<{
   dirty: boolean
 }>()
 const emit = defineEmits<{
-  text: [value: string]
+  /** Typed text, with the server version of the item it was typed into. */
+  text: [value: string, basedOn: number]
   check: [checked: boolean]
   remove: []
   /** Backspace in an empty item. */
@@ -23,13 +24,16 @@ const emit = defineEmits<{
 
 const field = ref<HTMLTextAreaElement | null>(null)
 const text = ref(props.item.text)
-const focused = ref(false)
+// The server version the text shown here comes from (see basedOn in NoteForm).
+let basedOn = props.item.serverSeq
 
-// Changes from other devices show up unless the user is typing here.
+// Changes from other devices show up unless there is typed text here that is not written yet.
 watch(
-  () => props.item.text,
-  (value) => {
-    if (!focused.value && !props.dirty) text.value = value
+  () => [props.item.text, props.item.serverSeq] as const,
+  ([value, seq]) => {
+    if (props.dirty) return
+    text.value = value
+    basedOn = seq
   },
 )
 
@@ -45,7 +49,7 @@ onMounted(() => field.value && observer.observe(field.value))
 onBeforeUnmount(() => observer.disconnect())
 
 function onInput(): void {
-  emit('text', text.value)
+  emit('text', text.value, basedOn)
 }
 
 function onKeydown(event: KeyboardEvent): void {
@@ -132,8 +136,6 @@ defineExpose({
       @input="onInput"
       @keydown="onKeydown"
       @paste="onPaste"
-      @focus="focused = true"
-      @blur="focused = false"
     />
     <!-- On touch screens only on the item being edited: always there, it was easy to hit by
          mistake, and nothing brings a removed item back. Pressing it leaves the focus in the item,
