@@ -345,6 +345,21 @@ function onKeydown(event: KeyboardEvent): void {
   }
 }
 
+/**
+ * A pasted image is attached like one picked with the button (SPEC 9, Editor). Handled before the
+ * body sees it, whose schema has no images and would drop it. Office apps put a picture of copied
+ * text on the clipboard beside the text, so a paste that has text stays a text paste.
+ */
+function onPaste(event: ClipboardEvent): void {
+  const data = event.clipboardData
+  if (!data || trashed.value || !loaded.value || data.getData('text/plain').trim()) return
+  const files = [...data.files].filter((file) => file.type.startsWith('image/'))
+  if (files.length === 0) return
+  event.preventDefault()
+  event.stopPropagation()
+  if (sync.hasRoom()) void images.attachFiles(ensureNote, files)
+}
+
 onBeforeUnmount(() => editor.value?.destroy())
 
 if (props.files?.length) void images.attachFiles(ensureNote, props.files)
@@ -358,6 +373,7 @@ defineExpose({ finish, color, loaded })
     :style="noteSurface(color)"
     data-testid="note-form"
     @keydown="onKeydown"
+    @paste.capture="onPaste"
   >
     <div
       v-if="back"

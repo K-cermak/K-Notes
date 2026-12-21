@@ -124,6 +124,43 @@ test('images open in a viewer and can be removed', async ({ browser }) => {
   await expect(card(page, 'Album').getByTestId('note-image')).toHaveCount(1)
 })
 
+/** Pastes into the focused element a clipboard holding one PNG and, optionally, some text. */
+async function paste(page: Page, buffer: Buffer, text = ''): Promise<void> {
+  await page.evaluate(
+    ({ bytes, text }) => {
+      const data = new DataTransfer()
+      data.items.add(new File([new Uint8Array(bytes)], 'pasted.png', { type: 'image/png' }))
+      if (text) data.setData('text/plain', text)
+      const event = new ClipboardEvent('paste', {
+        clipboardData: data,
+        bubbles: true,
+        cancelable: true,
+      })
+      document.activeElement?.dispatchEvent(event)
+    },
+    { bytes: [...buffer], text },
+  )
+}
+
+test('a pasted image is attached to the note', async ({ browser }) => {
+  const { page } = await signedIn(browser, await newUser(browser))
+  await page.getByTestId('composer').click()
+  const form = page.getByTestId('note-form')
+  await form.getByTestId('editor-body').click()
+  await paste(page, RED)
+  await expect(form.getByTestId('note-image')).toHaveCount(1)
+  await form.getByTestId('editor-title').fill('Pasted')
+  await form.getByTestId('close-note').click()
+  await expect(card(page, 'Pasted').getByTestId('note-image')).toHaveCount(1)
+
+  // As from Word: the picture of the text is ignored and the text goes into the note.
+  await openNote(page, 'Pasted')
+  await page.getByTestId('editor-body').click()
+  await paste(page, BLUE, 'Copied text')
+  await expect(page.getByTestId('editor-body')).toContainText('Copied text')
+  await expect(page.getByTestId('editor').getByTestId('note-image')).toHaveCount(1)
+})
+
 test('with images on demand, an image downloads when tapped', async ({ browser }) => {
   const user = await newUser(browser)
   const a = await signedIn(browser, user)
