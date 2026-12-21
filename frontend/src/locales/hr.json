@@ -138,6 +138,9 @@
       "deleteTitle": "Izbrisati korisnika {name}?",
       "deleteMessage": "Račun, bilješke i slike tog korisnika trajno će se izbrisati."
     },
+    "signIn": {
+      "title": "Prijava"
+    },
     "registration": {
       "title": "Registracija",
       "label": "Dopusti svima izradu računa",

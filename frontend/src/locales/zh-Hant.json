@@ -138,6 +138,9 @@
       "deleteTitle": "要刪除 {name} 嗎？",
       "deleteMessage": "對方的帳戶、記事和圖片將遭到永久刪除。"
     },
+    "signIn": {
+      "title": "登入"
+    },
     "registration": {
       "title": "註冊",
       "label": "允許任何人建立帳戶",

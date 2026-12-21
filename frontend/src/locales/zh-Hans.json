@@ -138,6 +138,9 @@
       "deleteTitle": "要删除 {name} 吗？",
       "deleteMessage": "该用户的账号、笔记和图片将被永久删除。"
     },
+    "signIn": {
+      "title": "登录"
+    },
     "registration": {
       "title": "注册",
       "label": "允许任何人创建账号",

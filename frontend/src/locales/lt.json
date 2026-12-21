@@ -138,6 +138,9 @@
       "deleteTitle": "Ištrinti naudotoją {name}?",
       "deleteMessage": "Naudotojo paskyra, užrašai ir vaizdai bus ištrinti visam laikui."
     },
+    "signIn": {
+      "title": "Prisijungimas"
+    },
     "registration": {
       "title": "Registracija",
       "label": "Leisti bet kam susikurti paskyrą",

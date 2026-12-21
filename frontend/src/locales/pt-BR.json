@@ -138,6 +138,9 @@
       "deleteTitle": "Excluir {name}?",
       "deleteMessage": "A conta, as notas e as imagens dessa pessoa serão excluídas permanentemente."
     },
+    "signIn": {
+      "title": "Login"
+    },
     "registration": {
       "title": "Cadastro",
       "label": "Permitir que qualquer pessoa crie uma conta",

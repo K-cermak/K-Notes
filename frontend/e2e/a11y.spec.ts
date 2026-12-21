@@ -78,7 +78,10 @@ for (const colorScheme of ['light', 'dark'] as const) {
       '/settings/tokens',
       '/settings/storage',
       '/settings/device',
-      '/admin',
+      '/admin/users',
+      '/admin/sign-in',
+      '/admin/limits',
+      '/admin/instance',
     ]) {
       await page.goto(path)
       await expect(page.locator('main, [role=main]').first()).toBeVisible()

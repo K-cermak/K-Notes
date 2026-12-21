@@ -138,6 +138,9 @@
       "deleteTitle": "Radera {name}?",
       "deleteMessage": "Användarens konto, anteckningar och bilder raderas permanent."
     },
+    "signIn": {
+      "title": "Inloggning"
+    },
     "registration": {
       "title": "Registrering",
       "label": "Tillåt alla att skapa ett konto",

@@ -138,6 +138,9 @@
       "deleteTitle": "Poistetaanko {name}?",
       "deleteMessage": "Käyttäjän tili, muistiinpanot ja kuvat poistetaan pysyvästi."
     },
+    "signIn": {
+      "title": "Kirjautuminen"
+    },
     "registration": {
       "title": "Rekisteröityminen",
       "label": "Salli kenen tahansa luoda tili",

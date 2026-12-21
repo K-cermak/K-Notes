@@ -138,6 +138,9 @@
       "deleteTitle": "{name} verwijderen?",
       "deleteMessage": "Het account, de notities en de afbeeldingen van deze persoon worden definitief verwijderd."
     },
+    "signIn": {
+      "title": "Aanmelden"
+    },
     "registration": {
       "title": "Registratie",
       "label": "Iedereen mag een account maken",

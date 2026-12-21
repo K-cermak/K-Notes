@@ -138,6 +138,9 @@
       "deleteTitle": "{name} silinsin mi?",
       "deleteMessage": "Kullanıcının hesabı, notları ve görselleri kalıcı olarak silinir."
     },
+    "signIn": {
+      "title": "Oturum açma"
+    },
     "registration": {
       "title": "Kayıt",
       "label": "Herkesin hesap oluşturmasına izin ver",

@@ -138,6 +138,9 @@
       "deleteTitle": "{name} を削除しますか？",
       "deleteMessage": "このユーザーのアカウント、メモ、画像が完全に削除されます。"
     },
+    "signIn": {
+      "title": "サインイン"
+    },
     "registration": {
       "title": "登録",
       "label": "誰でもアカウントを作成できるようにする",

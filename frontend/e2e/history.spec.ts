@@ -98,7 +98,7 @@ test('a note that has not reached the server offers no history', async ({ browse
 test('an admin sets how note history is kept, and keeping fewer asks first', async ({
   browser,
 }) => {
-  const { page } = await adminPage(browser)
+  const { page } = await adminPage(browser, 'limits')
   const form = page.getByTestId('history-settings')
   const mode = form.getByLabel('Keep')
   const save = form.getByRole('button', { name: 'Save' })

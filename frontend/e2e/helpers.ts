@@ -84,8 +84,11 @@ export async function accountMenu(page: Page, item: string): Promise<void> {
   await page.getByRole('menuitem', { name: item }).click()
 }
 
-/** The admin signed in on a context of their own, on the administration page. */
-export async function adminPage(browser: Browser) {
+/** The admin signed in on a context of their own, on a tab of the administration. */
+export async function adminPage(
+  browser: Browser,
+  tab: 'users' | 'sign-in' | 'limits' | 'instance' = 'users',
+) {
   const context = await browser.newContext()
   const page = await context.newPage()
   await page.goto('/login')
@@ -93,6 +96,6 @@ export async function adminPage(browser: Browser) {
   await page.getByLabel('Password').fill(admin.password)
   await page.getByRole('button', { name: 'Sign in' }).click()
   await expect(page.getByTestId('sync-status')).toBeVisible()
-  await page.goto('/admin')
+  await page.goto(`/admin/${tab}`)
   return { context, page }
 }
