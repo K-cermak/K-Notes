@@ -69,10 +69,11 @@ const canSync = computed(() => sync.state !== 'syncing' && sync.state !== 'unaut
           aria-hidden="true"
         />
         <!-- Drawn before the icon, outside the button, in room the top bar keeps free for it, so the
-           search field beside it never changes width. -->
+           search field beside it never changes width. The trim leaves the box only the height of
+           the digits: centring the full line box sets them visibly above the middle of the icon. -->
         <span
           v-if="sync.unsent > 0"
-          class="ui-meta pointer-events-none absolute end-[calc(50%+14px)]"
+          class="ui-meta pointer-events-none absolute end-[calc(50%+14px)] [text-box:trim-both_cap_alphabetic]"
           data-testid="unsent"
           aria-hidden="true"
         >
