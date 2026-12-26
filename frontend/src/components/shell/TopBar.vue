@@ -43,10 +43,14 @@ const session = useSessionStore()
         branding.name
       }}</span>
     </RouterLink>
-    <!-- The end margin is the room for the count of unsent changes, up to "99+". -->
-    <SearchField ref="search" class="ms-1 me-4 sm:mx-4" />
+    <!-- The end margin is the room for the count of unsent changes, up to "99+"; it follows the text
+       size, as the count does. A touch-sized sync button already lends the count some of its width. -->
+    <SearchField
+      ref="search"
+      class="ms-1 me-[calc(var(--type)+4px)] sm:ms-4 pointer-coarse:me-[var(--type)]"
+    />
     <div class="hidden flex-1 lg:block" />
-    <SyncStatus keep-width />
+    <SyncStatus />
     <template v-if="!compact">
       <button
         type="button"

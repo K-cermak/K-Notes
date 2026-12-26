@@ -10,11 +10,6 @@ import SheetBackdrop from '@/components/ui/SheetBackdrop.vue'
 import SheetHandle from '@/components/ui/SheetHandle.vue'
 import { useSyncStore } from '@/stores/sync'
 
-/**
- * With keepWidth the count of unsent changes is drawn before the icon, outside the button, in room
- * the bar keeps free for it, so the search field beside it never changes width.
- */
-const props = defineProps<{ keepWidth?: boolean }>()
 const sync = useSyncStore()
 const open = ref(false)
 const sheet = useSheet(open)
@@ -73,10 +68,11 @@ const canSync = computed(() => sync.state !== 'syncing' && sync.state !== 'unaut
           ]"
           aria-hidden="true"
         />
+        <!-- Drawn before the icon, outside the button, in room the top bar keeps free for it, so the
+           search field beside it never changes width. -->
         <span
           v-if="sync.unsent > 0"
-          class="ui-meta order-first tabular-nums"
-          :class="props.keepWidth && 'pointer-events-none absolute end-[calc(50%+14px)]'"
+          class="ui-meta pointer-events-none absolute end-[calc(50%+14px)]"
           data-testid="unsent"
           aria-hidden="true"
         >
