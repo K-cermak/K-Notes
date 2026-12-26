@@ -43,9 +43,10 @@ const session = useSessionStore()
         branding.name
       }}</span>
     </RouterLink>
-    <SearchField ref="search" class="mx-1 sm:mx-4" />
+    <!-- The end margin is the room for the count of unsent changes, up to "99+". -->
+    <SearchField ref="search" class="ms-1 me-4 sm:mx-4" />
     <div class="hidden flex-1 lg:block" />
-    <SyncStatus />
+    <SyncStatus keep-width />
     <template v-if="!compact">
       <button
         type="button"

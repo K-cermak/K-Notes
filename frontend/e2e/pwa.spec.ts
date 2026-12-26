@@ -51,12 +51,19 @@ test('an edit made offline survives a reload offline and syncs once back online'
   await addNote(page, 'Packing list')
   await expect(page.getByTestId('unsent')).toHaveCount(0)
   await controlled(page)
+  const search = page.getByTestId('search')
+  const before = (await search.boundingBox())!
 
   await context.setOffline(true)
   await retitle(page, 'Packing list', 'Packing list, edited offline')
   await page.reload()
   await expect(card(page, 'Packing list, edited offline')).toBeVisible()
   await expect(page.getByTestId('unsent')).toHaveText('1')
+  // The count sits before the sync icon without narrowing the search field.
+  expect(await search.boundingBox()).toEqual(before)
+  const icon = (await page.getByTestId('sync-status').locator('svg').first().boundingBox())!
+  const count = (await page.getByTestId('unsent').boundingBox())!
+  expect(count.x + count.width).toBeLessThanOrEqual(icon.x)
 
   await context.setOffline(false)
   await expect(page.getByTestId('unsent')).toHaveCount(0)
