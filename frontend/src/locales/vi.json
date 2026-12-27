@@ -537,6 +537,16 @@
     },
     "security": {
       "title": "Bảo mật"
+    },
+    "about": {
+      "title": "Giới thiệu",
+      "madeBy": "Được tạo bởi {author} ({company}) và phát hành dưới dạng phần mềm tự do, mã nguồn mở theo giấy phép MIT.",
+      "website": "Trang web",
+      "source": "Mã nguồn trên GitHub",
+      "report": "Báo cáo sự cố",
+      "notices": "Thông báo về phần mềm bên thứ ba",
+      "description": "Ghi chú tự lưu trữ, hoạt động ngoại tuyến và đồng bộ giữa các thiết bị của bạn.",
+      "inspired": "Lấy cảm hứng từ Google Keep. Không liên kết với Google và không được Google bảo trợ."
     }
   },
   "images": {

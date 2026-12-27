@@ -537,6 +537,16 @@
     },
     "security": {
       "title": "Zabezpečení"
+    },
+    "about": {
+      "title": "O aplikaci",
+      "madeBy": "Vytvořil {author} ({company}). Aplikace je svobodný software s otevřeným zdrojovým kódem pod licencí MIT.",
+      "website": "Web",
+      "source": "Zdrojový kód na GitHubu",
+      "report": "Nahlásit problém",
+      "notices": "Licence softwaru třetích stran",
+      "description": "Poznámky na vlastním serveru, které fungují offline a synchronizují se mezi vašimi zařízeními.",
+      "inspired": "Inspirováno aplikací Google Keep. Není nijak spojeno se společností Google ani jí podporováno."
     }
   },
   "images": {

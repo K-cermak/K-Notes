@@ -6,6 +6,7 @@ import vue from '@vitejs/plugin-vue'
 import tailwindcss from '@tailwindcss/vite'
 import VueI18nPlugin from '@intlify/unplugin-vue-i18n/vite'
 import { VitePWA } from 'vite-plugin-pwa'
+import { thirdPartyNotices } from './scripts/thirdPartyNotices'
 
 const brandingPath = fileURLToPath(new URL('../branding.json', import.meta.url))
 const branding = JSON.parse(readFileSync(brandingPath, 'utf8')) as Record<string, string>
@@ -25,12 +26,20 @@ function brandingHtml(): Plugin {
   }
 }
 
+// generateSW builds the service worker with Workbox outside Vite, so its modules are read from the output.
+const notices = thirdPartyNotices({
+  workboxIn: ['sw.js', 'workbox-*.js'],
+  // vue-draggable-plus is pinned, so the SortableJS it carries stays this version.
+  inlined: { 'vue-draggable-plus': ['scripts/notices/sortablejs.txt'] },
+})
+
 export default defineConfig({
   plugins: [
     vue(),
     tailwindcss(),
     VueI18nPlugin({ include: [fileURLToPath(new URL('./src/locales/*.json', import.meta.url))] }),
     brandingHtml(),
+    notices.app,
     VitePWA({
       // The app shows "Update available" and reloads only when asked (SPEC 10).
       registerType: 'prompt',
@@ -68,7 +77,7 @@ export default defineConfig({
         globIgnores: ['captcha.html'],
         navigateFallback: '/index.html',
         // The API is never cached: notes live in IndexedDB, and responses are per user.
-        navigateFallbackDenylist: [/^\/api\//, /^\/captcha\.html/],
+        navigateFallbackDenylist: [/^\/api\//, /^\/captcha\.html/, /^\/third-party-notices\.txt/],
         cleanupOutdatedCaches: true,
         // The first visit, such as the first launch from the iOS Home Screen, is protected offline
         // at once rather than from the next start. An update still waits for "Reload".
@@ -92,11 +101,11 @@ export default defineConfig({
   },
   server: {
     fs: { allow: ['..'] },
-    proxy: { '/api': 'http://localhost:8000' },
+    proxy: { '/api': 'http://localhost:8000', '/third-party-notices.txt': 'http://localhost:8000' },
   },
   test: {
     environment: 'jsdom',
-    include: ['src/**/*.test.ts'],
+    include: ['src/**/*.test.ts', 'scripts/**/*.test.ts'],
     setupFiles: ['fake-indexeddb/auto'],
   },
 })

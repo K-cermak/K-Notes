@@ -537,6 +537,16 @@
     },
     "security": {
       "title": "Beveiliging"
+    },
+    "about": {
+      "title": "Over",
+      "madeBy": "Gemaakt door {author} ({company}) en uitgebracht als vrije, opensourcesoftware onder de MIT-licentie.",
+      "website": "Website",
+      "source": "Broncode op GitHub",
+      "report": "Een probleem melden",
+      "notices": "Kennisgevingen voor software van derden",
+      "description": "Zelfgehoste notities die offline werken en tussen je apparaten synchroniseren.",
+      "inspired": "Geïnspireerd door Google Keep. Niet verbonden aan of goedgekeurd door Google."
     }
   },
   "images": {

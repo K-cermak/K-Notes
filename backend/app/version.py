@@ -1,3 +1,4 @@
 from importlib.metadata import version
 
-VERSION = version("notes-backend")
+PACKAGE = "notes-backend"
+VERSION = version(PACKAGE)

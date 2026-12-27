@@ -537,6 +537,16 @@
     },
     "security": {
       "title": "Zabezpieczenia"
+    },
+    "about": {
+      "title": "O aplikacji",
+      "madeBy": "Autor: {author} ({company}). Wydane jako wolne oprogramowanie o otwartym kodzie źródłowym na licencji MIT.",
+      "website": "Strona internetowa",
+      "source": "Kod źródłowy w serwisie GitHub",
+      "report": "Zgłoś problem",
+      "notices": "Informacje o oprogramowaniu innych firm",
+      "description": "Notatki na własnym serwerze, które działają offline i synchronizują się między twoimi urządzeniami.",
+      "inspired": "Inspirowane Google Keep. Niepowiązane z Google ani przez Google niepopierane."
     }
   },
   "images": {

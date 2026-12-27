@@ -537,6 +537,16 @@
     },
     "security": {
       "title": "Biztonság"
+    },
+    "about": {
+      "title": "Névjegy",
+      "madeBy": "Készítette: {author} ({company}). Szabad, nyílt forráskódú szoftverként jelent meg MIT-licenc alatt.",
+      "website": "Weboldal",
+      "source": "Forráskód a GitHubon",
+      "report": "Probléma jelentése",
+      "notices": "Harmadik féltől származó szoftverek közleményei",
+      "description": "Saját szerveren futó jegyzetek, amelyek offline is működnek, és szinkronizálódnak az eszközeid között.",
+      "inspired": "A Google Keep ihlette. Nem kapcsolódik a Google-höz, és a Google nem támogatja."
     }
   },
   "images": {

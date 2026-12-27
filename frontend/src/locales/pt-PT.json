@@ -537,6 +537,16 @@
     },
     "security": {
       "title": "Segurança"
+    },
+    "about": {
+      "title": "Acerca",
+      "madeBy": "Criado por {author} ({company}) e publicado como software livre e de código aberto sob a licença MIT.",
+      "website": "Site",
+      "source": "Código-fonte no GitHub",
+      "report": "Comunicar um problema",
+      "notices": "Avisos de software de terceiros",
+      "description": "Notas alojadas no seu próprio servidor, que funcionam sem ligação e se sincronizam entre os seus dispositivos.",
+      "inspired": "Inspirado no Google Keep. Sem ligação à Google nem apoiado por ela."
     }
   },
   "images": {

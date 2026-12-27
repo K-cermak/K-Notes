@@ -537,6 +537,16 @@
     },
     "security": {
       "title": "Säkerhet"
+    },
+    "about": {
+      "title": "Om",
+      "madeBy": "Skapad av {author} ({company}) och släppt som fri programvara med öppen källkod under MIT-licensen.",
+      "website": "Webbplats",
+      "source": "Källkod på GitHub",
+      "report": "Rapportera ett problem",
+      "notices": "Meddelanden om tredjepartsprogramvara",
+      "description": "Egenvärdade anteckningar som fungerar offline och synkas mellan dina enheter.",
+      "inspired": "Inspirerad av Google Keep. Inte ansluten till eller godkänd av Google."
     }
   },
   "images": {

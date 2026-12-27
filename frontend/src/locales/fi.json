@@ -537,6 +537,16 @@
     },
     "security": {
       "title": "Suojaus"
+    },
+    "about": {
+      "title": "Tietoja",
+      "madeBy": "Tekijä: {author} ({company}). Julkaistu vapaana avoimen lähdekoodin ohjelmistona MIT-lisenssillä.",
+      "website": "Verkkosivusto",
+      "source": "Lähdekoodi GitHubissa",
+      "report": "Ilmoita ongelmasta",
+      "notices": "Kolmansien osapuolten ohjelmistojen ilmoitukset",
+      "description": "Omalla palvelimella toimivat muistiinpanot, jotka toimivat offline-tilassa ja synkronoituvat laitteidesi välillä.",
+      "inspired": "Google Keepin inspiroima. Ei yhteydessä Googleen eikä Googlen hyväksymä."
     }
   },
   "images": {

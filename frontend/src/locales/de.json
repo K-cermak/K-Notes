@@ -537,6 +537,16 @@
     },
     "security": {
       "title": "Sicherheit"
+    },
+    "about": {
+      "title": "Über",
+      "madeBy": "Entwickelt von {author} ({company}) und als freie Open-Source-Software unter der MIT-Lizenz veröffentlicht.",
+      "website": "Website",
+      "source": "Quellcode auf GitHub",
+      "report": "Problem melden",
+      "notices": "Hinweise zu Drittanbieter-Software",
+      "description": "Selbst gehostete Notizen, die offline funktionieren und zwischen deinen Geräten synchronisiert werden.",
+      "inspired": "Inspiriert von Google Keep. Nicht mit Google verbunden und nicht von Google unterstützt."
     }
   },
   "images": {
