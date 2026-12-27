@@ -110,7 +110,7 @@ just icons            # render the PWA icons in frontend/public from icon.svg
 just screenshots      # render the README and website screenshots into Images/ from the built image
 ```
 
-Toolchain: Python 3.14 (`backend/.python-version`), Node 26 (`.node-version`), pnpm 12, TypeScript 5.9. The Node version matters: jsdom, used by Vitest, needs Node 22.22+ or newer. Playwright needs `pnpm exec playwright install chromium` once. The environment gotchas and notes are in `private/Notes.md`.
+Toolchain: Python 3.15 (`backend/.python-version`), Node 26 (`.node-version`), pnpm 12, TypeScript 6. TypeScript stays on 6.0 until typescript-eslint supports 7. The Node version matters: jsdom, used by Vitest, needs Node 22.22+ or newer. Playwright needs `pnpm exec playwright install chromium` once. The environment gotchas and notes are in `private/Notes.md`.
 
 ## Releases
 

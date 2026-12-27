@@ -3,7 +3,7 @@
 # The build output is plain JS and CSS, so it is built once on the native platform, not under emulation.
 FROM --platform=$BUILDPLATFORM node:26-slim AS frontend
 WORKDIR /app/frontend
-RUN npm install -g pnpm@12.21.0
+RUN npm install -g pnpm@12.31.0
 COPY frontend/package.json frontend/pnpm-lock.yaml frontend/pnpm-workspace.yaml ./
 RUN pnpm install --frozen-lockfile
 COPY branding.json /app/
@@ -11,7 +11,7 @@ COPY frontend/ ./
 RUN pnpm exec vite build
 
 # uv stays in this stage; the runtime image only gets the finished virtual environment.
-FROM python:3.14-slim AS backend
+FROM python:3.15-slim AS backend
 COPY --from=ghcr.io/astral-sh/uv:0.13 /uv /usr/local/bin/uv
 ENV UV_COMPILE_BYTECODE=1 \
     UV_LINK_MODE=copy \
@@ -24,7 +24,7 @@ COPY backend/ ./
 # An editable install: the .pth points at /app/backend, where the runtime stage puts the code.
 RUN uv sync --frozen --no-dev
 
-FROM python:3.14-slim AS runtime
+FROM python:3.15-slim AS runtime
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PATH=/app/.venv/bin:$PATH \

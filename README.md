@@ -235,7 +235,7 @@ People can then pick it under Settings → Profile.
 
 ## Development
 
-You need Python 3.14 with [uv](https://docs.astral.sh/uv/), Node 26 with pnpm 12, [just](https://just.systems/) and Docker.
+You need Python 3.15 with [uv](https://docs.astral.sh/uv/), Node 26 with pnpm 12, [just](https://just.systems/) and Docker.
 
 ```sh
 just setup                                       # install dependencies of both sides
