@@ -10,21 +10,30 @@ COPY branding.json /app/
 COPY frontend/ ./
 RUN pnpm exec vite build
 
-FROM python:3.14-slim AS runtime
+# uv stays in this stage; the runtime image only gets the finished virtual environment.
+FROM python:3.14-slim AS backend
 COPY --from=ghcr.io/astral-sh/uv:0.13 /uv /usr/local/bin/uv
-ENV PYTHONDONTWRITEBYTECODE=1 \
-    PYTHONUNBUFFERED=1 \
-    UV_COMPILE_BYTECODE=1 \
+ENV UV_COMPILE_BYTECODE=1 \
     UV_LINK_MODE=copy \
-    UV_PROJECT_ENVIRONMENT=/app/.venv \
-    PATH=/app/.venv/bin:$PATH \
-    APP_DATA_DIR=/data
+    UV_PYTHON_DOWNLOADS=never \
+    UV_PROJECT_ENVIRONMENT=/app/.venv
 WORKDIR /app/backend
 COPY backend/pyproject.toml backend/uv.lock ./
 RUN uv sync --frozen --no-dev --no-install-project
 COPY backend/ ./
+# An editable install: the .pth points at /app/backend, where the runtime stage puts the code.
 RUN uv sync --frozen --no-dev
-# The backend finds branding.json and the built frontend relative to itself, as in the repository.
+
+FROM python:3.14-slim AS runtime
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PATH=/app/.venv/bin:$PATH \
+    APP_DATA_DIR=/data
+WORKDIR /app/backend
+COPY --from=backend /app/.venv /app/.venv
+# The backend finds alembic/, branding.json and the built frontend relative to itself, as in the repository.
+COPY backend/alembic ./alembic
+COPY backend/app ./app
 COPY branding.json /app/
 COPY --from=frontend /app/frontend/dist /app/frontend/dist
 
