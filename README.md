@@ -15,7 +15,7 @@
 
 <br>
 
-Self-hosted notes with the layout and habits of Google Keep: quick notes, checklists, labels, colours and images. It installs on phones as a web app (PWA), works fully offline and syncs between devices within moments when online. One small server keeps everything in one directory, so a backup is a copy of that directory.
+Self-hosted notes inspired by Google Keep: quick notes, checklists, labels, colours and images. It installs on phones as a web app (PWA), works fully offline and syncs between devices within moments when online. One small server keeps everything in one directory, so a backup is a copy of that directory.
 
 > **Note:** K-Notes is heavily vibe-coded: most of its code was written with an AI assistant and only partly reviewed by a human. It is fine for everyday notes, but it is not recommended for critical systems or anywhere lost or wrong data could cause harm. Keep backups.
 
@@ -264,3 +264,6 @@ Please report vulnerabilities privately, not in public issues. How to do it is d
 
 MIT, see [LICENSE.md](LICENSE.md).
 
+<br>
+
+<sub>K-Notes is an independent project inspired by Google Keep. It is not affiliated with, endorsed by or sponsored by Google. Google Keep is a trademark of Google LLC.</sub>
