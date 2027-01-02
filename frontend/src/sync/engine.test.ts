@@ -233,6 +233,66 @@ describe('sync cycle', () => {
     expect(await db.outbox.count()).toBe(1)
   })
 
+  it('sends a change made while the batch is being put together', async () => {
+    const db = testDatabase()
+    const server = new FakeServer()
+    const id = await createNote({ title: 'Old' }, db)
+    let changed = false
+    const blobs: BlobTransfer = {
+      upload: () => Promise.resolve(),
+      download: () => Promise.resolve(),
+      // Runs after the outbox was read and before its ops are marked as on their way.
+      holdsBack: async () => {
+        if (!changed) await updateNote(id, { title: 'New', pinned: true }, db)
+        changed = true
+        return false
+      },
+      missing: () => Promise.resolve(false),
+    }
+    const { engine } = makeEngine(db, server, { blobs })
+    await engine.start()
+    const sent = Object.assign({}, ...server.pushes.flatMap((p) => p.ops.map((o) => o.fields)))
+    expect(sent).toMatchObject({ title: 'New', pinned: true })
+    expect(await db.outbox.count()).toBe(0)
+  })
+
+  it('does not send a new note deleted while the batch is being put together', async () => {
+    const db = testDatabase()
+    const server = new FakeServer()
+    const id = await createNote({ title: 'Deleted' }, db)
+    const blobs: BlobTransfer = {
+      upload: () => Promise.resolve(),
+      download: () => Promise.resolve(),
+      holdsBack: async () => {
+        await purgeNote(id, db)
+        return false
+      },
+      missing: () => Promise.resolve(false),
+    }
+    const { engine } = makeEngine(db, server, { blobs })
+    await engine.start()
+    expect(server.pushes).toEqual([])
+  })
+
+  it('keeps an op that was changed while its older form was on the way', async () => {
+    const db = testDatabase()
+    const server = new FakeServer()
+    const id = await createNote({ title: 'Old' }, db)
+    const { engine } = makeEngine(db, {
+      pull: server.pull,
+      push: async (body) => {
+        if (!server.pushes.length) {
+          // Another tab that starts takes every op for one left behind.
+          await db.outbox.toCollection().modify({ inFlight: 0 })
+          await updateNote(id, { title: 'New' }, db)
+        }
+        return server.push(body)
+      },
+    } as FakeServer)
+    await engine.start()
+    expect(server.pushes.map((p) => p.ops[0]!.fields.title)).toEqual(['Old', 'New'])
+  })
+
   it('pulls until has_more is false', async () => {
     const db = testDatabase()
     const server = new FakeServer()
